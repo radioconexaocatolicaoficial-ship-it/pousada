@@ -1,0 +1,51 @@
+═══════════════════════════════════════════════════════════════
+  POUSADA SÃO JOSÉ - SITE NO AR!
+═══════════════════════════════════════════════════════════════
+
+🌐 LINK DO SITE:
+
+https://elvira-rootless-conjugably.ngrok-free.dev
+
+═══════════════════════════════════════════════════════════════
+
+📱 COMO ACESSAR:
+
+1. CELULAR:
+   - Abra este link no Chrome ou Safari
+   - O site abre DIRETO, sem códigos!
+
+2. TABLET:
+   - Cole o link no navegador
+   - Acesso imediato!
+
+3. NOTEBOOK/DESKTOP:
+   - Cole o link no navegador
+   - Site completo carrega instantaneamente!
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ IMPORTANTE:
+
+• O ngrok pode mostrar uma tela de aviso na primeira vez
+• Clique em "Visit Site" para continuar
+• É seguro, é só um aviso padrão do ngrok
+• Depois disso, acesso é DIRETO!
+
+═══════════════════════════════════════════════════════════════
+
+✅ VANTAGENS DO NGROK:
+
+✓ Acesso direto sem códigos
+✓ HTTPS automático (seguro)
+✓ Funciona em qualquer dispositivo
+✓ Compartilhe o link com qualquer pessoa
+✓ Mais rápido e estável
+
+═══════════════════════════════════════════════════════════════
+
+🔴 PARA MANTER O SITE NO AR:
+
+NÃO FECHE o terminal/PowerShell que está rodando!
+O site fica no ar enquanto o ngrok estiver ativo.
+
+═══════════════════════════════════════════════════════════════

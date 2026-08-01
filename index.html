@@ -1,0 +1,736 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pousada São José de Anchieta em Cachoeira Paulista — hospedagem para grupos nos eventos religiosos da Canção Nova.">
+  <title>Pousada São José de Anchieta | Cachoeira Paulista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  
+  <!-- 
+    INSTRUÇÕES PARA OTIMIZAR IMAGENS DO BANNER:
+    
+    Para remover carros, cabos e postes das imagens do banner, use uma dessas ferramentas gratuitas:
+    
+    1. CleanUp.pictures (https://cleanup.pictures/)
+       - Totalmente gratuito e online
+       - Basta fazer upload e pintar sobre os objetos indesejados
+       
+    2. Remove.bg (https://www.remove.bg/)
+       - Para remover fundos ou objetos específicos
+       
+    3. Photopea (https://www.photopea.com/)
+       - Editor gratuito tipo Photoshop online
+       - Use a ferramenta "Clone Stamp" ou "Healing Brush"
+       
+    4. GIMP (https://www.gimp.org/)
+       - Software gratuito desktop
+       - Mais avançado e profissional
+    
+    Depois de editar, salve as imagens otimizadas na pasta assets/photos/banner/
+  -->
+</head>
+<body>
+
+  <!-- ==================== HEADER OFFCANVAS ==================== -->
+  <header class="header">
+    <div class="header__container">
+      <!-- Botão Play da Rádio -->
+      <button class="header__radio-btn" id="headerRadioBtn" aria-label="Tocar/Pausar Rádio Conexão Católica">
+        <div class="header__radio-play">
+          <svg class="header__radio-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 5.14v13.72L19 12L8 5.14z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="header__radio-info">
+          <div class="header__radio-live">
+            <span class="header__radio-dot"></span>
+            <span class="header__radio-live-text">NO AR</span>
+          </div>
+          <span class="header__radio-name">Rádio Conexão Católica</span>
+        </div>
+      </button>
+      
+      <!-- Botão Reservar no Header Mobile -->
+      <a href="https://wa.me/5511999566716?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20para%20meu%20grupo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." class="header__btn-reserve-mobile" target="_blank" rel="noopener noreferrer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>Reservar</span>
+      </a>
+      
+      <nav class="header__nav" id="headerNav">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#acomodacoes">Acomodações</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#contato">Contato</a>
+        <a href="https://wa.me/5511999566716?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20para%20meu%20grupo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." class="header__btn-reserve" target="_blank" rel="noopener noreferrer">Reserve Agora</a>
+      </nav>
+      
+      <a href="#inicio" class="header__logo-box" aria-label="Pousada São José de Anchieta">
+        <img src="assets/logo.png" alt="Pousada São José de Anchieta">
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== BANNER + CARROSSEL ==================== -->
+  <section class="hero" id="inicio">
+    <div class="hero__carousel" id="heroCarousel" aria-roledescription="carrossel" aria-label="Fotos da pousada">
+      <div class="hero__slides" id="heroSlides">
+        <div class="hero__slide hero__slide--active">
+          <picture>
+            <source type="image/webp" srcset="assets/photos/banner/06-fachada-patio.webp 1920w, assets/photos/banner/06-fachada-patio@2x.webp 2560w" sizes="100vw">
+            <img src="assets/photos/banner/06-fachada-patio.jpg" srcset="assets/photos/banner/06-fachada-patio.jpg 1920w, assets/photos/banner/06-fachada-patio@2x.jpg 2560w" sizes="100vw" alt="Fachada da pousada com área externa" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <div class="hero__slide">
+          <picture>
+            <source type="image/webp" srcset="assets/photos/banner/08-fachada-frente.webp 1920w, assets/photos/banner/08-fachada-frente@2x.webp 2560w" sizes="100vw">
+            <img src="assets/photos/banner/08-fachada-frente.jpg" srcset="assets/photos/banner/08-fachada-frente.jpg 1920w, assets/photos/banner/08-fachada-frente@2x.jpg 2560w" sizes="100vw" alt="Frente da Pousada São José de Anchieta" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="hero__slide">
+          <picture>
+            <source type="image/webp" srcset="assets/photos/banner/07-fachada-rua.webp 1920w, assets/photos/banner/07-fachada-rua@2x.webp 2560w" sizes="100vw">
+            <img src="assets/photos/banner/07-fachada-rua.jpg" srcset="assets/photos/banner/07-fachada-rua.jpg 1920w, assets/photos/banner/07-fachada-rua@2x.jpg 2560w" sizes="100vw" alt="Pousada vista da rua em Cachoeira Paulista" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="hero__slide">
+          <picture>
+            <source type="image/webp" srcset="assets/photos/banner/14-cafe-grupos.webp 1920w, assets/photos/banner/14-cafe-grupos@2x.webp 2560w" sizes="100vw">
+            <img src="assets/photos/banner/14-cafe-grupos.jpg" srcset="assets/photos/banner/14-cafe-grupos.jpg 1920w, assets/photos/banner/14-cafe-grupos@2x.jpg 2560w" sizes="100vw" alt="Café da manhã para grupos de peregrinos" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="hero__slide">
+          <picture>
+            <source type="image/webp" srcset="assets/photos/banner/22-corredor-quartos.webp 1920w, assets/photos/banner/22-corredor-quartos@2x.webp 2560w" sizes="100vw">
+            <img src="assets/photos/banner/22-corredor-quartos.jpg" srcset="assets/photos/banner/22-corredor-quartos.jpg 1920w, assets/photos/banner/22-corredor-quartos@2x.jpg 2560w" sizes="100vw" alt="Corredor externo dos quartos" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="hero__slide">
+          <picture>
+            <source type="image/webp" srcset="assets/photos/banner/01-cafe-buffet.webp 1920w, assets/photos/banner/01-cafe-buffet@2x.webp 2560w" sizes="100vw">
+            <img src="assets/photos/banner/01-cafe-buffet.jpg" srcset="assets/photos/banner/01-cafe-buffet.jpg 1920w, assets/photos/banner/01-cafe-buffet@2x.jpg 2560w" sizes="100vw" alt="Buffet de café da manhã" loading="lazy" decoding="async">
+          </picture>
+        </div>
+      </div>
+
+      <div class="hero__gradient"></div>
+
+      <div class="hero__overlay">
+        <p class="hero__label">Hospedagem para Grupos</p>
+        <h1 class="hero__title">São José de Anchieta</h1>
+        <p class="hero__location">Alto da Bela Vista · Cachoeira Paulista, SP</p>
+        <a href="https://wa.me/5511999566716?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20para%20meu%20grupo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta.%0A%0AEndere%C3%A7o%3A%20Rua%20Alexandre%20Thomas%20da%20Silva%2C%20155%20-%20Alto%20da%20Bela%20Vista%2C%20Cachoeira%20Paulista%20-%20SP" class="btn btn--whatsapp btn--sm" target="_blank" rel="noopener noreferrer">
+          Reservar agora
+        </a>
+      </div>
+
+      <button class="hero__arrow hero__arrow--prev" id="heroPrev" type="button" aria-label="Imagem anterior">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="hero__arrow hero__arrow--next" id="heroNext" type="button" aria-label="Próxima imagem">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+
+      <div class="hero__dots" id="heroDots" role="tablist" aria-label="Selecionar imagem"></div>
+    </div>
+  </section>
+
+  <!-- ==================== EVENTOS DA CANÇÃO NOVA - DESTAQUE ==================== -->
+  <section class="eventos-destaque">
+    <div class="container">
+      <div class="eventos-destaque__content">
+        <h2 class="eventos-destaque__title">Eventos da Canção Nova</h2>
+        <p class="eventos-destaque__desc">Reserve com antecedência para os principais encontros da Canção Nova em Cachoeira Paulista.</p>
+      </div>
+      
+      <div class="eventos-destaque__cards">
+        <div class="evento-destaque-card">
+          <div class="evento-destaque-card__imagem">
+            <img src="assets/photos/eventos/phn-2026.jpg" alt="PHN 2026 - Acampamento de jovens" loading="lazy" onerror="this.src='assets/photos/14-cafe-grupos.png'">
+          </div>
+          <div class="evento-destaque-card__body">
+            <div class="evento-destaque-card__data">
+              <span class="evento-destaque-card__mes">JUL</span>
+              <span class="evento-destaque-card__dia">08-12</span>
+            </div>
+            <div class="evento-destaque-card__content">
+              <h3>PHN 2026</h3>
+              <p>Acampamento de jovens</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="evento-destaque-card">
+          <div class="evento-destaque-card__imagem">
+            <img src="assets/photos/eventos/kairos-sertaneja.jpg" alt="Kairós Sertaneja - Dia dos Pais" loading="lazy" onerror="this.src='assets/photos/17-cafe-hospedes.png'">
+          </div>
+          <div class="evento-destaque-card__body">
+            <div class="evento-destaque-card__data">
+              <span class="evento-destaque-card__mes">AGO</span>
+              <span class="evento-destaque-card__dia">10</span>
+            </div>
+            <div class="evento-destaque-card__content">
+              <h3>Kairós Sertaneja</h3>
+              <p>Dia dos Pais</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="evento-destaque-card">
+          <div class="evento-destaque-card__imagem">
+            <img src="assets/photos/eventos/sao-miguel-arcanjo.jpg" alt="São Miguel Arcanjo - Acampamento de oração" loading="lazy" onerror="this.src='assets/photos/04-refeitorio.png'">
+          </div>
+          <div class="evento-destaque-card__body">
+            <div class="evento-destaque-card__data">
+              <span class="evento-destaque-card__mes">SET</span>
+              <span class="evento-destaque-card__dia">25-27</span>
+            </div>
+            <div class="evento-destaque-card__content">
+              <h3>São Miguel Arcanjo</h3>
+              <p>Acampamento de oração</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="evento-destaque-card">
+          <div class="evento-destaque-card__imagem">
+            <img src="assets/photos/eventos/cancao-nova-sertaneja.jpg" alt="Canção Nova Sertaneja" loading="lazy" onerror="this.src='assets/photos/03-cafe-convivio.png'">
+          </div>
+          <div class="evento-destaque-card__body">
+            <div class="evento-destaque-card__data">
+              <span class="evento-destaque-card__mes">NOV</span>
+              <span class="evento-destaque-card__dia">08-10</span>
+            </div>
+            <div class="evento-destaque-card__content">
+              <h3>Canção Nova Sertaneja</h3>
+              <p>Três dias de fé e louvor</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="evento-destaque-card">
+          <div class="evento-destaque-card__imagem">
+            <img src="assets/photos/eventos/hosana-brasil.jpg" alt="Hosana Brasil - Encerramento do ano" loading="lazy" onerror="this.src='assets/photos/01-cafe-buffet.png'">
+          </div>
+          <div class="evento-destaque-card__body">
+            <div class="evento-destaque-card__data">
+              <span class="evento-destaque-card__mes">DEZ</span>
+              <span class="evento-destaque-card__dia">10-13</span>
+            </div>
+            <div class="evento-destaque-card__content">
+              <h3>Hosana Brasil</h3>
+              <p>Encerramento do ano</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BÍBLIA SAGRADA ==================== -->
+  <section class="biblia-section">
+    <div class="container">
+      <div class="biblia-layout">
+        <!-- Card da Bíblia -->
+        <div class="biblia-card">
+          <div class="biblia-card__header">
+            <h2 class="biblia-card__title">73 LIVROS<br>BÍBLIA SAGRADA</h2>
+            <p class="biblia-card__subtitle">Tradução Almeida — Bíblia Católica</p>
+          </div>
+          
+          <div class="biblia-card__form">
+            <div class="biblia-form-group">
+              <label for="bibliaPesquisa">🔍 Pesquisar na Bíblia</label>
+              <input 
+                type="text" 
+                id="bibliaPesquisa" 
+                class="biblia-input" 
+                placeholder="Ex: João 3:16, Gênesis 1, amor, fé..."
+                autocomplete="off"
+              >
+              <div id="bibliaSugestoes" class="biblia-sugestoes"></div>
+            </div>
+            
+            <div class="biblia-form-group">
+              <label for="bibliaLivro">📖 Selecione o Livro...</label>
+              <select id="bibliaLivro" class="biblia-select">
+                <option value="">Selecione o Livro...</option>
+              </select>
+            </div>
+            
+            <div class="biblia-form-group">
+              <label for="bibliaCapitulo">Capítulo</label>
+              <select id="bibliaCapitulo" class="biblia-select" disabled>
+                <option value="">Capítulo</option>
+              </select>
+            </div>
+            
+            <button id="bibliaLerBtn" class="biblia-btn" disabled>
+              📖 Ler Capítulo
+            </button>
+          </div>
+          
+          <div class="biblia-card__quote">
+            <p>"Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho."</p>
+            <cite>— Salmos 119:105</cite>
+          </div>
+        </div>
+
+        <!-- Conteúdo ao lado -->
+        <div class="biblia-content">
+          <div class="biblia-content__text">
+            <span class="section__label">Canção Nova</span>
+            <h2 class="section__title">No coração da evangelização</h2>
+            <p>
+              Cachoeira Paulista acolhe milhares de fiéis todos os anos em congressos, 
+              acampamentos e programações transmitidas para todo o Brasil. Nossa pousada 
+              fica próxima aos principais pontos de encontro da comunidade.
+            </p>
+          </div>
+          
+          <div class="biblia-content__grid">
+            <div class="biblia-grid-item">
+              <img src="assets/photos/02-quarto-quadruplo.png" alt="Quarto da pousada" loading="lazy">
+            </div>
+            <div class="biblia-grid-item">
+              <img src="assets/photos/10-quarto-triplo.png" alt="Quarto triplo" loading="lazy">
+            </div>
+            <div class="biblia-grid-item">
+              <img src="assets/photos/01-cafe-buffet.png" alt="Café da manhã" loading="lazy">
+            </div>
+            <div class="biblia-grid-item">
+              <img src="assets/photos/14-cafe-grupos.png" alt="Café para grupos" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal da Bíblia -->
+  <div id="bibliaModal" class="biblia-modal">
+    <div class="biblia-modal__content">
+      <button class="biblia-modal__close" id="bibliaModalClose">&times;</button>
+      <div class="biblia-modal__header">
+        <h3 id="bibliaModalTitulo"></h3>
+      </div>
+      <div class="biblia-modal__body" id="bibliaModalTexto">
+        <p>Carregando...</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+
+    <!-- ==================== SOBRE NÓS ==================== -->
+    <section class="sobre section section--cream" id="sobre">
+      <div class="container">
+        <div class="sobre__layout">
+          <div class="sobre__media">
+            <img
+              src="assets/photos/26-visao-geral-pousada.jpg"
+              alt="Pousada São José de Anchieta - Vista geral da estrutura"
+              loading="lazy"
+            >
+          </div>
+          <div class="sobre__content">
+            <span class="section__label">Nossa Missão</span>
+            <h2 class="section__title">O porto seguro para a sua caravana</h2>
+            <p>
+              Sabemos que coordenar um grupo de oração, paróquia ou movimento é uma resposta a um chamado 
+              de amor com grandes responsabilidades. Escolher onde hospedar seus membros é parte do cuidado 
+              espiritual com cada alma confiada às suas mãos.
+            </p>
+            <p>
+              A <strong>Pousada São José de Anchieta</strong>, no coração de <strong>Cachoeira Paulista</strong>, 
+              nasceu para ser sua aliada nessa missão. Oferecemos retaguarda espiritual e prática para que você 
+              foque no essencial: conduzir seu povo ao encontro com Deus.
+            </p>
+            <ul>
+              <li><strong>Estrutura para Caravanas:</strong> Quartos amplos e refeitório espaçoso com refeições 
+              fartas e caseiras.</li>
+              <li><strong>Espaços de Oração:</strong> Áreas acolhedoras para partilha, terços e momentos de 
+              deserto.</li>
+              <li><strong>Tranquilidade Total:</strong> Ambiente seguro e organizado, com equipe que entende 
+              a rotina da Canção Nova.</li>
+            </ul>
+            <p>
+              <strong>O que nos move:</strong> Facilitar o seu sim. Seu grupo cuidou da fé; nós cuidamos de vocês.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RÁDIO CONEXÃO CATÓLICA ==================== -->
+    <section class="radio-banner">
+      <div class="container">
+        <div class="radio-banner__wrapper">
+          <div class="radio-banner__content">
+            <span class="radio-banner__label">Rádio Conexão Católica</span>
+            <h2 class="radio-banner__title">Evangelização 24h,<br><span class="radio-banner__highlight">ouvida por milhares.</span></h2>
+            <p class="radio-banner__desc">Música católica e pregações todos os dias na maior rádio católica da Zona Leste de SP.</p>
+            <button class="radio-banner__btn" id="radioPlayBtn" aria-label="Tocar Rádio Conexão Católica">
+              <svg class="radio-banner__btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 5.14v13.72L19 12L8 5.14z" fill="currentColor"/>
+              </svg>
+              <span class="radio-banner__btn-text">Ouvir Conexão Católica</span>
+            </button>
+          </div>
+          
+          <div class="radio-banner__stats">
+            <div class="radio-banner__stat">
+              <div class="radio-banner__stat-value">24h</div>
+              <div class="radio-banner__stat-label">No ar todo dia</div>
+            </div>
+            <div class="radio-banner__stat">
+              <div class="radio-banner__stat-value">10k+</div>
+              <div class="radio-banner__stat-label">Ouvintes/mês</div>
+            </div>
+            <div class="radio-banner__stat">
+              <div class="radio-banner__stat-value">100%</div>
+              <div class="radio-banner__stat-label">Católica</div>
+            </div>
+          </div>
+        </div>
+        <audio id="radioPlayer" preload="none">
+          <source src="https://streaming.conexaocatolica.com.br:8010/stream" type="audio/mpeg">
+        </audio>
+      </div>
+    </section>
+
+    <!-- ==================== ACOMODAÇÕES ==================== -->
+    <section class="acomodacoes section" id="acomodacoes">
+      <div class="container">
+        <div class="section__header section__header--center">
+          <span class="section__label">Estrutura</span>
+          <h2 class="section__title">Acomodações</h2>
+          <p class="section__desc">Quartos amplos e funcionais, preparados para receber grupos de peregrinos.</p>
+        </div>
+
+        <div class="suites">
+          <article class="suite-card">
+            <div class="suite-card__img">
+              <img src="assets/photos/02-quarto-quadruplo.png" alt="Quarto quádruplo com quatro camas e decoração religiosa" loading="lazy">
+            </div>
+            <div class="suite-card__body">
+              <h3>Quarto Quádruplo</h3>
+              <p>Quatro camas de solteiro, frigobar e ambiente acolhedor para grupos e famílias.</p>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div class="suite-card__img">
+              <img src="assets/photos/10-quarto-triplo.png" alt="Quarto triplo com camas arrumadas e toalhas decoradas" loading="lazy">
+            </div>
+            <div class="suite-card__body">
+              <h3>Quarto Triplo</h3>
+              <p>Três camas confortáveis com lençóis impecáveis — ideal para pequenos grupos.</p>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div class="suite-card__img">
+              <img src="assets/photos/09-quarto-triplo-varanda.png" alt="Quarto triplo com acesso à varanda ensolarada" loading="lazy">
+            </div>
+            <div class="suite-card__body">
+              <h3>Quarto com Varanda</h3>
+              <p>Três camas, frigobar e acesso à varanda com luz natural e ventilação.</p>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div class="suite-card__img">
+              <img src="assets/photos/11-quarto-mezanino.png" alt="Quarto mezanino com beliches e escada" loading="lazy">
+            </div>
+            <div class="suite-card__body">
+              <h3>Quarto Mezanino</h3>
+              <p>Layout em dois níveis com mezanino — maximiza a capacidade para grupos maiores.</p>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div class="suite-card__img">
+              <img src="assets/photos/12-quarto-grupos.png" alt="Quarto para grupos com quatro camas" loading="lazy">
+            </div>
+            <div class="suite-card__body">
+              <h3>Quarto para Grupos</h3>
+              <p>Quatro camas em ambiente espaçoso com escada para o andar superior.</p>
+            </div>
+          </article>
+
+          <article class="suite-card">
+            <div class="suite-card__img">
+              <img src="assets/photos/04-refeitorio.png" alt="Refeitório com mesas e decoração de fé" loading="lazy">
+            </div>
+            <div class="suite-card__body">
+              <h3>Refeitório</h3>
+              <p>Salão de refeições com mesas para grupos e ambiente acolhedor para as refeições.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GALERIA / ESTRUTURA ==================== -->
+    <section class="galeria section" id="galeria">
+      <div class="container">
+        <div class="section__header section__header--center">
+          <span class="section__label">Conheça</span>
+          <h2 class="section__title">Nossa Estrutura</h2>
+          <p class="section__desc">Varandas, corredores, áreas comuns e detalhes que fazem da sua estadia uma experiência acolhedora.</p>
+        </div>
+
+        <div class="galeria__grid">
+          <figure class="galeria__item galeria__item--wide">
+            <img src="assets/photos/08-fachada-frente.png" alt="Frente da pousada com dois andares e varanda" loading="lazy">
+            <figcaption>Fachada da pousada</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <img src="assets/photos/22-corredor-quartos.png" alt="Corredor externo dos quartos no andar superior" loading="lazy">
+            <figcaption>Corredor dos quartos</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <img src="assets/photos/19-corredor-varanda.png" alt="Varanda com vista para as montanhas" loading="lazy">
+            <figcaption>Varanda com vista</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <img src="assets/photos/20-varanda-madeira.png" alt="Varanda com mesas rústicas de madeira" loading="lazy">
+            <figcaption>Área de convivência</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <img src="assets/photos/05-varanda-entrada.png" alt="Varanda na entrada com mesas ao ar livre" loading="lazy">
+            <figcaption>Varanda de entrada</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <img src="assets/photos/21-escada-vidro.png" alt="Escada interna com vitral colorido" loading="lazy">
+            <figcaption>Escada com vitral</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <img src="assets/photos/23-recepcao.png" alt="Hall de entrada com bebedouro e piso decorado" loading="lazy">
+            <figcaption>Recepção</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <img src="assets/photos/25-hall-escada.png" alt="Hall com escada e plantas decorativas" loading="lazy">
+            <figcaption>Hall de entrada</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <img src="assets/photos/24-escada-interna.png" alt="Escada interna com corrimão branco" loading="lazy">
+            <figcaption>Escadas internas</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <img src="assets/photos/15-cafe-mesa.png" alt="Mesa de café da manhã preparada" loading="lazy">
+            <figcaption>Café servido</figcaption>
+          </figure>
+          <figure class="galeria__item">
+            <img src="assets/photos/07-fachada-rua.png" alt="Pousada vista da rua em Cachoeira Paulista" loading="lazy">
+            <figcaption>Vista da rua</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTATO ==================== -->
+    <section class="contato section section--cream" id="contato">
+      <div class="container">
+        <div class="section__header section__header--center">
+          <span class="section__label">Fale Conosco</span>
+          <h2 class="section__title">Entre em Contato</h2>
+          <p class="section__desc">Planeje a hospedagem do seu grupo para os próximos eventos da Canção Nova.</p>
+        </div>
+
+        <div class="contato__layout">
+          <!-- Mapa -->
+          <div class="contato__map">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14697.133900794842!2d-45.0089449!3d-22.6589376!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ccc6bfd3f3f3f3%3A0x5e5e5e5e5e5e5e5e!2sRua%20Alexandre%20Thomas%20da%20Silva%2C%20155%20-%20Alto%20da%20Bela%20Vista%2C%20Cachoeira%20Paulista%20-%20SP%2C%2012630-000!5e0!3m2!1spt-BR!2sbr!4v1703181234567!5m2!1spt-BR!2sbr&q=Rua+Alexandre+Thomas+da+Silva,+155+-+Alto+da+Bela+Vista,+Cachoeira+Paulista+-+SP,+12630-000" 
+              width="100%" 
+              height="100%" 
+              style="border:0;" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Localização da Pousada São José de Anchieta">
+            </iframe>
+          </div>
+
+          <!-- Informações de Contato -->
+          <div class="contato__info">
+            <ul class="contato__lista">
+              <li>
+                <div class="contato__icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Endereço</strong>
+                  <p>
+                    Rua Alexandre Thomas da Silva, 155<br>
+                    Cachoeira Paulista, SP — CEP 12630-000
+                  </p>
+                </div>
+              </li>
+
+              <li>
+                <div class="contato__icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Telefone / WhatsApp</strong>
+                  <p><a href="tel:+5511999566716">(11) 99956-6716</a></p>
+                </div>
+              </li>
+
+              <li>
+                <div class="contato__icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Atendimento</strong>
+                  <p>Segunda a domingo<br>Das 7h às 21h</p>
+                </div>
+              </li>
+            </ul>
+
+            <a href="https://maps.app.goo.gl/5Lfs9JUTYGSDY1UXA" class="contato__btn-rotas" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 11l19-9-9 19-2-8-8-2z"/>
+              </svg>
+              <span>Abrir no GPS / Ver Rotas</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== RODAPÉ ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__main">
+        <!-- Coluna 1: Logo e Descrição -->
+        <div class="footer__col footer__col--about">
+          <img src="assets/logo-horizontal.png" alt="Pousada São José de Anchieta" class="footer__logo">
+          <p class="footer__desc">Acolhimento com fé e fraternidade para grupos de peregrinos nos eventos da Canção Nova.</p>
+        </div>
+
+        <!-- Coluna 2: Links Rápidos -->
+        <div class="footer__col">
+          <h3 class="footer__title">Navegação</h3>
+          <ul class="footer__links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#acomodacoes">Acomodações</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+
+        <!-- Coluna 3: Contato -->
+        <div class="footer__col">
+          <h3 class="footer__title">Contato</h3>
+          <ul class="footer__contact">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Rua Alexandre Thomas da Silva, 155<br>Cachoeira Paulista, SP</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <a href="tel:+5511999566716">(11) 99956-6716</a>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>Segunda a domingo<br>7h às 21h</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Coluna 4: Redes Sociais / Ações -->
+        <div class="footer__col">
+          <h3 class="footer__title">Reserve Agora</h3>
+          <a href="https://wa.me/5511999566716?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9." class="footer__btn-whatsapp" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+          <p class="footer__social-desc">Entre em contato e reserve sua hospedagem para o próximo evento!</p>
+        </div>
+      </div>
+
+      <!-- Linha inferior do rodapé -->
+      <div class="footer__bottom">
+        <p class="footer__copy">&copy; 2026 Pousada São José de Anchieta. Todos os direitos reservados.</p>
+        <p class="footer__dev">Desenvolvido por Mktcenter Digital</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== NAVEGAÇÃO INFERIOR ==================== -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <a href="#inicio" class="bottom-nav__item bottom-nav__item--active" data-section="inicio">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9.5z"/>
+      </svg>
+      <span>Início</span>
+    </a>
+    <a href="#sobre" class="bottom-nav__item" data-section="sobre">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </svg>
+      <span>Sobre</span>
+    </a>
+    <a href="#acomodacoes" class="bottom-nav__item" data-section="acomodacoes">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+        <line x1="16" y1="2" x2="16" y2="6"/>
+        <line x1="8" y1="2" x2="8" y2="6"/>
+        <line x1="3" y1="10" x2="21" y2="10"/>
+      </svg>
+      <span>Acomodações</span>
+    </a>
+    <a href="#galeria" class="bottom-nav__item" data-section="galeria">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <polyline points="21 15 16 10 5 21"/>
+      </svg>
+      <span>Galeria</span>
+    </a>
+    <a href="#contato" class="bottom-nav__item" data-section="contato">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      <span>Contato</span>
+    </a>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>

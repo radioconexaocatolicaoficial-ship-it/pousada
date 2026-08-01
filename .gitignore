@@ -1,0 +1,23 @@
+# Arquivos do Windows
+Thumbs.db
+Desktop.ini
+
+# Arquivos temporários
+*.tmp
+*.log
+
+# Arquivos executáveis (batch files serão versionados)
+# *.bat
+
+# Documentos temporários
+~$*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node modules (caso adicione no futuro)
+node_modules/
