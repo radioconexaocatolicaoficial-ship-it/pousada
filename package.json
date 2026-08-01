@@ -1,0 +1,22 @@
+{
+  "name": "pousada-sao-jose-anchieta",
+  "version": "1.0.0",
+  "description": "Site da Pousada São José de Anchieta",
+  "main": "index.html",
+  "scripts": {
+    "start": "start index.html",
+    "dev": "start index.html"
+  },
+  "keywords": [
+    "pousada",
+    "hospedagem",
+    "cachoeira-paulista",
+    "turismo-religioso"
+  ],
+  "author": "Pousada São José de Anchieta",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/radioconexaocatolicaoficial-ship-it/pousada.git"
+  }
+}
