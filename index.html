@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,500;0,600;0,700;1,600&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261221d">
+  <link rel="stylesheet" href="style.css?v=20261222">
   <link rel="icon" href="assets/favicon-sja.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/favicon-sja.png">
 </head>
@@ -49,40 +49,35 @@
         <span class="play-icon" aria-hidden="true"></span>
         <span class="radio-pill__text"><strong><span class="radio-pill__prefix">Rádio </span>Conexão Católica</strong><span data-radio-status>Ouvir ao vivo</span></span>
       </button>
-      <a href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20para%20meu%20grupo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." class="btn btn--navy header__cta" target="_blank" rel="noopener noreferrer">Reservar</a>
+      <a href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20para%20meu%20grupo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." class="btn btn--gold header__cta" target="_blank" rel="noopener noreferrer">Reservar</a>
     </div>
   </header>
 
   <main>
     <section class="hero" id="inicio">
-      <div class="container hero__inner">
-        <div class="hero__content">
-          <h1 class="hero__title"><span class="hero__pre">Pousada</span>São José de Anchieta</h1>
-          <div class="flourish" aria-hidden="true"></div>
-          <p class="hero__tagline">Hospedagem com conforto, charme e hospitalidade em um ambiente acolhedor para peregrinos, famílias e grupos.</p>
-          <div class="hero__actions">
-            <a href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20para%20meu%20grupo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." class="btn btn--gold" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Reservar pelo WhatsApp</a>
-            <a href="#acomodacoes" class="btn btn--outline">Ver acomodações</a>
-          </div>
-          <p class="hero__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Rua Alexandre Thomas da Silva, 155 · Cachoeira Paulista, SP</p>
+      <picture class="hero__photo">
+        <source type="image/webp" srcset="assets/photos/banner/fachada-noite.webp">
+        <img src="assets/photos/banner/fachada-noite.jpg" alt="Fachada da Pousada São José de Anchieta iluminada ao entardecer, com varandas, lampiões e a placa da pousada" width="1920" height="1023" fetchpriority="high">
+      </picture>
+      <div class="container hero__content">
+        <h1 class="hero__title"><span class="hero__pre">Pousada</span>São José de Anchieta</h1>
+        <div class="flourish" aria-hidden="true"></div>
+        <p class="hero__tagline">Hospedagem com conforto, charme e hospitalidade em um ambiente acolhedor para peregrinos, famílias e grupos.</p>
+        <div class="hero__actions">
+          <a href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20para%20meu%20grupo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." class="btn btn--gold" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Reservar pelo WhatsApp</a>
+          <a href="#acomodacoes" class="btn btn--line">Ver acomodações</a>
         </div>
-        <figure class="hero__window">
-          <picture>
-            <source type="image/webp" srcset="assets/photos/banner/fachada-noite.webp">
-            <img src="assets/photos/banner/fachada-noite.jpg" alt="Fachada da Pousada São José de Anchieta iluminada ao entardecer, com varandas e a placa da pousada" width="1920" height="1023" fetchpriority="high">
-          </picture>
-        </figure>
-      </div>
-      <div class="varanda">
-        <ul class="container amenities">
-          <li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>Quartos confortáveis</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg>Ar-condicionado</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-Fi gratuito</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg>Café da manhã</li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Localização estratégica</li>
-        </ul>
       </div>
     </section>
+    <div class="amenities-bar">
+      <ul class="container amenities">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>Quartos confortáveis</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg>Ar-condicionado</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-Fi gratuito</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg>Café da manhã</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</li>
+      </ul>
+    </div>
 
     <section class="section" id="acomodacoes">
       <div class="container">
@@ -322,6 +317,6 @@
     <a href="#contato" class="bottom-nav__item" data-section="contato"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Contato</span></a>
   </nav>
 
-  <script src="script.js?v=20261221d"></script>
+  <script src="script.js?v=20261222"></script>
 </body>
 </html>

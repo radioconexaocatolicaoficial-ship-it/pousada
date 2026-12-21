@@ -2,6 +2,16 @@
  * Pousada São José de Anchieta: interatividade
  */
 
+/* Cabeçalho: transparente sobre a foto, sólido ao rolar */
+(function () {
+  'use strict';
+  const header = document.querySelector('.header');
+  if (!header) return;
+  const update = function () { header.classList.toggle('is-solid', window.scrollY > 40); };
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+
 (function () {
   'use strict';
 
