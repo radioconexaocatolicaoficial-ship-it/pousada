@@ -19,7 +19,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; font-family: var(--sans); font-weight: 400; font-size: 1rem; line-height: 1.65; color: var(--ink); background: var(--cream); overflow-x: hidden; }
+body { margin: 0; font-family: var(--sans); font-weight: 400; font-size: 1rem; line-height: 1.65; color: var(--ink); background: var(--cream); overflow-x: clip; }
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button, input, select { font: inherit; color: inherit; }
@@ -29,7 +29,7 @@ p { margin: 0; }
 ul { margin: 0; padding: 0; list-style: none; }
 figure { margin: 0; }
 [hidden] { display: none !important; }
-main > section[id] { scroll-margin-top: 70px; }
+main > section[id] { scroll-margin-top: 72px; }
 .sprite { position: absolute; }
 .icon { width: 1.1em; height: 1.1em; flex: none; }
 .container { width: min(var(--wrap), 100% - 3rem); margin-inline: auto; }
@@ -55,10 +55,9 @@ main > section[id] { scroll-margin-top: 70px; }
 [data-radio='loading'] .play-icon::before { width: 46%; height: 46%; clip-path: none; transform: none; background: none; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
 
 /* Cabeçalho */
-.header { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--white); transition: background .3s, box-shadow .3s; }
-.header.is-solid { background: var(--night); box-shadow: 0 10px 30px -20px rgba(0, 0, 0, .6); }
-.header__inner { display: flex; align-items: center; gap: 1.6rem; width: min(var(--wrap), 100% - 3rem); margin-inline: auto; padding-block: 1.1rem; }
-.header.is-solid .header__inner { padding-block: .7rem; }
+.header { position: sticky; top: 0; z-index: 50; background: var(--night); border-bottom: 1px solid rgba(227, 196, 141, .3); color: var(--white); transition: box-shadow .3s; }
+.header.is-solid { box-shadow: 0 10px 30px -20px rgba(0, 0, 0, .6); }
+.header__inner { display: flex; align-items: center; gap: 1.6rem; width: min(var(--wrap), 100% - 3rem); margin-inline: auto; padding-block: .8rem; }
 .brand { display: flex; align-items: center; gap: .7rem; }
 .brand img { width: 44px; height: auto; }
 .brand__text { display: flex; flex-direction: column; font-family: var(--serif); font-size: 1.15rem; font-weight: 500; line-height: 1.1; white-space: nowrap; }
@@ -73,7 +72,7 @@ main > section[id] { scroll-margin-top: 70px; }
 .header__cta { min-height: 44px; padding-inline: 1.3rem; }
 
 /* Topo com foto */
-.hero { position: relative; min-height: max(720px, 100svh); display: flex; flex-direction: column; justify-content: flex-end; padding-top: 8rem; color: var(--white); isolation: isolate; }
+.hero { position: relative; min-height: max(660px, calc(100svh - 72px)); display: flex; flex-direction: column; justify-content: flex-end; padding-top: 2rem; color: var(--white); isolation: isolate; }
 .hero__photo { position: absolute; inset: 0; z-index: -1; }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
 .hero__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 20, 44, .8) 0%, rgba(7, 20, 44, .45) 45%, rgba(7, 20, 44, .05) 75%), linear-gradient(0deg, rgba(7, 20, 44, .55), transparent 40%); }
@@ -242,7 +241,7 @@ main > section[id] { scroll-margin-top: 70px; }
 @media (max-width: 680px) {
   .header__cta { display: none; }
   .radio-pill__text span { display: none; }
-  .hero { padding-top: 6rem; min-height: 0; }
+  .hero { padding-top: 1rem; min-height: 0; }
   .hero__content { padding-block: 3rem 2rem; }
   .search-wrap { width: calc(100% - 1.5rem); padding-bottom: 1.5rem; }
   .search { padding: .7rem; border-radius: 20px; }
