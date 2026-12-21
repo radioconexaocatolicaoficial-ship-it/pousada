@@ -10,7 +10,8 @@
   document.querySelectorAll('[data-scroll]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const card = list.querySelector('.room');
-      const step = card ? card.getBoundingClientRect().width + 20 : list.clientWidth;
+      const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+      const step = card ? card.getBoundingClientRect().width + gap : list.clientWidth;
       const index = Math.round(list.scrollLeft / step) + Number(btn.dataset.scroll);
       const max = list.scrollWidth - list.clientWidth;
       list.scrollTo({ left: Math.max(0, Math.min(max, index * step)), behavior: 'smooth' });
