@@ -94,8 +94,14 @@ main > section[id] { scroll-margin-top: 72px; }
 .sfield input, .sfield select { width: 100%; min-width: 0; padding: .1rem 0; border: 0; background: transparent; font-size: 1rem; color: var(--ink); outline: none; }
 .search__panel .btn { align-self: center; min-height: 52px; padding-inline: 1.6rem; }
 
+/* Comodidades */
+.perks { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 2.2rem; }
+.perks li { display: flex; align-items: center; justify-content: center; gap: .8rem; padding: .3rem 1rem; font-size: .92rem; line-height: 1.3; color: var(--brown); }
+.perks li + li { border-left: 1px solid var(--line); }
+.perks .icon { width: 1.7rem; height: 1.7rem; color: var(--terra); stroke-width: 1.5; }
+
 /* Quartos */
-.listings { padding-block: 5rem 6.5rem; }
+.listings { padding-block: 4.5rem 6.5rem; }
 .listings__inner { display: grid; grid-template-columns: minmax(260px, 1fr) 3fr; gap: 3rem; align-items: center; }
 .listings__intro p:not(.label) { margin-top: 1.2rem; color: var(--muted); }
 .cards { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3rem) / 3); gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-width: thin; scrollbar-color: var(--terra) var(--sand); }
@@ -218,6 +224,7 @@ main > section[id] { scroll-margin-top: 72px; }
   .search__panel, #painel-familia { grid-template-columns: 1fr 1fr; }
   .sfield { border-right: 0; border-bottom: 1px solid var(--line); }
   .search__panel .btn { grid-column: 1 / -1; width: 100%; }
+  #painel-estadia .sfield:nth-child(3), #painel-caravana .sfield:nth-child(3) { grid-column: 1 / -1; }
   .listings__inner, .events__inner { grid-template-columns: 1fr; }
   .cards, .ecards { grid-auto-columns: calc((100% - 1.5rem) / 2); }
   .invest { grid-template-columns: 1fr 1fr; }
@@ -232,6 +239,7 @@ main > section[id] { scroll-margin-top: 72px; }
   body { padding-bottom: 72px; }
 }
 @media (max-width: 900px) {
+  .perks li { flex-direction: column; justify-content: flex-start; gap: .5rem; text-align: center; padding-inline: .5rem; font-size: .85rem; }
   .bible { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: 1fr 1fr; }
   .contact { grid-template-columns: 1fr 1fr; }
@@ -239,6 +247,9 @@ main > section[id] { scroll-margin-top: 72px; }
   .contact__title { grid-column: 1 / -1; }
 }
 @media (max-width: 680px) {
+  .perks { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 1.2rem; margin-top: 1.8rem; }
+  .perks li { flex: 0 0 33.33%; }
+  .perks li + li { border-left: 0; }
   .header__cta { display: none; }
   .radio-pill__text span { display: none; }
   .hero { padding-top: 1rem; min-height: 0; }
