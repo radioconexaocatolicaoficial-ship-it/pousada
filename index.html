@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,500;0,600;0,700;1,600&family=Mulish:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261221">
+  <link rel="stylesheet" href="style.css?v=20261221b">
   <link rel="icon" href="assets/favicon-sja.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/favicon-sja.png">
 </head>
@@ -55,28 +55,34 @@
 
   <main>
     <section class="hero" id="inicio">
-      <picture class="hero__photo">
+      <picture class="hero__bg" aria-hidden="true">
         <source type="image/webp" srcset="assets/photos/banner/fachada-noite.webp">
-        <img src="assets/photos/banner/fachada-noite.jpg" alt="Fachada da Pousada São José de Anchieta iluminada ao entardecer" width="1920" height="1023" fetchpriority="high">
+        <img src="assets/photos/banner/fachada-noite.jpg" alt="" width="1920" height="1023" fetchpriority="high">
       </picture>
-      <div class="hero__content">
-        <img class="hero__logo" src="assets/logo-sja.png" alt="" width="436" height="336">
-        <h1 class="hero__title"><span class="hero__pousada">Pousada</span> São José de Anchieta</h1>
-        <div class="flourish" aria-hidden="true"></div>
-        <p class="hero__tagline">Hospedagem com conforto, charme e hospitalidade em um ambiente acolhedor.</p>
-        <div class="hero__actions">
-          <a href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20para%20meu%20grupo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." class="btn btn--gold" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Reservar pelo WhatsApp</a>
-          <a href="#acomodacoes" class="btn btn--line">Ver acomodações</a>
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <p class="hero__badge"><span class="hero__dot" aria-hidden="true"></span>Hospedagem em Cachoeira Paulista, SP</p>
+          <p class="hero__kicker">Pousada</p>
+          <h1 class="hero__title">São José<br>de Anchieta</h1>
+          <p class="hero__tagline">Hospedagem com conforto, charme e hospitalidade em um ambiente acolhedor para peregrinos, famílias e grupos.</p>
+          <div class="hero__actions">
+            <a href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20para%20meu%20grupo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." class="btn btn--gold" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Reservar pelo WhatsApp</a>
+            <a href="#acomodacoes" class="btn btn--line">Ver acomodações</a>
+          </div>
+          <ul class="amenities">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>Quartos confortáveis</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg>Ar-condicionado</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-Fi gratuito</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg>Café da manhã</li>
+          </ul>
+        </div>
+        <div class="hero__medal" aria-hidden="true">
+          <div class="medal">
+            <img class="medal__logo" src="assets/logo-sja.png" alt="" width="436" height="336">
+          </div>
         </div>
       </div>
-      <ul class="amenities">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg><span>Acomodações confortáveis</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg><span>Ar-condicionado</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg><span>Wi-Fi gratuito</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg><span>Café da manhã</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Localização estratégica</span></li>
-      </ul>
-      <svg class="ribbon ribbon--to-white" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path class="ribbon__fill" d="M0 40C260 -8 520 8 800 38S1260 70 1440 22V90H0Z"/><path class="ribbon__gold" d="M0 26C260 -14 520 0 800 30S1260 60 1440 6V26C1260 74 1080 68 800 40S260 -2 0 46Z"/></svg>
+      <svg class="hero__arc" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="hero__arc-gold" d="M0 120V96Q720 -24 1440 96V120Z"/><path class="hero__arc-fill" d="M0 120V110Q720 -6 1440 110V120Z"/></svg>
     </section>
 
     <section class="section" id="acomodacoes">
@@ -317,6 +323,6 @@
     <a href="#contato" class="bottom-nav__item" data-section="contato"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Contato</span></a>
   </nav>
 
-  <script src="script.js?v=20261221"></script>
+  <script src="script.js?v=20261221b"></script>
 </body>
 </html>
