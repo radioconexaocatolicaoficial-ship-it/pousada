@@ -111,8 +111,8 @@ h3 { font-size: 1.15rem; font-weight: 700; color: var(--blue); }
 
 /* ---------- Abertura: a janela colonial ---------- */
 .hero { position: relative; background: radial-gradient(38rem 30rem at 78% 42%, #ffe3a0 0%, rgba(255, 227, 160, 0) 70%), var(--wall); color: var(--navy); }
-.hero__inner { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(2rem, 5vw, 4.5rem); padding-block: calc(var(--header-h) + clamp(2rem, 5vw, 3.5rem)) clamp(2.5rem, 5vw, 3.5rem); }
-.hero__title { font-size: clamp(2.3rem, 1.4rem + 3vw, 3.7rem); font-weight: 700; line-height: 1.05; color: var(--navy); }
+.hero__inner { display: grid; grid-template-columns: .78fr 1.22fr; align-items: center; gap: clamp(2rem, 4vw, 3.5rem); width: min(1320px, 100% - 2.5rem); padding-block: calc(var(--header-h) + clamp(2rem, 5vw, 3.5rem)) clamp(2.5rem, 5vw, 3.5rem); }
+.hero__title { font-size: clamp(2.2rem, 1.4rem + 2.4vw, 3.3rem); font-weight: 700; line-height: 1.05; color: var(--navy); }
 .hero__pre { display: block; font: italic 600 .5em/1.3 var(--serif); color: var(--gold-text); }
 .flourish { height: 14px; background: var(--gold-metal); clip-path: polygon(0 50%, 47% 25%, 48.5% 50%, 50% 0, 51.5% 50%, 53% 25%, 100% 50%, 53% 75%, 51.5% 50%, 50% 100%, 48.5% 50%, 47% 75%); }
 .hero .flourish { margin: 1.1rem 0 1rem; width: min(300px, 80%); }
@@ -122,11 +122,9 @@ h3 { font-size: 1.15rem; font-weight: 700; color: var(--blue); }
 .hero__place .icon { width: 18px; height: 18px; color: var(--gold-deep); }
 
 /* A foto dentro de uma janela em arco, com a moldura azul da fachada */
-.hero__window { position: relative; justify-self: center; width: min(420px, 100%); }
-.hero__window picture { display: block; aspect-ratio: 4 / 5; border-radius: 999px 999px 14px 14px; padding: 10px; background: var(--blue); box-shadow: inset 0 0 0 3px var(--navy), 0 0 0 4px var(--wall), 0 0 0 6px var(--gold), 0 30px 50px -20px rgba(6, 26, 64, .55); }
-.hero__window picture img { width: 100%; height: 100%; object-fit: cover; object-position: 2% 50%; border-radius: 999px 999px 6px 6px; }
-.hero__seal { position: absolute; left: 50%; bottom: -34px; translate: -50% 0; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: var(--navy); border: 3px solid var(--gold); box-shadow: 0 0 0 5px var(--wall), 0 10px 24px rgba(6, 26, 64, .4); }
-.hero__seal img { width: 70%; }
+.hero__window { position: relative; width: 100%; }
+.hero__window picture { display: block; aspect-ratio: 16 / 10.5; border-radius: 50% 50% 14px 14px / 34% 34% 14px 14px; padding: 12px; background: var(--blue); box-shadow: inset 0 0 0 3px var(--navy), 0 0 0 5px var(--wall), 0 0 0 7px var(--gold), 0 40px 60px -25px rgba(6, 26, 64, .6); }
+.hero__window picture img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; border-radius: 50% 50% 6px 6px / 33% 33% 6px 6px; }
 
 /* Faixa da varanda: gradil branco sobre o azul */
 .varanda { position: relative; margin-top: calc(2.5rem + 26px); background: var(--navy); color: var(--white); }
@@ -252,7 +250,7 @@ h3 { font-size: 1.15rem; font-weight: 700; color: var(--blue); }
   .hero__content { display: grid; justify-items: center; }
   .hero .flourish { margin-inline: auto; }
   .hero__actions { justify-content: center; }
-  .hero__window { width: min(280px, 70%); }
+  .hero__window { order: -1; width: min(640px, 100%); justify-self: center; }
   .amenities { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .9rem 1rem; }
   .rooms { grid-template-columns: repeat(2, 1fr); }
   .about, .radio__inner, .bible, .contact { grid-template-columns: minmax(0, 1fr); }
@@ -274,8 +272,9 @@ h3 { font-size: 1.15rem; font-weight: 700; color: var(--blue); }
   .radio-pill__text strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .header__cta { padding-inline: .9rem; font-size: .92rem; }
   .hero__inner { gap: 2.5rem; padding-block: calc(var(--header-h) + 1.5rem) 2rem; }
-  .hero__window { width: min(220px, 62%); }
-  .hero__seal { width: 74px; height: 74px; bottom: -26px; }
+  .hero__window { width: 100%; }
+  .hero__window picture { aspect-ratio: 4 / 3; padding: 7px; border-radius: 50% 50% 10px 10px / 26% 26% 10px 10px; }
+  .hero__window picture img { object-position: 52% 60%; border-radius: 50% 50% 5px 5px / 25% 25% 5px 5px; }
   .hero__title { font-size: 2.2rem; }
   .hero__place { font-size: .8rem; justify-content: center; text-align: left; }
   .amenities { grid-template-columns: 1fr 1fr; }
