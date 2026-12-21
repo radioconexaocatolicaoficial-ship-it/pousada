@@ -2,6 +2,22 @@
  * Pousada São José de Anchieta: interatividade
  */
 
+/* Quartos: setas que rolam a lista */
+(function () {
+  'use strict';
+  const list = document.querySelector('[data-rooms]');
+  if (!list) return;
+  document.querySelectorAll('[data-scroll]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const card = list.querySelector('.room');
+      const step = card ? card.getBoundingClientRect().width + 20 : list.clientWidth;
+      const index = Math.round(list.scrollLeft / step) + Number(btn.dataset.scroll);
+      const max = list.scrollWidth - list.clientWidth;
+      list.scrollTo({ left: Math.max(0, Math.min(max, index * step)), behavior: 'smooth' });
+    });
+  });
+})();
+
 /* Cabeçalho: transparente sobre a foto, sólido ao rolar */
 (function () {
   'use strict';
