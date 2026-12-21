@@ -1,23 +1,83 @@
-/**
- * Pousada São José de Anchieta: interatividade
- */
-
-/* Quartos: setas que rolam a lista */
+/* Caixa de reserva: abas e mensagem pronta para o WhatsApp */
 (function () {
   'use strict';
-  const list = document.querySelector('[data-rooms]');
-  if (!list) return;
-  document.querySelectorAll('[data-scroll]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      const card = list.querySelector('.room');
-      const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
-      const step = card ? card.getBoundingClientRect().width + gap : list.clientWidth;
-      const index = Math.round(list.scrollLeft / step) + Number(btn.dataset.scroll);
-      const max = list.scrollWidth - list.clientWidth;
-      list.scrollTo({ left: Math.max(0, Math.min(max, index * step)), behavior: 'smooth' });
+  const tabs = Array.from(document.querySelectorAll('.booking__tab'));
+  if (!tabs.length) return;
+  const select = function (tab) {
+    tabs.forEach(function (t) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  };
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(tab); });
+    tab.addEventListener('keydown', function (e) {
+      const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!dir) return;
+      const next = tabs[(i + dir + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+
+  const br = function (value) {
+    if (!value) return 'a combinar';
+    const p = value.split('-');
+    return p[2] + '/' + p[1] + '/' + p[0];
+  };
+  const today = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll('input[type="date"]').forEach(function (input) { input.min = today; });
+  const entrada = document.querySelector('[name="entrada"]');
+  const saida = document.querySelector('[name="saida"]');
+  if (entrada && saida) entrada.addEventListener('change', function () { saida.min = entrada.value; });
+
+  document.querySelectorAll('[data-booking]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const f = form.elements;
+      let text;
+      if (form.dataset.booking === 'estadia') {
+        text = 'Olá! Gostaria de consultar disponibilidade na Pousada São José de Anchieta.\n' +
+          'Entrada: ' + br(f.entrada.value) + '\nSaída: ' + br(f.saida.value) + '\nHóspedes: ' + f.hospedes.value;
+      } else {
+        text = 'Olá! Gostaria de um orçamento para a minha caravana na Pousada São José de Anchieta.\n' +
+          'Evento: ' + f.evento.value + '\nPessoas: ' + (f.pessoas.value || 'a definir') +
+          (f.cidade.value ? '\nCidade de origem: ' + f.cidade.value : '');
+      }
+      window.open('https://wa.me/5511970972608?text=' + encodeURIComponent(text), '_blank', 'noopener');
     });
   });
 })();
+
+/* Quartos: foto grande com miniaturas */
+(function () {
+  'use strict';
+  const viewer = document.querySelector('[data-viewer]');
+  if (!viewer) return;
+  const main = viewer.querySelector('[data-viewer-main]');
+  const name = viewer.querySelector('[data-viewer-name]');
+  const thumbs = Array.from(viewer.querySelectorAll('.viewer__thumb'));
+  let current = 0;
+  const show = function (i) {
+    current = (i + thumbs.length) % thumbs.length;
+    const t = thumbs[current];
+    main.src = t.dataset.src;
+    main.alt = t.dataset.alt;
+    name.textContent = t.dataset.name;
+    thumbs.forEach(function (b, j) { if (j === current) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+  thumbs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); }); });
+  viewer.querySelectorAll('[data-viewer-step]').forEach(function (b) {
+    b.addEventListener('click', function () { show(current + Number(b.dataset.viewerStep)); });
+  });
+})();
+
+/**
+ * Pousada São José de Anchieta: interatividade
+ */
 
 /* Cabeçalho: transparente sobre a foto, sólido ao rolar */
 (function () {
