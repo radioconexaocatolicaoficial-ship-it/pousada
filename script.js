@@ -1,161 +1,14 @@
 /**
- * Pousada São José de Anchieta — Interatividade
+ * Pousada São José de Anchieta: interatividade
  */
 
 (function () {
   'use strict';
 
-  const contatoForm = document.getElementById('contatoForm');
-  const formFeedback = document.getElementById('formFeedback');
   const bottomNavItems = document.querySelectorAll('.bottom-nav__item[data-section]');
-  const sections = document.querySelectorAll('section[id]');
-  const menuToggle = document.getElementById('menuToggle');
-  const headerNav = document.getElementById('headerNav');
-  const header = document.querySelector('.header');
-
-  /* ============================================================
-     HEADER SCROLL - OCULTAR LOGO
-     ============================================================ */
-  let lastScroll = 0;
-  
-  window.addEventListener('scroll', function() {
-    const currentScroll = window.pageYOffset;
-    
-    // Adiciona classe 'scrolled' quando rolar mais de 100px
-    if (currentScroll > 100) {
-      header.classList.add('scrolled');
-    } else {
-      header.classList.remove('scrolled');
-    }
-    
-    lastScroll = currentScroll;
-  });
-
-  /* ============================================================
-     MENU MOBILE TOGGLE
-     ============================================================ */
-  if (menuToggle && headerNav) {
-    menuToggle.addEventListener('click', function() {
-      headerNav.classList.toggle('active');
-      menuToggle.classList.toggle('active');
-    });
-
-    // Fechar menu ao clicar em um link
-    const navLinks = headerNav.querySelectorAll('a');
-    navLinks.forEach(function(link) {
-      link.addEventListener('click', function() {
-        headerNav.classList.remove('active');
-        menuToggle.classList.remove('active');
-      });
-    });
-
-    // Fechar menu ao clicar fora
-    document.addEventListener('click', function(e) {
-      if (!headerNav.contains(e.target) && !menuToggle.contains(e.target)) {
-        headerNav.classList.remove('active');
-        menuToggle.classList.remove('active');
-      }
-    });
-  }
-
-  /* ============================================================
-     CARROSSEL DO BANNER
-     ============================================================ */
-  const heroSlides = document.querySelectorAll('.hero__slide');
-  const heroDotsContainer = document.getElementById('heroDots');
-  const heroPrev = document.getElementById('heroPrev');
-  const heroNext = document.getElementById('heroNext');
-  let heroIndex = 0;
-  let heroTimer = null;
-
-  function goToSlide(index) {
-    if (!heroSlides.length) return;
-
-    heroIndex = (index + heroSlides.length) % heroSlides.length;
-
-    heroSlides.forEach(function (slide, i) {
-      slide.classList.toggle('hero__slide--active', i === heroIndex);
-    });
-
-    if (heroDotsContainer) {
-      heroDotsContainer.querySelectorAll('.hero__dot').forEach(function (dot, i) {
-        dot.classList.toggle('hero__dot--active', i === heroIndex);
-        dot.setAttribute('aria-selected', i === heroIndex ? 'true' : 'false');
-      });
-    }
-  }
-
-  function startHeroAutoplay() {
-    stopHeroAutoplay();
-    heroTimer = setInterval(function () {
-      goToSlide(heroIndex + 1);
-    }, 5000);
-  }
-
-  function stopHeroAutoplay() {
-    if (heroTimer) {
-      clearInterval(heroTimer);
-      heroTimer = null;
-    }
-  }
-
-  if (heroSlides.length && heroDotsContainer) {
-    heroSlides.forEach(function (_, i) {
-      const dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'hero__dot' + (i === 0 ? ' hero__dot--active' : '');
-      dot.setAttribute('role', 'tab');
-      dot.setAttribute('aria-label', 'Ir para imagem ' + (i + 1));
-      dot.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
-      dot.addEventListener('click', function () {
-        goToSlide(i);
-        startHeroAutoplay();
-      });
-      heroDotsContainer.appendChild(dot);
-    });
-
-    if (heroPrev) {
-      heroPrev.addEventListener('click', function () {
-        goToSlide(heroIndex - 1);
-        startHeroAutoplay();
-      });
-    }
-
-    if (heroNext) {
-      heroNext.addEventListener('click', function () {
-        goToSlide(heroIndex + 1);
-        startHeroAutoplay();
-      });
-    }
-
-    function preloadSlide(index) {
-      const slide = heroSlides[(index + heroSlides.length) % heroSlides.length];
-      if (!slide) return;
-      const img = slide.querySelector('img');
-      if (img && !img.complete) {
-        const preload = new Image();
-        if (img.srcset) preload.srcset = img.srcset;
-        if (img.sizes) preload.sizes = img.sizes;
-        preload.src = img.currentSrc || img.src;
-      }
-    }
-
-    const originalGoToSlide = goToSlide;
-    goToSlide = function (index) {
-      originalGoToSlide(index);
-      preloadSlide(heroIndex + 1);
-      preloadSlide(heroIndex - 1);
-    };
-    preloadSlide(1);
-
-    const carousel = document.getElementById('heroCarousel');
-    if (carousel) {
-      carousel.addEventListener('mouseenter', stopHeroAutoplay);
-      carousel.addEventListener('mouseleave', startHeroAutoplay);
-    }
-
-    startHeroAutoplay();
-  }
+  const sections = Array.from(bottomNavItems, function (item) {
+    return document.getElementById(item.dataset.section);
+  }).filter(Boolean);
 
   /* ============================================================
      NAVEGAÇÃO INFERIOR — destaque da seção ativa
@@ -186,72 +39,6 @@
     updateBottomNav();
   }
 
-  /* ============================================================
-     FORMULÁRIO DE CONTATO
-     ============================================================ */
-  if (contatoForm && formFeedback) {
-    contatoForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-
-      const nome = document.getElementById('nome');
-      const email = document.getElementById('email');
-      const mensagem = document.getElementById('mensagem');
-
-      formFeedback.className = 'form__feedback';
-      formFeedback.textContent = '';
-
-      if (!nome.value.trim() || !email.value.trim() || !mensagem.value.trim()) {
-        formFeedback.textContent = 'Por favor, preencha todos os campos.';
-        formFeedback.classList.add('form__feedback--error');
-        return;
-      }
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
-        formFeedback.textContent = 'Informe um e-mail válido.';
-        formFeedback.classList.add('form__feedback--error');
-        return;
-      }
-
-      formFeedback.textContent = 'Mensagem enviada com sucesso! Entraremos em contato em breve.';
-      formFeedback.classList.add('form__feedback--success');
-      contatoForm.reset();
-
-      setTimeout(function () {
-        formFeedback.textContent = '';
-        formFeedback.className = 'form__feedback';
-      }, 5000);
-    });
-  }
-
-  /* ============================================================
-     ANIMAÇÃO DE ENTRADA
-     ============================================================ */
-  const animatedElements = document.querySelectorAll(
-    '.evento-card, .suite-card, .sobre__layout, .cafe__item, .galeria__item, .contato__layout'
-  );
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
-    );
-
-    animatedElements.forEach(function (el, index) {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(20px)';
-      el.style.transition = 'opacity 0.55s ease ' + (index % 4) * 0.08 + 's, transform 0.55s ease ' + (index % 4) * 0.08 + 's';
-      observer.observe(el);
-    });
-  }
-  
   /* ============================================================
      BÍBLIA SAGRADA - API
      ============================================================ */
@@ -764,72 +551,109 @@
     return versiculos;
   }
 
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && bibliaModal) bibliaModal.classList.remove('active');
+  });
+
 })();
 
-  /* ============================================================
-     RÁDIO CONEXÃO CATÓLICA
-     ============================================================ */
-  const radioPlayBtn = document.getElementById('radioPlayBtn');
-  const headerRadioBtn = document.getElementById('headerRadioBtn');
-  const radioPlayer = document.getElementById('radioPlayer');
-  let isPlaying = false;
+/* ============================================================
+   RÁDIO CONEXÃO CATÓLICA
+   Mesmo stream e mesma API usados pelo player de conexaocatolica.com
+   ============================================================ */
+(function () {
+  'use strict';
 
-  function updateRadioButtons(playing) {
-    if (radioPlayBtn) {
-      if (playing) {
-        radioPlayBtn.classList.add('playing');
-        radioPlayBtn.querySelector('.radio-banner__btn-text').textContent = 'Pausar Rádio';
-      } else {
-        radioPlayBtn.classList.remove('playing');
-        radioPlayBtn.querySelector('.radio-banner__btn-text').textContent = 'Ouvir Conexão Católica';
-      }
+  const STREAM = 'https://cast5.hoost.com.br:8195/stream';
+  const NOW_PLAYING = 'https://cast5.hoost.com.br/api/nowplaying/ogvopund';
+  const CONNECT_TIMEOUT = 20000;
+  const LABELS = {
+    idle: 'Ouvir ao vivo',
+    loading: 'Conectando...',
+    playing: 'Ao vivo agora',
+    error: 'Falhou. Tentar de novo'
+  };
+
+  const toggles = document.querySelectorAll('[data-radio-toggle]');
+  const statuses = document.querySelectorAll('[data-radio-status]');
+  const song = document.querySelector('[data-radio-song]');
+  const artist = document.querySelector('[data-radio-artist]');
+  const volume = document.getElementById('radioVolume');
+  const audio = new Audio();
+  audio.preload = 'none';
+  let state = 'idle';
+  let connectTimer = null;
+
+  function setState(next) {
+    state = next;
+    clearTimeout(connectTimer);
+    if (next === 'loading') {
+      connectTimer = setTimeout(function () { stop('error'); }, CONNECT_TIMEOUT);
     }
-    
-    if (headerRadioBtn) {
-      if (playing) {
-        headerRadioBtn.classList.add('playing');
-      } else {
-        headerRadioBtn.classList.remove('playing');
-      }
-    }
-  }
-
-  function toggleRadio() {
-    if (isPlaying) {
-      radioPlayer.pause();
-      isPlaying = false;
-      updateRadioButtons(false);
-    } else {
-      radioPlayer.play().then(function() {
-        isPlaying = true;
-        updateRadioButtons(true);
-      }).catch(function(error) {
-        console.error('Erro ao reproduzir rádio:', error);
-        alert('Não foi possível conectar à rádio. Tente novamente.');
-      });
-    }
-  }
-
-  if (radioPlayBtn && radioPlayer) {
-    radioPlayBtn.addEventListener('click', toggleRadio);
-  }
-
-  if (headerRadioBtn && radioPlayer) {
-    headerRadioBtn.addEventListener('click', toggleRadio);
-  }
-
-  if (radioPlayer) {
-    // Atualizar botão se o áudio parar por outro motivo
-    radioPlayer.addEventListener('pause', function() {
-      if (isPlaying) {
-        isPlaying = false;
-        updateRadioButtons(false);
-      }
+    const active = isActive();
+    document.documentElement.dataset.radio = next;
+    toggles.forEach(function (btn) {
+      btn.setAttribute('aria-label', (active ? 'Parar' : 'Ouvir') + ' a Rádio Conexão Católica');
     });
-
-    radioPlayer.addEventListener('error', function() {
-      isPlaying = false;
-      updateRadioButtons(false);
-      console.error('Erro no stream da rádio');
-    });
+    statuses.forEach(function (el) { el.textContent = LABELS[next]; });
   }
+
+  function isActive() { return state === 'playing' || state === 'loading'; }
+
+  function play() {
+    setState('loading');
+    // O parâmetro evita retomar áudio antigo do cache: é sempre o ao vivo.
+    audio.src = STREAM + '?t=' + Date.now();
+    audio.play().catch(function (err) {
+      if (err.name !== 'AbortError') stop('error');
+    });
+    updateSong();
+  }
+
+  // Remover o src encerra o download do stream; só pausar continuaria gastando dados.
+  function stop(next) {
+    setState(next || 'idle');
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+  }
+
+  audio.addEventListener('playing', function () { setState('playing'); });
+  audio.addEventListener('waiting', function () { if (isActive()) setState('loading'); });
+  audio.addEventListener('pause', function () { if (state === 'playing') stop(); });
+  audio.addEventListener('ended', function () { if (isActive()) stop('error'); });
+  audio.addEventListener('error', function () { if (isActive()) stop('error'); });
+
+  toggles.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (isActive()) stop();
+      else play();
+    });
+  });
+
+  if (volume) {
+    audio.volume = Number(volume.value);
+    volume.addEventListener('input', function () { audio.volume = Number(volume.value); });
+  }
+
+  function updateSong() {
+    fetch(NOW_PLAYING, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (data) {
+        const s = (data.now_playing && data.now_playing.song) || {};
+        // Vinhetas e hora certa não são músicas
+        const isSong = s.title && !/^(vh[-_ ]|vinheta|hora certa)/i.test(s.title);
+        const title = isSong ? s.title : 'Programação ao vivo';
+        const by = (isSong && s.artist) || 'Conexão Católica';
+        if (song) song.textContent = title;
+        if (artist) artist.textContent = by;
+        if ('mediaSession' in navigator) {
+          navigator.mediaSession.metadata = new MediaMetadata({ title: title, artist: by, album: 'Rádio Conexão Católica' });
+        }
+      })
+      .catch(function () { /* o nome da música é opcional; a rádio toca sem ele */ });
+  }
+
+  updateSong();
+  setInterval(function () { if (state === 'playing') updateSong(); }, 20000);
+})();
