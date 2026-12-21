@@ -29,9 +29,11 @@
   };
   const today = new Date().toISOString().slice(0, 10);
   document.querySelectorAll('input[type="date"]').forEach(function (input) { input.min = today; });
-  const entrada = document.querySelector('[name="entrada"]');
-  const saida = document.querySelector('[name="saida"]');
-  if (entrada && saida) entrada.addEventListener('change', function () { saida.min = entrada.value; });
+  document.querySelectorAll('[data-booking]').forEach(function (form) {
+    const entrada = form.elements.entrada;
+    const saida = form.elements.saida;
+    if (entrada && saida) entrada.addEventListener('change', function () { saida.min = entrada.value; });
+  });
 
   document.querySelectorAll('[data-booking]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
@@ -41,6 +43,10 @@
       if (form.dataset.booking === 'estadia') {
         text = 'Olá! Gostaria de consultar disponibilidade na Pousada São José de Anchieta.\n' +
           'Entrada: ' + br(f.entrada.value) + '\nSaída: ' + br(f.saida.value) + '\nHóspedes: ' + f.hospedes.value;
+      } else if (form.dataset.booking === 'familia') {
+        text = 'Olá! Gostaria de consultar hospedagem para a minha família na Pousada São José de Anchieta.\n' +
+          'Entrada: ' + br(f.entrada.value) + '\nSaída: ' + br(f.saida.value) +
+          '\nAdultos: ' + f.adultos.value + '\nCrianças: ' + f.criancas.value;
       } else {
         text = 'Olá! Gostaria de um orçamento para a minha caravana na Pousada São José de Anchieta.\n' +
           'Evento: ' + f.evento.value + '\nPessoas: ' + (f.pessoas.value || 'a definir') +

@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222d">
+  <link rel="stylesheet" href="style.css?v=20261222e">
   <link rel="icon" href="assets/favicon-sja.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/favicon-sja.png">
 </head>
@@ -44,7 +44,7 @@
   <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 11 5 20 4c0 9-5 15-14 15M5 19l8-8"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></symbol>
   <symbol id="i-pray" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v7M9 6.500h6M7 21l1.500-7L12 12l3.500 2L17 21"/></symbol>
-  </svg>
+    </svg>
 
   <header class="header">
     <div class="header__inner">
@@ -90,13 +90,20 @@
     <section class="booking" aria-label="Consultar disponibilidade">
       <div class="booking__tabs" role="tablist">
         <button role="tab" id="tab-estadia" aria-controls="painel-estadia" aria-selected="true" class="booking__tab"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Hospedagem</button>
+        <button role="tab" id="tab-familia" aria-controls="painel-familia" aria-selected="false" tabindex="-1" class="booking__tab"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg> Família</button>
         <button role="tab" id="tab-caravana" aria-controls="painel-caravana" aria-selected="false" tabindex="-1" class="booking__tab"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg> Caravanas</button>
-        <button role="tab" id="tab-radio" aria-controls="painel-radio" aria-selected="false" tabindex="-1" class="booking__tab"><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg> Rádio ao vivo</button>
       </div>
       <form class="booking__panel" id="painel-estadia" role="tabpanel" aria-labelledby="tab-estadia" data-booking="estadia">
         <label class="bfield"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Entrada<input type="date" name="entrada" required></span></label>
         <label class="bfield"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Saída<input type="date" name="saida" required></span></label>
         <label class="bfield"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>Hóspedes<select name="hospedes"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>Mais de 10</option></select></span></label>
+        <button class="btn btn--gold" type="submit">Consultar disponibilidade <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </form>
+      <form class="booking__panel booking__panel--4" id="painel-familia" role="tabpanel" aria-labelledby="tab-familia" data-booking="familia" hidden>
+        <label class="bfield"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Entrada<input type="date" name="entrada" required></span></label>
+        <label class="bfield"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>Saída<input type="date" name="saida" required></span></label>
+        <label class="bfield"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>Adultos<select name="adultos"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></span></label>
+        <label class="bfield"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span>Crianças<select name="criancas"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></span></label>
         <button class="btn btn--gold" type="submit">Consultar disponibilidade <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </form>
       <form class="booking__panel" id="painel-caravana" role="tabpanel" aria-labelledby="tab-caravana" data-booking="caravana" hidden>
@@ -105,14 +112,6 @@
         <label class="bfield"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Cidade de origem<input type="text" name="cidade" placeholder="Ex.: Campinas, SP"></span></label>
         <button class="btn btn--gold" type="submit">Pedir orçamento <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </form>
-      <div class="booking__panel booking__panel--radio" id="painel-radio" role="tabpanel" aria-labelledby="tab-radio" hidden>
-        <button class="player__btn" type="button" data-radio-toggle aria-label="Ouvir a Rádio Conexão Católica"><span class="play-icon" aria-hidden="true"></span></button>
-        <div class="bradio__info">
-          <p class="bradio__status" data-radio-status aria-live="polite">Ouvir ao vivo</p>
-          <p class="bradio__song"><span data-radio-song>Programação ao vivo</span> · <span data-radio-artist>Conexão Católica</span></p>
-        </div>
-        <label class="bradio__volume"><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg><input type="range" id="radioVolume" min="0" max="1" step="0.05" value="0.8" aria-label="Volume"></label>
-      </div>
     </section>
 
     <section class="rest" id="quartos">
@@ -292,10 +291,12 @@
         <div class="band__card" id="radio">
           <h3>Rádio Conexão Católica</h3>
           <p>Música católica e pregações ao vivo, 24 horas por dia.</p>
+          <p class="band__song"><span data-radio-song>Programação ao vivo</span> · <span data-radio-artist>Conexão Católica</span></p>
           <button class="band__play" type="button" data-radio-toggle aria-label="Ouvir a Rádio Conexão Católica">
             <span data-radio-status>Ouvir ao vivo</span>
             <span class="play-icon" aria-hidden="true"></span>
           </button>
+          <label class="band__volume"><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg><input type="range" id="radioVolume" min="0" max="1" step="0.05" value="0.8" aria-label="Volume da rádio"></label>
         </div>
       </div>
     </section>
@@ -333,6 +334,6 @@
     <a href="#contato" class="bottom-nav__item" data-section="contato"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Contato</span></a>
   </nav>
 
-  <script src="script.js?v=20261222d"></script>
+  <script src="script.js?v=20261222e"></script>
 </body>
 </html>
