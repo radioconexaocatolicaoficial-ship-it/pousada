@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222zc">
+  <link rel="stylesheet" href="style.css?v=20261222zd">
   <link rel="icon" href="assets/favicon-sja.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/favicon-sja.png">
 </head>
@@ -50,7 +50,7 @@
   <symbol id="i-stairs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5h5V5h3"/></symbol>
                                           <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.500A2.500 2.500 0 0 1 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500zM4 20.500A2.500 2.500 0 0 0 6.500 21H20M12 7v6M9.500 9.500h5"/></symbol>
       <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/></symbol>
-      </svg>
+        </svg>
 
   <header class="header">
     <div class="header__inner">
@@ -1160,39 +1160,58 @@
           <p>Leia a Palavra e reze o terço guiado pelo celular, no quarto ou onde você estiver. Funciona direto no navegador, sem instalar nada.</p>
         </div>
         <div class="oracao__grid">
-          <article class="ot ot--biblia">
-            <div class="ot__rosario" aria-hidden="true">
-              <svg viewBox="0 0 220 300" data-livro>
-                <g class="livro__raios"><path d="M110 96V58M88 100 72 66M132 100l16-34M68 108 44 82M152 108l24-26"/></g>
-                <path class="livro__pagina" d="M110 122C86 108 54 106 22 114v104c32-8 64-6 88 8z"/>
-                <path class="livro__pagina" d="M110 122c24-14 56-16 88-8v104c-32-8-64-6-88 8z"/>
-                <path class="livro__lombada" d="M110 122v104"/>
-                <g data-linhas></g>
-                <path class="livro__fita" d="M140 220v46l7-7 7 7v-50"/>
+          <article class="obb">
+            <div class="obb__livro" aria-hidden="true">
+              <svg viewBox="0 0 200 270">
+                <defs>
+                  <linearGradient id="obbCouro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f3f7c"/><stop offset=".55" stop-color="#0f2552"/><stop offset="1" stop-color="#081631"/></linearGradient>
+                  <linearGradient id="obbOuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbeccb"/><stop offset=".5" stop-color="#e3c48d"/><stop offset="1" stop-color="#b08643"/></linearGradient>
+                  <linearGradient id="obbBrilho" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".1"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                  <pattern id="obbFolhas" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="3" fill="#d9b673"/><rect width="4" height="1" fill="#f6e6c0"/></pattern>
+                  <filter id="obbTextura"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+                  <filter id="obbSombra" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+                </defs>
+                <ellipse cx="104" cy="252" rx="78" ry="7" fill="#0b1d3f" opacity=".28" filter="url(#obbSombra)"/>
+                <path d="M162 22 176 31v206l-14-5z" fill="url(#obbFolhas)"/>
+                <path d="M40 232h122l14 5H54z" fill="#c9a35e"/>
+                <rect x="24" y="14" width="140" height="220" rx="7" fill="url(#obbCouro)"/>
+                <rect x="24" y="14" width="140" height="220" rx="7" fill="#fff" filter="url(#obbTextura)"/>
+                <rect x="24" y="14" width="16" height="220" rx="5" fill="#06122a" opacity=".55"/>
+                <path d="M26 46h12M26 52h12M26 196h12M26 202h12" stroke="#e3c48d" stroke-width="1.2" opacity=".7"/>
+                <rect x="50" y="30" width="100" height="188" rx="3" fill="none" stroke="url(#obbOuro)" stroke-width="1.6"/>
+                <rect x="56" y="36" width="88" height="176" rx="2" fill="none" stroke="#e3c48d" stroke-width=".7" opacity=".7"/>
+                <text x="100" y="62" text-anchor="middle" fill="url(#obbOuro)" font-family="Playfair Display, Georgia, serif" font-size="11" letter-spacing="2.5">BÍBLIA</text>
+                <text x="100" y="76" text-anchor="middle" fill="url(#obbOuro)" font-family="Playfair Display, Georgia, serif" font-size="8" letter-spacing="2.5">SAGRADA</text>
+                <path d="M96 96h8v26h22v8h-22v52h-8v-52H74v-8h22z" fill="url(#obbOuro)"/>
+                <rect x="24" y="14" width="140" height="220" rx="7" fill="url(#obbBrilho)"/>
+                <path d="M122 232v30l6-6 6 6v-30z" fill="#b08643"/>
               </svg>
             </div>
-            <div class="ot__corpo">
+            <div class="obb__corpo">
               <header>
                 <h3>Bíblia Sagrada</h3>
-                <p>Palavra do dia, tradução Ave-Maria</p>
-                <blockquote class="ob__verso" data-verso-texto>Com efeito, de tal modo Deus amou o mundo, que lhe deu seu Filho único, para que todo o que nele crer não pereça, mas tenha a vida eterna.</blockquote>
-                <a class="ob__ref" href="biblia.html#sao-joao-3-16" data-verso-link>São João 3,16</a>
+                <p>Tradução Ave-Maria, 73 livros</p>
               </header>
-              <form class="ob__busca" action="biblia.html" method="get" role="search">
+              <figure class="obb__verso">
+                <figcaption>Palavra do dia</figcaption>
+                <blockquote data-verso-texto>Com efeito, de tal modo Deus amou o mundo, que lhe deu seu Filho único, para que todo o que nele crer não pereça, mas tenha a vida eterna.</blockquote>
+                <a href="biblia.html#sao-joao-3-16" data-verso-link>São João 3,16</a>
+              </figure>
+              <form class="obb__busca" action="biblia.html" method="get" role="search">
                 <label for="oracaoRef" class="sr-only">Procurar passagem bíblica</label>
                 <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
                 <input id="oracaoRef" name="ref" type="search" placeholder="Procure: Jo 3,16" autocomplete="off" required>
                 <button type="submit">Ler</button>
               </form>
-              <ul class="ot__lista ob__atalhos" aria-label="Passagens conhecidas">
-                <li><a href="biblia.html#salmos-22">O Senhor é meu pastor</a></li>
-                <li><a href="biblia.html#sao-mateus-5">As Bem-aventuranças</a></li>
-                <li><a href="biblia.html#i-corintios-13">O Hino à caridade</a></li>
-                <li><a href="biblia.html#sao-lucas-15">A parábola do Filho pródigo</a></li>
-              </ul>
-              <div class="ot__acoes">
-                <a class="ot__rezar" href="biblia.html">Abrir a Bíblia</a>
-                <a class="ot__mis" href="biblia.html#sao-mateus-1">Começar pelos Evangelhos</a>
+              <nav class="obb__atalhos" aria-label="Passagens conhecidas">
+                <a href="biblia.html#salmos-22">O Senhor é meu pastor</a>
+                <a href="biblia.html#sao-mateus-5">Bem-aventuranças</a>
+                <a href="biblia.html#i-corintios-13">Hino à caridade</a>
+                <a href="biblia.html#sao-lucas-15">Filho pródigo</a>
+              </nav>
+              <div class="obb__acoes">
+                <a class="obb__abrir" href="biblia.html">Abrir a Bíblia</a>
+                <a class="obb__link" href="biblia.html#sao-mateus-1">Começar pelos Evangelhos</a>
               </div>
             </div>
           </article>
@@ -1384,6 +1403,6 @@
     <a href="#contato" class="bottom-nav__item" data-section="contato"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>Contato</span></a>
   </nav>
 
-  <script src="script.js?v=20261222zc"></script>
+  <script src="script.js?v=20261222zd"></script>
 </body>
 </html>

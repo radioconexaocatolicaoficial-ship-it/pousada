@@ -936,31 +936,3 @@
   });
   acender(0);
 })();
-
-// Livro aberto no cartão da Bíblia: linhas de texto que acendem ao passar pelos atalhos
-(function () {
-  var g = document.querySelector('[data-livro] [data-linhas]');
-  if (!g) return;
-  var NS = 'http://www.w3.org/2000/svg', linhas = [];
-  [0, 1].forEach(function (lado) {
-    for (var k = 0; k < 7; k++) {
-      var y = 136 + k * 12, x1 = lado ? 124 : 36, x2 = lado ? 184 : 96;
-      if (k === 6) { if (lado) x2 = 160; else x2 = 74; }
-      var curva = lado ? 'M' + x1 + ' ' + (y - 2) + 'Q' + ((x1 + x2) / 2) + ' ' + (y - 7) + ' ' + x2 + ' ' + (y - 4) : 'M' + x1 + ' ' + (y - 4) + 'Q' + ((x1 + x2) / 2) + ' ' + (y - 7) + ' ' + x2 + ' ' + (y - 2);
-      var p = document.createElementNS(NS, 'path');
-      p.setAttribute('d', curva); p.setAttribute('class', 'livro__linha');
-      g.appendChild(p); linhas.push(p);
-    }
-  });
-  var grupos = [[0, 1, 2], [3, 4, 5, 6], [7, 8, 9], [10, 11, 12, 13]];
-  var links = Array.prototype.slice.call(document.querySelectorAll('.ob__atalhos a'));
-  function acender(n) {
-    linhas.forEach(function (l, i) { l.classList.toggle('acesa', grupos[n].indexOf(i) > -1); });
-    links.forEach(function (a, i) { a.classList.toggle('ativo', i === n); });
-  }
-  links.forEach(function (a, i) {
-    a.addEventListener('mouseenter', function () { acender(i); });
-    a.addEventListener('focus', function () { acender(i); });
-  });
-  acender(0);
-})();
