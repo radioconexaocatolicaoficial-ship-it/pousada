@@ -936,3 +936,38 @@
   });
   acender(0);
 })();
+
+// Fotos da pousada em tela cheia: setas, teclado e deslizar no celular
+(function () {
+  var lb = document.getElementById('lightbox');
+  var itens = Array.prototype.slice.call(document.querySelectorAll('.gallery__abrir'));
+  if (!lb || !itens.length || typeof lb.showModal !== 'function') return;
+  var img = document.getElementById('lbImg'), cap = document.getElementById('lbCap'), conta = document.getElementById('lbConta');
+  var atual = 0, origem = null;
+  function mostrar(i) {
+    atual = (i + itens.length) % itens.length;
+    var f = itens[atual].querySelector('img');
+    img.src = f.currentSrc || f.src; img.alt = f.alt;
+    cap.textContent = itens[atual].parentNode.querySelector('figcaption').textContent;
+    conta.textContent = (atual + 1) + ' de ' + itens.length;
+    img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
+  }
+  itens.forEach(function (b, i) { b.addEventListener('click', function () { origem = b; mostrar(i); lb.showModal(); }); });
+  lb.addEventListener('click', function (e) {
+    var acao = e.target.closest('[data-lb]');
+    if (acao) { var a = acao.dataset.lb; if (a === 'fechar') lb.close(); else mostrar(atual + (a === 'prox' ? 1 : -1)); return; }
+    if (e.target === lb) lb.close();
+  });
+  lb.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') mostrar(atual + 1);
+    if (e.key === 'ArrowLeft') mostrar(atual - 1);
+  });
+  lb.addEventListener('close', function () { if (origem) origem.focus(); });
+  var x0 = null;
+  lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) mostrar(atual + (dx < 0 ? 1 : -1));
+  });
+})();

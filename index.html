@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222zf">
+  <link rel="stylesheet" href="style.css?v=20261222zg">
   <link rel="icon" href="assets/favicon-sja.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/favicon-sja.png">
 </head>
@@ -50,7 +50,7 @@
   <symbol id="i-stairs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5h5V5h3"/></symbol>
                                           <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.500A2.500 2.500 0 0 1 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500zM4 20.500A2.500 2.500 0 0 0 6.500 21H20M12 7v6M9.500 9.500h5"/></symbol>
       <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/></symbol>
-                  </svg>
+                    </svg>
 
   <header class="header">
     <div class="header__inner">
@@ -1302,17 +1302,28 @@
 
     <section class="gallery-sec" id="galeria">
       <div class="container">
-        <p class="label label--line">Por dentro da pousada</p>
-        <h2>Nossa Estrutura</h2>
+        <div class="gallery__head">
+          <div>
+            <p class="label label--line">Por dentro da pousada</p>
+            <h2>Nossa estrutura</h2>
+          </div>
+          <p>Ambientes simples, limpos e cuidados com carinho para você descansar entre uma celebração e outra. Toque em uma foto para ver em tela cheia.</p>
+        </div>
         <div class="gallery">
-          <figure><img src="assets/photos/08-fachada-frente.png" alt="Frente da pousada com dois andares e varanda" loading="lazy"><figcaption>Fachada</figcaption></figure>
-          <figure><img src="assets/photos/01-cafe-buffet.png" alt="Café da manhã servido no refeitório com vitral" loading="lazy"><figcaption>Café da manhã</figcaption></figure>
-          <figure><img src="assets/photos/19-corredor-varanda.png" alt="Varanda com vista para as montanhas" loading="lazy"><figcaption>Varanda com vista</figcaption></figure>
-          <figure><img src="assets/photos/04-refeitorio.png" alt="Refeitório com mesas e decoração de fé" loading="lazy"><figcaption>Refeitório</figcaption></figure>
-          <figure><img src="assets/photos/22-corredor-quartos.png" alt="Corredor externo dos quartos no andar superior" loading="lazy"><figcaption>Corredor dos quartos</figcaption></figure>
-          <figure><img src="assets/photos/25-hall-escada.png" alt="Hall com escada e plantas decorativas" loading="lazy"><figcaption>Hall de entrada</figcaption></figure>
+          <figure class="gallery__item"><button type="button" class="gallery__abrir" data-foto="0" aria-label="Ver foto em tela cheia: Fachada"><img src="assets/photos/08-fachada-frente.png" alt="Frente da pousada com dois andares e varanda" loading="lazy"></button><figcaption>Fachada</figcaption></figure>
+          <figure class="gallery__item"><button type="button" class="gallery__abrir" data-foto="1" aria-label="Ver foto em tela cheia: Café da manhã"><img src="assets/photos/01-cafe-buffet.png" alt="Café da manhã servido no refeitório com vitral" loading="lazy"></button><figcaption>Café da manhã</figcaption></figure>
+          <figure class="gallery__item"><button type="button" class="gallery__abrir" data-foto="2" aria-label="Ver foto em tela cheia: Varanda com vista"><img src="assets/photos/19-corredor-varanda.png" alt="Varanda com vista para as montanhas" loading="lazy"></button><figcaption>Varanda com vista</figcaption></figure>
+          <figure class="gallery__item"><button type="button" class="gallery__abrir" data-foto="3" aria-label="Ver foto em tela cheia: Refeitório"><img src="assets/photos/04-refeitorio.png" alt="Refeitório com mesas e decoração de fé" loading="lazy"></button><figcaption>Refeitório</figcaption></figure>
+          <figure class="gallery__item"><button type="button" class="gallery__abrir" data-foto="4" aria-label="Ver foto em tela cheia: Corredor dos quartos"><img src="assets/photos/22-corredor-quartos.png" alt="Corredor externo dos quartos no andar superior" loading="lazy"></button><figcaption>Corredor dos quartos</figcaption></figure>
+          <figure class="gallery__item"><button type="button" class="gallery__abrir" data-foto="5" aria-label="Ver foto em tela cheia: Hall de entrada"><img src="assets/photos/25-hall-escada.png" alt="Hall com escada e plantas decorativas" loading="lazy"></button><figcaption>Hall de entrada</figcaption></figure>
         </div>
       </div>
+      <dialog class="lb" id="lightbox" aria-label="Fotos da pousada">
+        <figure class="lb__fig"><img id="lbImg" alt=""><figcaption><strong id="lbCap"></strong><span id="lbConta"></span></figcaption></figure>
+        <button type="button" class="lb__btn lb__fechar" data-lb="fechar" aria-label="Fechar">&times;</button>
+        <button type="button" class="lb__btn lb__ant" data-lb="ant" aria-label="Foto anterior"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+        <button type="button" class="lb__btn lb__prox" data-lb="prox" aria-label="Próxima foto"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </dialog>
     </section>
 
 
@@ -1427,6 +1438,6 @@
     <a href="#contato" class="bottom-nav__item" data-section="contato"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>Contato</span></a>
   </nav>
 
-  <script src="script.js?v=20261222zf"></script>
+  <script src="script.js?v=20261222zg"></script>
 </body>
 </html>
