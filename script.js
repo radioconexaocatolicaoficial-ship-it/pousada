@@ -971,3 +971,85 @@
     if (Math.abs(dx) > 50) mostrar(atual + (dx < 0 ? 1 : -1));
   });
 })();
+
+// Localização: janelas de detalhes, atendimento aberto agora e previsão do tempo
+(function () {
+  var botoes = document.querySelectorAll('[data-wm]');
+  if (!botoes.length) return;
+  var origem = null;
+  botoes.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var d = document.getElementById(b.dataset.wm);
+      if (!d || typeof d.showModal !== 'function') return;
+      origem = b; d.showModal();
+      if (b.dataset.wm === 'wmTempo') carregarTempo();
+    });
+  });
+  document.querySelectorAll('dialog.wm').forEach(function (d) {
+    d.addEventListener('click', function (e) {
+      if (e.target === d || e.target.closest('[data-wm-fechar]')) d.close();
+    });
+    d.addEventListener('close', function () { if (origem) origem.focus({ preventScroll: true }); });
+  });
+
+  // Horário de Brasília para saber se o atendimento está aberto (7h às 21h)
+  function horaSP() {
+    try {
+      var p = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date());
+      var h = +p.find(function (x) { return x.type === 'hour'; }).value, m = +p.find(function (x) { return x.type === 'minute'; }).value;
+      return h + m / 60;
+    } catch (e) { var d = new Date(); return d.getHours() + d.getMinutes() / 60; }
+  }
+  function status() {
+    var aberto = (function (h) { return h >= 7 && h < 21; })(horaSP());
+    var chip = document.querySelector('[data-aberto]'), ponto = document.querySelector('[data-aberto-ponto]'), texto = document.querySelector('[data-aberto-texto]');
+    if (chip) { chip.textContent = aberto ? 'Aberto agora' : 'Fechado agora'; chip.classList.toggle('aberto', aberto); chip.classList.toggle('fechado', !aberto); }
+    if (ponto) { ponto.classList.toggle('aberto', aberto); ponto.classList.toggle('fechado', !aberto); }
+    if (texto) texto.textContent = aberto ? 'Aberto agora, atendemos até as 21h' : 'Fechado agora, voltamos às 7h';
+  }
+  status(); setInterval(status, 60000);
+
+  // Previsão do tempo (Open-Meteo, sem chave)
+  var COD = {
+    0: ['Céu limpo', '☀️'], 1: ['Poucas nuvens', '🌤️'], 2: ['Parcialmente nublado', '⛅'], 3: ['Nublado', '☁️'],
+    45: ['Neblina', '🌫️'], 48: ['Neblina', '🌫️'], 51: ['Garoa fraca', '🌦️'], 53: ['Garoa', '🌦️'], 55: ['Garoa forte', '🌦️'],
+    61: ['Chuva fraca', '🌧️'], 63: ['Chuva', '🌧️'], 65: ['Chuva forte', '🌧️'], 80: ['Pancadas de chuva', '🌦️'], 81: ['Pancadas de chuva', '🌧️'], 82: ['Temporal', '⛈️'],
+    95: ['Trovoadas', '⛈️'], 96: ['Trovoadas com granizo', '⛈️'], 99: ['Trovoadas com granizo', '⛈️']
+  };
+  function cod(c) { return COD[c] || ['Tempo variável', '🌥️']; }
+  var dados = null, pedido = null;
+  function carregarTempo() {
+    if (pedido) return pedido;
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=-22.665&longitude=-45.009&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=America%2FSao_Paulo&forecast_days=7';
+    pedido = fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { dados = j; mostrarTempo(); })
+      .catch(function () {
+        pedido = null;
+        var t = document.querySelector('[data-tempo-titulo]'); if (t) t.textContent = 'Não foi possível carregar a previsão agora. Tente de novo em instantes.';
+        var d = document.querySelector('[data-tempo-desc]'); if (d) d.textContent = 'Cachoeira Paulista';
+      });
+    return pedido;
+  }
+  function mostrarTempo() {
+    var c = dados.current, d = dados.daily, agora = cod(c.weather_code);
+    var temp = Math.round(c.temperature_2m) + '°';
+    var el = function (s) { return document.querySelector(s); };
+    el('[data-tempo-agora]').textContent = temp;
+    el('[data-tempo-desc]').textContent = agora[0] + ' agora';
+    el('[data-tempo-grande]').textContent = temp;
+    el('[data-tempo-titulo]').textContent = agora[1] + ' ' + agora[0];
+    el('[data-tempo-extra]').textContent = 'Sensação de ' + Math.round(c.apparent_temperature) + '°, umidade de ' + c.relative_humidity_2m + '%, vento de ' + Math.round(c.wind_speed_10m) + ' km/h';
+    var nomes = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+    el('[data-tempo-dias]').innerHTML = d.time.map(function (t, i) {
+      var dt = new Date(t + 'T12:00:00'), k = cod(d.weather_code[i]);
+      var nome = i === 0 ? 'Hoje' : i === 1 ? 'Amanhã' : nomes[dt.getDay()] + ' ' + dt.getDate();
+      var chuva = d.precipitation_probability_max[i];
+      return '<li><span class="dia">' + nome + '</span><span class="ico" role="img" aria-label="' + k[0] + '">' + k[1] + '</span><span class="chuva">' + k[0] + (chuva != null ? ', chuva ' + chuva + '%' : '') + '</span><span class="temps"><b>' + Math.round(d.temperature_2m_max[i]) + '°</b> / ' + Math.round(d.temperature_2m_min[i]) + '°</span></li>';
+    }).join('');
+  }
+  // carrega a temperatura do cartão quando a seção aparece na tela
+  var alvo = document.getElementById('localizacao');
+  if (alvo && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { carregarTempo(); io.disconnect(); } }, { rootMargin: '300px' });
+    io.observe(alvo);
+  } else { carregarTempo(); }
+})();
