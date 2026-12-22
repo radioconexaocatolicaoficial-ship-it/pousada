@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261222za">
+  <link rel="stylesheet" href="style.css?v=20261222zb">
   <link rel="icon" href="assets/favicon-sja.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/favicon-sja.png">
 </head>
@@ -50,7 +50,7 @@
   <symbol id="i-stairs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h5v-5h5v-5h5V5h3"/></symbol>
                                           <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.500A2.500 2.500 0 0 1 6.500 3H20v15H6.500A2.500 2.500 0 0 0 4 20.500zM4 20.500A2.500 2.500 0 0 0 6.500 21H20M12 7v6M9.500 9.500h5"/></symbol>
       <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/></symbol>
-  </svg>
+    </svg>
 
   <header class="header">
     <div class="header__inner">
@@ -1160,29 +1160,41 @@
           <p>Leia a Palavra e reze o terço guiado pelo celular, no quarto ou onde você estiver. Funciona direto no navegador, sem instalar nada.</p>
         </div>
         <div class="oracao__grid">
-          <article class="ob">
-            <header class="ob__top">
-              <span class="ob__icone" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
-              <div><h3>Bíblia Sagrada</h3><p>Tradução Ave-Maria, 73 livros</p></div>
-            </header>
-            <figure class="ob__verso">
-              <p class="ob__rotulo">Palavra do dia</p>
-              <blockquote data-verso-texto>Com efeito, de tal modo Deus amou o mundo, que lhe deu seu Filho único, para que todo o que nele crer não pereça, mas tenha a vida eterna.</blockquote>
-              <figcaption><a href="biblia.html#sao-joao-3-16" data-verso-link>São João 3,16</a></figcaption>
-            </figure>
-            <form class="ob__busca" action="biblia.html" method="get" role="search">
-              <label for="oracaoRef" class="sr-only">Procurar passagem bíblica</label>
-              <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
-              <input id="oracaoRef" name="ref" type="search" placeholder="Procure uma passagem: Jo 3,16" autocomplete="off" required>
-              <button type="submit">Ler</button>
-            </form>
-            <nav class="ob__atalhos" aria-label="Passagens conhecidas">
-              <a href="biblia.html#salmos-22">O Senhor é meu pastor</a>
-              <a href="biblia.html#sao-mateus-5">Bem-aventuranças</a>
-              <a href="biblia.html#i-corintios-13">Hino à caridade</a>
-              <a href="biblia.html#sao-lucas-15">Filho pródigo</a>
-            </nav>
-            <a class="ob__abrir" href="biblia.html">Abrir a Bíblia completa <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <article class="ot ot--biblia">
+            <div class="ot__rosario" aria-hidden="true">
+              <svg viewBox="0 0 220 300" data-livro>
+                <g class="livro__raios"><path d="M110 96V58M88 100 72 66M132 100l16-34M68 108 44 82M152 108l24-26"/></g>
+                <path class="livro__pagina" d="M110 122C86 108 54 106 22 114v104c32-8 64-6 88 8z"/>
+                <path class="livro__pagina" d="M110 122c24-14 56-16 88-8v104c-32-8-64-6-88 8z"/>
+                <path class="livro__lombada" d="M110 122v104"/>
+                <g data-linhas></g>
+                <path class="livro__fita" d="M140 220v46l7-7 7 7v-50"/>
+              </svg>
+            </div>
+            <div class="ot__corpo">
+              <header>
+                <h3>Bíblia Sagrada</h3>
+                <p>Palavra do dia, tradução Ave-Maria</p>
+                <blockquote class="ob__verso" data-verso-texto>Com efeito, de tal modo Deus amou o mundo, que lhe deu seu Filho único, para que todo o que nele crer não pereça, mas tenha a vida eterna.</blockquote>
+                <a class="ob__ref" href="biblia.html#sao-joao-3-16" data-verso-link>São João 3,16</a>
+              </header>
+              <form class="ob__busca" action="biblia.html" method="get" role="search">
+                <label for="oracaoRef" class="sr-only">Procurar passagem bíblica</label>
+                <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                <input id="oracaoRef" name="ref" type="search" placeholder="Procure: Jo 3,16" autocomplete="off" required>
+                <button type="submit">Ler</button>
+              </form>
+              <ul class="ot__lista ob__atalhos" aria-label="Passagens conhecidas">
+                <li><a href="biblia.html#salmos-22">O Senhor é meu pastor</a></li>
+                <li><a href="biblia.html#sao-mateus-5">As Bem-aventuranças</a></li>
+                <li><a href="biblia.html#i-corintios-13">O Hino à caridade</a></li>
+                <li><a href="biblia.html#sao-lucas-15">A parábola do Filho pródigo</a></li>
+              </ul>
+              <div class="ot__acoes">
+                <a class="ot__rezar" href="biblia.html">Abrir a Bíblia</a>
+                <a class="ot__mis" href="biblia.html#sao-mateus-1">Começar pelos Evangelhos</a>
+              </div>
+            </div>
           </article>
           <article class="ot">
             <div class="ot__rosario" aria-hidden="true">
@@ -1372,6 +1384,6 @@
     <a href="#contato" class="bottom-nav__item" data-section="contato"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>Contato</span></a>
   </nav>
 
-  <script src="script.js?v=20261222za"></script>
+  <script src="script.js?v=20261222zb"></script>
 </body>
 </html>
