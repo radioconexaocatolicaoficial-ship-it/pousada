@@ -769,12 +769,37 @@
   });
   meses = meses.filter(function (b) { return b.isConnected; });
 
-  function mostrarMes(m) {
-    meses.forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.mes === m)); });
-    itens.forEach(function (li) { li.hidden = li.dataset.mes !== m; });
+  var lista = sec.querySelector('.agenda__list');
+  var prev = sec.querySelector('.agenda__nav--prev');
+  var next = sec.querySelector('.agenda__nav--next');
+  function marcarMes(m) {
+    meses.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mes === m)); });
   }
-  meses.forEach(function (b) { b.addEventListener('click', function () { mostrarMes(b.dataset.mes); }); });
-  if (meses[0]) mostrarMes(meses[0].dataset.mes);
+  function irPara(li) {
+    lista.scrollTo({ left: li.offsetLeft - lista.firstElementChild.offsetLeft, behavior: 'smooth' });
+  }
+  meses.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var li = itens.filter(function (x) { return x.dataset.mes === b.dataset.mes; })[0];
+      if (li) { marcarMes(b.dataset.mes); irPara(li); }
+    });
+  });
+  function passo() { return itens[0] ? itens[0].getBoundingClientRect().width + parseFloat(getComputedStyle(lista).columnGap || 0) : 300; }
+  prev.addEventListener('click', function () { lista.scrollBy({ left: -passo(), behavior: 'smooth' }); });
+  next.addEventListener('click', function () { lista.scrollBy({ left: passo(), behavior: 'smooth' }); });
+  var tique = null;
+  function aoRolar() {
+    var max = lista.scrollWidth - lista.clientWidth;
+    prev.disabled = lista.scrollLeft <= 4;
+    next.disabled = lista.scrollLeft >= max - 4;
+    // Marca o mês do primeiro cartão visível
+    var base = lista.getBoundingClientRect().left;
+    var visivel = itens.filter(function (li) { return li.getBoundingClientRect().right > base + 20; })[0];
+    if (visivel) marcarMes(visivel.dataset.mes);
+  }
+  lista.addEventListener('scroll', function () { cancelAnimationFrame(tique); tique = requestAnimationFrame(aoRolar); }, { passive: true });
+  window.addEventListener('resize', aoRolar);
+  aoRolar();
 
   var atual = null, ultimoFoco = null;
   function br(iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }

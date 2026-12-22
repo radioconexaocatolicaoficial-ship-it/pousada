@@ -385,9 +385,18 @@ main > section[id] { scroll-margin-top: 72px; }
 .agenda__months::-webkit-scrollbar { display: none; }
 .agenda__month { flex: none; min-height: 40px; padding: .45rem 1.05rem; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--brown); font: 500 .9rem/1 var(--sans); text-transform: capitalize; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s; }
 .agenda__month:hover { border-color: var(--night); }
-.agenda__month[aria-selected="true"] { border-color: var(--night); background: var(--night); color: var(--white); }
-.agenda__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; margin: 0; padding: 0; list-style: none; }
-.agenda__list li[hidden] { display: none; }
+.agenda__month[aria-pressed="true"] { border-color: var(--night); background: var(--night); color: var(--white); }
+.agenda__carousel { position: relative; }
+.agenda__list { --por-tela: 4; display: flex; gap: 1.2rem; margin: 0 -.6rem; padding: .6rem .6rem 1.4rem; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: .6rem; scrollbar-width: none; }
+.agenda__list::-webkit-scrollbar { display: none; }
+.agenda__list > li { flex: 0 0 calc((100% - (var(--por-tela) - 1) * 1.2rem) / var(--por-tela)); scroll-snap-align: start; }
+.agenda__list:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; border-radius: 20px; }
+.agenda__nav { position: absolute; top: 8.4rem; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--brown); box-shadow: 0 8px 20px rgba(11, 29, 63, .14); cursor: pointer; transition: opacity .2s, background-color .2s; }
+.agenda__nav:hover { background: var(--night); color: var(--white); }
+.agenda__nav:disabled { opacity: 0; pointer-events: none; }
+.agenda__nav .icon { width: 1.15rem; height: 1.15rem; }
+.agenda__nav--prev { left: -22px; }
+.agenda__nav--next { right: -22px; }
 .evcard { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--white); box-shadow: 0 10px 28px rgba(11, 29, 63, .07); transition: transform .25s, box-shadow .25s; }
 .evcard:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(11, 29, 63, .13); }
 .evcard__media { position: relative; display: flex; align-items: center; gap: .85rem; min-height: 100px; padding: 1rem .9rem; background: radial-gradient(120% 120% at 100% 0%, rgba(227, 196, 141, .25), transparent 55%), linear-gradient(150deg, var(--night-2), var(--deep)); }
@@ -440,15 +449,15 @@ main > section[id] { scroll-margin-top: 72px; }
 
 @media (max-width: 900px) {
   .agenda__head { grid-template-columns: 1fr; }
-  .agenda__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .agenda__list { --por-tela: 2; }
 }
 @media (max-width: 680px) {
   .agenda { padding-block: 2.6rem .5rem; }
   .agenda .container { width: auto; margin-inline: 1rem; }
   .agenda__months { margin: 1.6rem -1rem 1rem; padding-inline: 1rem; }
-  .agenda__list { display: flex; gap: .9rem; margin-inline: -1rem; padding: .2rem 1rem 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .agenda__list::-webkit-scrollbar { display: none; }
-  .agenda__list li { flex: 0 0 80%; scroll-snap-align: center; }
+  .agenda__list { gap: .9rem; margin-inline: -1rem; padding: .2rem 1rem 1rem; scroll-padding-inline: 1rem; }
+  .agenda__list > li { flex: 0 0 80%; }
+  .agenda__nav { display: none; }
   .evcard:hover { transform: none; }
 
   .rmodal { place-items: end center; padding: 0; }
@@ -463,4 +472,4 @@ main > section[id] { scroll-margin-top: 72px; }
   .rroom__txt strong { font-size: .92rem; }
   .rroom__price { max-width: 4.6rem; font-size: .76rem; line-height: 1.25; }
 }
-@media (min-width: 901px) and (max-width: 1180px) { .agenda__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 901px) and (max-width: 1180px) { .agenda__list { --por-tela: 3; } }
