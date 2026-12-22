@@ -869,18 +869,70 @@
   });
 })();
 
-// Mistérios do dia no cartão do terço
+// Bíblia e terço: palavra do dia, mistérios do dia e rosário que acende por dezena
 (function () {
+  var agora = new Date();
+  var versos = document.getElementById('versosDia');
+  var vTexto = document.querySelector('[data-verso-texto]');
+  var vLink = document.querySelector('[data-verso-link]');
+  if (versos && vTexto && vLink) {
+    try {
+      var lista = JSON.parse(versos.textContent);
+      var inicioAno = new Date(agora.getFullYear(), 0, 0);
+      var v = lista[Math.floor((agora - inicioAno) / 864e5) % lista.length];
+      if (v) { vTexto.textContent = v.t; vLink.textContent = v.r; vLink.href = 'biblia.html#' + v.h; }
+    } catch (e) { /* mantém o versículo padrão já escrito na página */ }
+  }
+
+  var svg = document.querySelector('[data-rosario]');
   var alvo = document.querySelector('[data-misterios-hoje]');
-  var lista = document.querySelector('[data-misterios-lista]');
-  if (!alvo || !lista) return;
+  var listaEl = document.querySelector('[data-misterios-lista]');
+  if (!svg || !alvo || !listaEl) return;
   var M = {
-    gozosos: ['Mistérios Gozosos', ['A Anunciação do Anjo a Maria', 'A Visitação de Maria a Isabel', 'O Nascimento de Jesus em Belém', 'A Apresentação de Jesus no Templo', 'A Perda e o Encontro de Jesus no Templo']],
+    gozosos: ['Mistérios Gozosos', ['A Anunciação do Anjo a Maria', 'A Visitação de Maria a Isabel', 'O Nascimento de Jesus em Belém', 'A Apresentação de Jesus no Templo', 'O Encontro de Jesus no Templo']],
     dolorosos: ['Mistérios Dolorosos', ['A Agonia de Jesus no Horto', 'A Flagelação de Jesus', 'A Coroação de espinhos', 'Jesus carrega a cruz', 'A Crucifixão e morte de Jesus']],
     gloriosos: ['Mistérios Gloriosos', ['A Ressurreição de Jesus', 'A Ascensão de Jesus ao Céu', 'A Vinda do Espírito Santo', 'A Assunção de Maria ao Céu', 'A Coroação de Maria']],
     luminosos: ['Mistérios Luminosos', ['O Batismo de Jesus no Jordão', 'As Bodas de Caná', 'O Anúncio do Reino de Deus', 'A Transfiguração de Jesus', 'A Instituição da Eucaristia']]
   };
-  var dia = ['gloriosos', 'gozosos', 'dolorosos', 'gloriosos', 'luminosos', 'dolorosos', 'gozosos'][new Date().getDay()];
-  alvo.textContent = M[dia][0];
-  lista.innerHTML = M[dia][1].map(function (t) { return '<li>' + t + '</li>'; }).join('');
+  var dias = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+  var id = ['gloriosos', 'gozosos', 'dolorosos', 'gloriosos', 'luminosos', 'dolorosos', 'gozosos'][agora.getDay()];
+  alvo.textContent = M[id][0];
+  var diaEl = document.querySelector('[data-dia-semana]');
+  if (diaEl) diaEl.textContent = dias[agora.getDay()];
+  var link = document.querySelector('[data-terco-link]');
+  if (link) link.href = 'terco.html?misterios=' + id;
+
+  // Desenho do rosário: anel de 5 dezenas (10 contas pequenas + 1 grande) e pingente com a cruz
+  var NS = 'http://www.w3.org/2000/svg';
+  function no(tag, at) { var n = document.createElementNS(NS, tag); for (var k in at) n.setAttribute(k, at[k]); svg.appendChild(n); return n; }
+  var cx = 110, cy = 100, r = 84, dezenas = [[], [], [], [], []];
+  no('circle', { cx: cx, cy: cy, r: r, 'class': 'fio' });
+  no('path', { d: 'M110 184 V268', 'class': 'fio' });
+  var total = 55, inicio = Math.PI / 2;
+  for (var i = 0; i < total; i++) {
+    var a = inicio + (i + .5) * (2 * Math.PI / total);
+    var grande = i % 11 === 10, d = Math.floor(i / 11);
+    var c = no('circle', { cx: (cx + r * Math.cos(a)).toFixed(1), cy: (cy + r * Math.sin(a)).toFixed(1), r: grande ? 5.8 : 4.1, 'class': 'conta' + (grande ? ' conta--grande' : '') });
+    if (!grande) dezenas[d].push(c);
+  }
+  no('circle', { cx: 110, cy: 186, r: 6.5, 'class': 'conta conta--grande' });
+  [204, 216, 228].forEach(function (y) { no('circle', { cx: 110, cy: y, r: 4.1, 'class': 'conta' }); });
+  no('circle', { cx: 110, cy: 244, r: 5.2, 'class': 'conta conta--grande' });
+  no('path', { d: 'M107 254h6v12h10v6h-10v22h-6v-22h-10v-6h10z', 'class': 'cruz' });
+
+  var botoes = [];
+  function acender(n) {
+    dezenas.forEach(function (contas, k) { contas.forEach(function (c) { c.classList.toggle('acesa', k === n); }); });
+    botoes.forEach(function (b, k) { b.classList.toggle('ativo', k === n); });
+  }
+  listaEl.innerHTML = '';
+  M[id][1].forEach(function (t, k) {
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.textContent = t;
+    b.addEventListener('mouseenter', function () { acender(k); });
+    b.addEventListener('focus', function () { acender(k); });
+    b.addEventListener('click', function () { acender(k); });
+    li.appendChild(b); listaEl.appendChild(li); botoes.push(b);
+  });
+  acender(0);
 })();

@@ -63,6 +63,11 @@
   var conjHoje = CONJ.find(function (c) { return c.diasDaSemana.indexOf(hojeDia) > -1; }) || CONJ[0];
   var st = { tipo: 'terco', conjunto: conjHoje.id, modo: 'guiado', i: 0, tocando: false, dupla: ler(LS.dupla, false), ritmo: ler(LS.ritmo, 1), concluido: false };
   var seq = [];
+  (function () {
+    var p = new URLSearchParams(location.search);
+    if (p.get('tipo') === 'misericordia') st.tipo = 'misericordia';
+    var c = p.get('misterios'); if (c && CONJ.some(function (x) { return x.id === c; })) st.conjunto = c;
+  })();
   var voz = new Audio(); voz.preload = 'auto';
   var esperaTimer = null, aveVariante = 0;
 
