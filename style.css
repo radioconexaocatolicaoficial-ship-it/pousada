@@ -391,12 +391,13 @@ main > section[id] { scroll-margin-top: 72px; }
 .agenda__list::-webkit-scrollbar { display: none; }
 .agenda__list > li { flex: 0 0 calc((100% - (var(--por-tela) - 1) * 1.2rem) / var(--por-tela)); scroll-snap-align: start; }
 .agenda__list:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; border-radius: 20px; }
-.agenda__nav { position: absolute; top: 8.4rem; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--brown); box-shadow: 0 8px 20px rgba(11, 29, 63, .14); cursor: pointer; transition: opacity .2s, background-color .2s; }
+.agenda__nav { position: absolute; top: calc(-1.4rem - 46px); z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--brown); box-shadow: 0 8px 20px rgba(11, 29, 63, .14); cursor: pointer; transition: opacity .2s, background-color .2s; }
 .agenda__nav:hover { background: var(--night); color: var(--white); }
-.agenda__nav:disabled { opacity: 0; pointer-events: none; }
+.agenda__nav:disabled { opacity: .35; cursor: default; pointer-events: none; }
 .agenda__nav .icon { width: 1.15rem; height: 1.15rem; }
-.agenda__nav--prev { left: -22px; }
-.agenda__nav--next { right: -22px; }
+.agenda__nav--prev { right: 48px; }
+.agenda__nav--next { right: 0; }
+.agenda__months { padding-right: 7rem; }
 .evcard { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--white); box-shadow: 0 10px 28px rgba(11, 29, 63, .07); transition: transform .25s, box-shadow .25s; }
 .evcard:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(11, 29, 63, .13); }
 .evcard__media { position: relative; display: flex; align-items: center; gap: .85rem; min-height: 100px; padding: 1rem .9rem; background: radial-gradient(120% 120% at 100% 0%, rgba(227, 196, 141, .25), transparent 55%), linear-gradient(150deg, var(--night-2), var(--deep)); }
