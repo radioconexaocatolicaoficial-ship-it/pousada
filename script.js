@@ -868,3 +868,19 @@
     window.open('https://wa.me/5511970972608?text=' + encodeURIComponent(texto), '_blank', 'noopener');
   });
 })();
+
+// Mistérios do dia no cartão do terço
+(function () {
+  var alvo = document.querySelector('[data-misterios-hoje]');
+  var lista = document.querySelector('[data-misterios-lista]');
+  if (!alvo || !lista) return;
+  var M = {
+    gozosos: ['Mistérios Gozosos', ['A Anunciação do Anjo a Maria', 'A Visitação de Maria a Isabel', 'O Nascimento de Jesus em Belém', 'A Apresentação de Jesus no Templo', 'A Perda e o Encontro de Jesus no Templo']],
+    dolorosos: ['Mistérios Dolorosos', ['A Agonia de Jesus no Horto', 'A Flagelação de Jesus', 'A Coroação de espinhos', 'Jesus carrega a cruz', 'A Crucifixão e morte de Jesus']],
+    gloriosos: ['Mistérios Gloriosos', ['A Ressurreição de Jesus', 'A Ascensão de Jesus ao Céu', 'A Vinda do Espírito Santo', 'A Assunção de Maria ao Céu', 'A Coroação de Maria']],
+    luminosos: ['Mistérios Luminosos', ['O Batismo de Jesus no Jordão', 'As Bodas de Caná', 'O Anúncio do Reino de Deus', 'A Transfiguração de Jesus', 'A Instituição da Eucaristia']]
+  };
+  var dia = ['gloriosos', 'gozosos', 'dolorosos', 'gloriosos', 'luminosos', 'dolorosos', 'gozosos'][new Date().getDay()];
+  alvo.textContent = M[dia][0];
+  lista.innerHTML = M[dia][1].map(function (t) { return '<li>' + t + '</li>'; }).join('');
+})();

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Bíblia Sagrada | Pousada São José de Anchieta</title>
+  <meta name="description" content="Leia a Bíblia Sagrada: os 73 livros, por livro, pela história da salvação ou com planos de leitura.">
+  <meta name="theme-color" content="#0b1d3f">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="apps.css?v=20261222a">
+  <link rel="icon" href="assets/favicon-sja.png" type="image/png">
+</head>
+<body>
+  <div class="ceu" aria-hidden="true"></div>
+  <nav class="app-barra" aria-label="Voltar">
+    <a href="index.html#oracao" class="app-voltar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar ao site</a>
+    <b>Bíblia Sagrada</b>
+    <a href="index.html" class="app-logo"><img src="assets/logo-sja.png" alt="" width="436" height="336"><span>Pousada São José de Anchieta</span></a>
+  </nav>
+
+  <header class="app-topo">
+    <p class="app-sobre">Bíblia Sagrada</p>
+    <h1>A Palavra de Deus</h1>
+    <p class="app-frase">73 livros, uma só história de amor: de Gênesis ao Apocalipse.</p>
+  </header>
+
+  <main class="app-main">
+    <section class="cartao ba-busca">
+      <form id="baForm" autocomplete="off">
+        <label for="baBusca">IR PARA UM LIVRO OU PASSAGEM</label>
+        <div class="ba-campo">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="baBusca" type="search" placeholder="Ex.: Salmos 22, Jo 3,16, Romanos" aria-describedby="baDica" aria-autocomplete="list" aria-controls="baSugestoes">
+          <button class="btn-ouro" type="submit">Abrir</button>
+          <ul class="ba-sugestoes" id="baSugestoes" hidden></ul>
+        </div>
+        <p id="baDica" hidden>Digite o nome do livro, o capítulo e, se quiser, o versículo.</p>
+      </form>
+      <button type="button" class="ba-continuar" id="baContinuar">
+        <span class="ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h6"/></svg></span>
+        <span><b id="baContinuarTitulo">Começar a leitura</b><small id="baContinuarSub">Gênesis, capítulo 1</small></span>
+      </button>
+    </section>
+
+    <div class="seg ba-seg" role="tablist" aria-label="Como ver os livros">
+      <button type="button" role="tab" aria-selected="true" data-vista="livros">Por livros</button>
+      <button type="button" role="tab" aria-selected="false" data-vista="historia">Pela história</button>
+      <button type="button" role="tab" aria-selected="false" data-vista="planos">Planos de leitura</button>
+    </div>
+
+    <section data-painel="livros">
+      <div class="ba-testamentos" role="radiogroup" aria-label="Testamento">
+        <button type="button" role="radio" aria-checked="true" data-test="AT"><b>Antigo Testamento</b><small>46 livros · a preparação</small></button>
+        <button type="button" role="radio" aria-checked="false" data-test="NT"><b>Novo Testamento</b><small>27 livros · o cumprimento em Cristo</small></button>
+      </div>
+      <p class="ba-intro" id="baIntro"></p>
+      <div class="ba-grupos" id="baGrupos"></div>
+    </section>
+    <section data-painel="historia" hidden><ol class="ba-linha" id="baLinha"></ol></section>
+    <section data-painel="planos" hidden><div class="ba-planos" id="baPlanos"></div></section>
+
+    <p class="creditos">Tradução: Bíblia Ave-Maria. Ferramenta cedida pelo portal <a href="https://conexaocatolica.com/biblia/app" target="_blank" rel="noopener noreferrer">Conexão Católica</a>.</p>
+  </main>
+
+  <dialog class="leitor" id="leitor" aria-labelledby="leitorLivro">
+    <div class="leitor-topo">
+      <button type="button" class="icone-btn" id="leitorFechar" aria-label="Fechar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <button type="button" class="leitor-titulo icone-btn" id="leitorTitulo" style="width:auto;border-radius:12px;padding:.2rem .8rem;justify-self:center" aria-label="Escolher capítulo"><small>BÍBLIA AVE-MARIA</small><b id="leitorLivro">Gênesis</b> ▾</button>
+      <div class="leitor-acoes">
+        <button type="button" class="icone-btn" id="leitorCopiar" aria-label="Copiar capítulo" title="Copiar capítulo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button>
+        <button type="button" class="icone-btn" id="leitorLetra" aria-label="Tamanho da letra" title="Tamanho da letra">Aa</button>
+      </div>
+    </div>
+    <div class="leitor-corpo" id="leitorCorpo"></div>
+    <div class="leitor-nav" id="leitorNav">
+      <button type="button" id="capAnterior"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Anterior</span></button>
+      <span class="meio" id="capMeio"></span>
+      <button type="button" id="capProximo"><span>Próximo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </dialog>
+
+  <script src="biblia.js?v=20261222b"></script>
+</body>
+</html>
