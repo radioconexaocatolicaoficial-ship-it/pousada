@@ -750,3 +750,96 @@
   updateSong();
   setInterval(function () { if (state === 'playing') updateSong(); }, 20000);
 })();
+
+/* Agenda Canção Nova: filtro por mês e modal de reserva de quartos */
+(function () {
+  var sec = document.querySelector('.agenda');
+  var modal = document.getElementById('reservaModal');
+  if (!sec || !modal) return;
+  var form = document.getElementById('reservaForm');
+  var hoje = new Date().toISOString().slice(0, 10);
+  var meses = Array.prototype.slice.call(sec.querySelectorAll('.agenda__month'));
+  var itens = Array.prototype.slice.call(sec.querySelectorAll('.agenda__list li'));
+
+  // Esconde eventos que já terminaram e meses sem eventos
+  itens.forEach(function (li) { if (li.dataset.fim < hoje) li.remove(); });
+  itens = itens.filter(function (li) { return li.isConnected; });
+  meses.forEach(function (b) {
+    if (!itens.some(function (li) { return li.dataset.mes === b.dataset.mes; })) b.remove();
+  });
+  meses = meses.filter(function (b) { return b.isConnected; });
+
+  function mostrarMes(m) {
+    meses.forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.mes === m)); });
+    itens.forEach(function (li) { li.hidden = li.dataset.mes !== m; });
+  }
+  meses.forEach(function (b) { b.addEventListener('click', function () { mostrarMes(b.dataset.mes); }); });
+  if (meses[0]) mostrarMes(meses[0].dataset.mes);
+
+  var atual = null, ultimoFoco = null;
+  function br(iso) { var p = iso.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+  function noites() {
+    var a = new Date(form.chegada.value), b = new Date(form.saida.value);
+    var n = Math.round((b - a) / 86400000);
+    return isNaN(n) ? 0 : n;
+  }
+  function quarto() { return form.querySelector('input[name="quarto"]:checked'); }
+  function atualizar() {
+    var n = noites(), q = quarto(), qtd = Math.max(1, parseInt(form.qtd.value, 10) || 1);
+    var resumo = document.getElementById('rmodalResumo');
+    var total = document.getElementById('rmodalTotal');
+    resumo.textContent = n > 0
+      ? qtd + (qtd > 1 ? ' quartos' : ' quarto') + ' · ' + n + (n > 1 ? ' diárias' : ' diária') + ' · ' + q.value
+      : 'A saída precisa ser depois da chegada.';
+    var preco = parseFloat(q.dataset.preco);
+    total.textContent = n > 0 && preco
+      ? 'Total estimado: ' + (preco * n * qtd).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+      : 'Valor sob consulta pelo WhatsApp';
+    form.saida.setCustomValidity(n > 0 ? '' : 'A saída precisa ser depois da chegada.');
+  }
+  function abrir(btn) {
+    atual = btn.dataset;
+    ultimoFoco = btn;
+    document.getElementById('rmodalTitulo').textContent = atual.evento;
+    document.getElementById('rmodalDatas').textContent = atual.datas + ' · Canção Nova, Cachoeira Paulista';
+    form.chegada.value = atual.inicio;
+    // Sugere a saída no dia seguinte ao fim do evento quando ele dura um dia só
+    var fim = atual.fim;
+    if (fim === atual.inicio) { var d = new Date(fim + 'T12:00:00'); d.setDate(d.getDate() + 1); fim = d.toISOString().slice(0, 10); }
+    form.saida.value = fim;
+    atualizar();
+    modal.hidden = false;
+    document.documentElement.classList.add('rmodal-open');
+    form.querySelector('input[name="quarto"]:checked').focus();
+  }
+  function fechar() {
+    modal.hidden = true;
+    document.documentElement.classList.remove('rmodal-open');
+    if (ultimoFoco) ultimoFoco.focus();
+  }
+  sec.addEventListener('click', function (e) {
+    var btn = e.target.closest('.agenda__item');
+    if (btn) abrir(btn);
+  });
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal || e.target.closest('[data-rmodal-close]')) fechar();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) fechar(); });
+  form.addEventListener('input', atualizar);
+  form.addEventListener('change', atualizar);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    atualizar();
+    if (!form.reportValidity()) return;
+    var q = quarto(), nome = form.nome.value.trim();
+    var texto = 'Olá! Gostaria de reservar quartos para o evento ' + atual.evento + ' (' + atual.datas + ') na Pousada São José de Anchieta.\n' +
+      'Quarto: ' + q.value + '\n' +
+      'Quantidade de quartos: ' + form.qtd.value + '\n' +
+      'Pessoas: ' + form.pessoas.value + '\n' +
+      'Chegada: ' + br(form.chegada.value) + '\n' +
+      'Saída: ' + br(form.saida.value) + ' (' + noites() + ' diárias)' +
+      (nome ? '\nNome: ' + nome : '') +
+      '\nPoderia me informar o valor e a disponibilidade?';
+    window.open('https://wa.me/5511970972608?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+  });
+})();
