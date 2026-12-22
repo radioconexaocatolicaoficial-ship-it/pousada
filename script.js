@@ -1053,3 +1053,22 @@
     io.observe(alvo);
   } else { carregarTempo(); }
 })();
+
+// Abas São Paulo / Rio de Janeiro nos horários de ônibus
+(function () {
+  var box = document.querySelector('[data-bus]');
+  if (!box) return;
+  var abas = Array.prototype.slice.call(box.querySelectorAll('[data-bus-aba]'));
+  function escolher(id) {
+    abas.forEach(function (a) { a.setAttribute('aria-selected', String(a.dataset.busAba === id)); a.tabIndex = a.dataset.busAba === id ? 0 : -1; });
+    box.querySelectorAll('[data-bus-painel]').forEach(function (p) { p.hidden = p.dataset.busPainel !== id; });
+  }
+  abas.forEach(function (a, i) {
+    a.addEventListener('click', function () { escolher(a.dataset.busAba); });
+    a.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var n = abas[(i + (e.key === 'ArrowRight' ? 1 : abas.length - 1)) % abas.length];
+      n.focus(); escolher(n.dataset.busAba);
+    });
+  });
+})();

@@ -746,3 +746,28 @@ main > section[id] { scroll-margin-top: 72px; }
 .wcard__temp, .tempo__grande, .tempo__dias .temps { font-variant-numeric: lining-nums tabular-nums; }
 .wcard__temp { font-family: var(--sans); font-weight: 500; font-size: 1.6rem; }
 .tempo__grande { font-family: var(--sans); font-weight: 500; font-size: 3.2rem; }
+
+/* Horários de ônibus na janela da rodoviária */
+#wmRodoviaria { width: min(640px, calc(100% - 2rem)); }
+.bus { margin-top: 1.2rem; }
+.bus__abas { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem; padding: .3rem; border-radius: 999px; background: var(--cream); }
+.bus__abas button { padding: .65rem 1rem; border: 0; border-radius: 999px; background: transparent; font: inherit; font-weight: 500; color: var(--muted); cursor: pointer; transition: background .2s, color .2s; }
+.bus__abas button[aria-selected="true"] { background: var(--night); color: #fff; box-shadow: 0 8px 18px -12px rgba(11, 29, 63, .8); }
+.bus__abas button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.bus__painel { display: grid; gap: .8rem; margin-top: .9rem; }
+.bus__painel[hidden] { display: none; }
+.bus__rota { padding: 1.1rem 1.2rem; border: 1px solid rgba(138, 106, 44, .2); border-radius: 18px; }
+.bus__rota header { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.bus__rota header strong { font-family: var(--serif); font-size: 1.08rem; font-weight: 600; color: var(--night); }
+.bus__dir { padding: .15rem .6rem; border-radius: 999px; background: var(--night); font-size: .72rem; font-weight: 600; letter-spacing: .02em; color: var(--gold); }
+.bus__dir--volta { background: rgba(227, 196, 141, .35); color: var(--night); }
+.bus__meta { margin: .35rem 0 0; font-size: .84rem; color: var(--muted); }
+.bus__horas { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 0; padding: 0; list-style: none; }
+.bus__horas li { padding: .3rem .6rem; border-radius: 8px; background: var(--cream); font-size: .86rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--night); }
+.bus__preco { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; margin: .9rem 0 0; padding-top: .8rem; border-top: 1px dashed var(--line); }
+.bus__preco span { font-size: .82rem; color: var(--muted); }
+.bus__preco strong { font-size: 1.2rem; font-weight: 600; font-variant-numeric: lining-nums; color: var(--night); }
+.bus__preco small { flex-basis: 100%; font-size: .78rem; color: var(--muted); }
+.bus__comprar { display: inline-flex; align-items: center; gap: .4rem; margin-top: .7rem; font-size: .88rem; font-weight: 500; color: var(--terra); text-decoration: underline; text-decoration-color: rgba(138, 106, 44, .4); text-underline-offset: 4px; }
+.bus__comprar:hover { color: var(--night); }
+@media (max-width: 680px) { #wmRodoviaria { width: 100%; } }
