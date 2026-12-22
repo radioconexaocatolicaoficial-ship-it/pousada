@@ -21,3 +21,6 @@ Desktop.ini
 
 # Node modules (caso adicione no futuro)
 node_modules/
+
+# Saída do build
+dist/

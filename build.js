@@ -1,0 +1,16 @@
+// Gera a pasta dist/ com os arquivos que vão para o ar (sem dependências).
+const fs = require('fs');
+const path = require('path');
+
+const root = __dirname;
+const out = path.join(root, 'dist');
+const itens = ['index.html', 'style.css', 'script.js', 'assets'];
+
+fs.rmSync(out, { recursive: true, force: true });
+fs.mkdirSync(out, { recursive: true });
+for (const item of itens) {
+  const origem = path.join(root, item);
+  if (!fs.existsSync(origem)) throw new Error('Arquivo não encontrado: ' + item);
+  fs.cpSync(origem, path.join(out, item), { recursive: true });
+}
+console.log('Build concluído: dist/ com ' + itens.join(', '));
