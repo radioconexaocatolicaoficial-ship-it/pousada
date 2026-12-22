@@ -356,3 +356,22 @@ main > section[id] { scroll-margin-top: 72px; }
   [data-radio='loading'] .play-icon::before { animation-duration: 3s; }
   .perks--cards li { animation: none; }
 }
+
+/* Barra lateral de redes sociais (só em telas grandes, na margem livre) */
+.social-rail { display: none; }
+@media (min-width: 1101px) {
+  .container, .contact, .footer__inner, .footer__copy { width: min(var(--wrap), 100% - 9rem); }
+  .invest { padding-inline: max(4.5rem, (100% - var(--wrap)) / 2); }
+  .social-rail {
+    position: fixed; z-index: 45; right: 0; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: .35rem; padding: .7rem .45rem;
+    background: var(--night); border: 1px solid rgba(227,196,141,.25); border-right: 0;
+    border-radius: 16px 0 0 16px; box-shadow: 0 10px 30px rgba(7,20,44,.25);
+  }
+  .social-rail a {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+    color: var(--white); transition: color .2s, background-color .2s;
+  }
+  .social-rail a:hover, .social-rail a:focus-visible { color: var(--gold); background: rgba(227,196,141,.12); }
+  .social-rail .icon { width: 1.3rem; height: 1.3rem; }
+}
