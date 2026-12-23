@@ -5,7 +5,7 @@
   "description": "Hospedagem em Cachoeira Paulista: quartos, eventos da Canção Nova, Bíblia, terço digital e rádio ao vivo.",
   "lang": "pt-BR",
   "dir": "ltr",
-  "start_url": "./index.html?origem=app",
+  "start_url": "/?origem=app",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
@@ -25,10 +25,10 @@
     { "src": "assets/app/tela-celular.png", "sizes": "412x915", "type": "image/png", "form_factor": "narrow", "label": "A pousada no celular" }
   ],
   "shortcuts": [
-    { "name": "Quartos", "short_name": "Quartos", "url": "./quartos.html", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
-    { "name": "Reservar pelo WhatsApp", "short_name": "Reservar", "url": "./contato.html", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
-    { "name": "Eventos da Canção Nova", "short_name": "Eventos", "url": "./eventos.html", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
-    { "name": "Bíblia Sagrada", "short_name": "Bíblia", "url": "./biblia.html", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
-    { "name": "Terço digital", "short_name": "Terço", "url": "./terco.html", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] }
+    { "name": "Quartos", "short_name": "Quartos", "url": "/quartos", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Reservar pelo WhatsApp", "short_name": "Reservar", "url": "/contato", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Eventos da Canção Nova", "short_name": "Eventos", "url": "/eventos", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Bíblia Sagrada", "short_name": "Bíblia", "url": "/biblia", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Terço digital", "short_name": "Terço", "url": "/terco", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] }
   ]
 }

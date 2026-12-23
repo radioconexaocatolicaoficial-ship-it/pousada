@@ -2,13 +2,17 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Política de privacidade e cookies | Pousada São José de Anchieta</title>
+  <link rel="canonical" href="https://pousadasaojosedeanchieta.com.br/politica-de-privacidade">
+  <meta property="og:url" content="https://pousadasaojosedeanchieta.com.br/politica-de-privacidade">
   <meta name="description" content="Como a Pousada São José de Anchieta trata dados pessoais e cookies, de acordo com a LGPD (Lei 13.709/2018).">
   <meta name="theme-color" content="#0b1d3f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Jost:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Jost:wght@400;500;600&display=swap"></noscript>
   <link rel="icon" href="favicon.ico?v=2" sizes="any">
   <link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/favicon-sja.png?v=2" sizes="192x192" type="image/png">
@@ -17,7 +21,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Pousada SJA">
-  <link rel="stylesheet" href="pwa.css?v=20261223d">
+  <link rel="stylesheet" href="pwa.css?v=20261224s">
   <style>
     :root { --noite: #0b1d3f; --ouro: #e3c48d; --terra: #8a6a2c; --creme: #f7f2e8; --texto: #2b2f3a; --suave: #6b6458; }
     * { box-sizing: border-box; }
@@ -69,26 +73,27 @@
       .tabela td:first-child { font-weight: 600; color: var(--noite); }
     }
   </style>
+  <script type="application/ld+json" data-seo>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://pousadasaojosedeanchieta.com.br/"},{"@type":"ListItem","position":2,"name":"Política de privacidade","item":"https://pousadasaojosedeanchieta.com.br/politica-de-privacidade"}]}</script>
 </head>
 <body>
   <header class="barra">
-    <a href="index.html"><img src="assets/logo-sja.png" alt="" width="436" height="336"><span>São José de Anchieta<small>Pousada acolhedora</small></span></a>
-    <a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar ao site</a>
+    <a href="/"><img decoding="async" src="assets/logo-sja.png" alt="Logo SJA da Pousada São José de Anchieta" width="436" height="336"><span>São José de Anchieta<small>Pousada acolhedora</small></span></a>
+    <a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar ao site</a>
   </header>
 
   <main>
     <nav class="indice" aria-label="Nesta página">
       <p>Nesta página</p>
       <ol>
-        <li><a href="#quem">Quem cuida dos dados</a></li>
-        <li><a href="#dados">Quais dados usamos</a></li>
-        <li><a href="#cookies">Cookies e dados no aparelho</a></li>
-        <li><a href="#terceiros">Serviços de terceiros</a></li>
-        <li><a href="#bases">Por que usamos</a></li>
-        <li><a href="#tempo">Por quanto tempo</a></li>
-        <li><a href="#direitos">Seus direitos</a></li>
-        <li><a href="#escolhas">Suas escolhas</a></li>
-        <li><a href="#mudancas">Mudanças</a></li>
+        <li><button type="button" class="link-ir" data-ir="quem">Quem cuida dos dados</button></li>
+        <li><button type="button" class="link-ir" data-ir="dados">Quais dados usamos</button></li>
+        <li><button type="button" class="link-ir" data-ir="cookies">Cookies e dados no aparelho</button></li>
+        <li><button type="button" class="link-ir" data-ir="terceiros">Serviços de terceiros</button></li>
+        <li><button type="button" class="link-ir" data-ir="bases">Por que usamos</button></li>
+        <li><button type="button" class="link-ir" data-ir="tempo">Por quanto tempo</button></li>
+        <li><button type="button" class="link-ir" data-ir="direitos">Seus direitos</button></li>
+        <li><button type="button" class="link-ir" data-ir="escolhas">Suas escolhas</button></li>
+        <li><button type="button" class="link-ir" data-ir="mudancas">Mudanças</button></li>
       </ol>
     </nav>
 
@@ -204,7 +209,7 @@
       if (window.caches) caches.keys().then(function (n) { return Promise.all(n.filter(function (k) { return k.indexOf('sja-') === 0; }).map(function (k) { return caches.delete(k); })); }).then(fim, fim); else fim();
     });
   </script>
-  <script src="lgpd.js?v=20261223a" defer></script>
-  <script src="pwa.js?v=20261223c" defer></script>
+  <script src="lgpd.js?v=20261224s" defer></script>
+  <script src="pwa.js?v=20261224s" defer></script>
 </body>
 </html>

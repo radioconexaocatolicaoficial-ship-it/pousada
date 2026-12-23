@@ -1603,3 +1603,19 @@ body:is([data-pagina="pousada"], [data-pagina="eventos"], [data-pagina="localiza
 @media (max-width: 680px) { body:is([data-pagina="pousada"], [data-pagina="eventos"], [data-pagina="localizacao"], [data-pagina="loja"], [data-pagina="contato"]) .phero { min-height: 250px; } }
 body[data-pagina="localizacao"] .where { padding-top: 4rem; }
 @media (max-width: 680px) { body[data-pagina="localizacao"] .where { padding-top: 2.8rem; } }
+
+/* Ritmo único entre seções: tira as sobras duplas e abre os espaços apertados */
+main > .listings:has(+ .femini),
+main > .where:has(+ .pou-sec),
+main > .fale:has(+ .pou-sec) { padding-bottom: 0; }
+main > .pou-confiar + .gallery-sec { padding-top: 5rem; }
+main > .pou-cta + .parceiros,
+main > .lcomo + .parceiros { padding-top: 4.5rem; }
+main > .loja + .lcomo { margin-top: 3.5rem; }
+@media (max-width: 680px) {
+  main > .pou-confiar + .gallery-sec { padding-top: 3.5rem; }
+  main > .pou-cta + .parceiros { padding-top: 3rem; }
+  main > .loja + .lcomo { margin-top: 2.5rem; }
+}
+main > .femini + .parceiros { padding-top: 4.5rem; }
+@media (max-width: 680px) { main > .femini + .parceiros { padding-top: 3rem; } }

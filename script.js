@@ -881,7 +881,7 @@
       var lista = JSON.parse(versos.textContent);
       var inicioAno = new Date(agora.getFullYear(), 0, 0);
       var v = lista[Math.floor((agora - inicioAno) / 864e5) % lista.length];
-      if (v) { vTexto.textContent = v.t; vLink.textContent = v.r; vLink.href = 'biblia.html#' + v.h; }
+      if (v) { vTexto.textContent = v.t; vLink.textContent = v.r; vLink.href = '/biblia?ref=' + v.h; }
     } catch (e) { /* mantém o versículo padrão já escrito na página */ }
   }
 
@@ -901,7 +901,7 @@
   var diaEl = document.querySelector('[data-dia-semana]');
   if (diaEl) diaEl.textContent = dias[agora.getDay()];
   var link = document.querySelector('[data-terco-link]');
-  if (link) link.href = 'terco.html?misterios=' + id;
+  if (link) link.href = '/terco?misterios=' + id;
 
   // Desenho do rosário: anel de 5 dezenas (10 contas pequenas + 1 grande) e pingente com a cruz
   var NS = 'http://www.w3.org/2000/svg';
@@ -1175,14 +1175,14 @@ document.querySelectorAll('[data-ano]').forEach(function (el) { el.textContent =
     if (v) {
       faixa.querySelector('[data-fe-verso]').textContent = v.t;
       faixa.querySelector('[data-fe-ref]').textContent = v.r;
-      faixa.querySelector('[data-fe-verso-link]').href = 'biblia.html#' + v.h;
+      faixa.querySelector('[data-fe-verso-link]').href = '/biblia?ref=' + v.h;
     }
   } catch (e) { /* mantém o texto padrão */ }
   var ids = ['gloriosos', 'gozosos', 'dolorosos', 'gloriosos', 'luminosos', 'dolorosos', 'gozosos'];
   var nomes = { gozosos: 'Mistérios Gozosos', dolorosos: 'Mistérios Dolorosos', gloriosos: 'Mistérios Gloriosos', luminosos: 'Mistérios Luminosos' };
   var id = ids[agora.getDay()];
   faixa.querySelector('[data-fe-misterio]').textContent = nomes[id];
-  faixa.querySelector('[data-fe-terco]').href = 'terco.html?misterios=' + id;
+  faixa.querySelector('[data-fe-terco]').href = '/terco?misterios=' + id;
 })();
 
 // Página Eventos: destaque do próximo evento, com contagem de dias

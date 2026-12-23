@@ -27,7 +27,7 @@
     });
   }
 
-  var LINK = 'politica-de-privacidade.html';
+  var LINK = '/politica-de-privacidade';
   var banner = null, janela = null;
 
   function fecharBanner() { if (banner) { banner.classList.remove('visivel'); setTimeout(function () { if (banner) banner.hidden = true; }, 350); } }

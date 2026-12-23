@@ -221,3 +221,16 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar); else montar();
 })();
+
+// Navegação dentro da página sem # na URL: "Voltar ao topo" e atalhos para seções
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-topo], [data-ir]');
+  if (!b) return;
+  var suave = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (b.hasAttribute('data-topo')) { window.scrollTo({ top: 0, behavior: suave ? 'smooth' : 'auto' }); return; }
+  var alvo = document.getElementById(b.dataset.ir);
+  if (!alvo) return;
+  alvo.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' });
+  if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1');
+  alvo.focus({ preventScroll: true });
+});

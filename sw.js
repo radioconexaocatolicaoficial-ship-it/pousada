@@ -1,6 +1,6 @@
 // App da Pousada São José de Anchieta: abre rápido e funciona sem internet.
 // Ao mudar arquivos do site, troque a VERSAO para o app buscar a versão nova.
-const VERSAO = 'sja-2026-12-23f';
+const VERSAO = 'sja-2026-12-24-seo';
 const CACHE_BASE = VERSAO + '-base';
 const CACHE_PAGINAS = 'sja-paginas';
 const CACHE_ARQUIVOS = 'sja-arquivos';
@@ -10,8 +10,8 @@ const CACHE_EXTERNO = 'sja-externo';
 const LIMITE_FOTOS = 80;
 
 const BASE = [
-  './', 'index.html', 'quartos.html', 'eventos.html', 'a-pousada.html', 'localizacao.html', 'contato.html', 'loja.html', 'biblia.html', 'terco.html', 'offline.html',
-  'style.css', 'script.js', 'apps.css', 'biblia.js', 'terco.js', 'pwa.js', 'pwa.css', 'lgpd.js', 'politica-de-privacidade.html',
+  '/', '/quartos', '/eventos', '/a-pousada', '/localizacao', '/contato', '/loja', '/biblia', '/terco', '/offline',
+  'style.css', 'script.js', 'apps.css', 'biblia.js', 'terco.js', 'pwa.js', 'pwa.css', 'lgpd.js', '/politica-de-privacidade',
   'manifest.webmanifest',
   'assets/logo-sja.png', 'assets/favicon-sja.png',
   'assets/app/icon-192.png', 'assets/app/icon-512.png', 'assets/app/apple-touch-icon.png',
@@ -64,8 +64,8 @@ async function pagina(e) {
     const caminho = new URL(req.url).pathname;
     return (await caches.match(caminho, { cacheName: CACHE_PAGINAS }))
       || (await daBase(req))
-      || (caminho.endsWith('/') && await daBase(new Request('index.html')))
-      || (await daBase(new Request('offline.html')));
+      || (caminho.endsWith('/') && await daBase(new Request('/')))
+      || (await daBase(new Request('/offline')));
   }
 }
 

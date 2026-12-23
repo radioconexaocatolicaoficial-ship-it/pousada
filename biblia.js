@@ -197,7 +197,7 @@
       $('#capAnterior').disabled = !ant;
       $('#capProximo').disabled = !prox;
       $('#capMeio').textContent = 'Capítulo ' + cap + ' de ' + l.capitulos;
-      history.replaceState(null, '', '#' + l.slug + '-' + cap + (alvo ? '-' + alvo : ''));
+      history.replaceState(null, '', location.pathname + '?ref=' + l.slug + '-' + cap + (alvo ? '-' + alvo : ''));
     }).catch(function () {
       corpo.innerHTML = '<p class="dica">Não foi possível abrir este capítulo. Verifique a internet e tente de novo.</p>';
     });
@@ -220,8 +220,11 @@
   function lerHash() {
     var h = decodeURIComponent(location.hash.slice(1));
     var q = new URLSearchParams(location.search).get('ref');
+    var m = (q || h).match(/^([a-z0-9-]+?)-(\d+)(?:-(\d+))?$/);
+    if (m && porSlug[m[1]]) return abrir(m[1], +m[2], m[3] ? +m[3] : null);
+    if (q && porSlug[q]) return abrir(q);
     if (q) { var r = buscar(q)[0]; if (r) abrir(r.livro.slug, r.cap || 1, r.verso); return; }
-    var m = h.match(/^([a-z0-9-]+?)-(\d+)(?:-(\d+))?$/);
+    m = h.match(/^([a-z0-9-]+?)-(\d+)(?:-(\d+))?$/);
     if (m && porSlug[m[1]]) abrir(m[1], +m[2], m[3] ? +m[3] : null);
     else if (porSlug[h]) abrir(h);
   }

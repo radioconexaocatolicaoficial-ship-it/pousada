@@ -101,3 +101,9 @@ label.lgpd-opcao { cursor: pointer; }
 .mapa-aviso .lgpd-btn--ouro { color: #071430; }
 .pwa-aviso { border-radius: 18px; }
 @media (max-width: 680px) { .pwa-aviso { width: calc(100% - 1.5rem); max-width: none; justify-content: space-between; font-size: .85rem; } }
+
+/* Botões que substituem links com # */
+button.footer__topo { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+button.link-ir { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+button.link-ir:hover { color: #8a6a2c; }
+button.footer__topo:focus-visible, button.link-ir:focus-visible { outline: 3px solid #e3c48d; outline-offset: 3px; border-radius: 6px; }

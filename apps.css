@@ -235,3 +235,7 @@ body.foco .tg-texto { font-size: 1.35rem; }
   .tg-conjuntos button { flex: 1 1 calc(50% - .4rem); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Reserva espaço para o conteúdo montado pelo script (evita o "pulo" ao carregar) */
+html { scrollbar-gutter: stable; }
+.app-main { min-height: 100vh; }
