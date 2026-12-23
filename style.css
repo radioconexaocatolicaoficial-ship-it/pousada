@@ -1242,3 +1242,23 @@ body[data-pagina="pousada"] .phero::before { background: linear-gradient(90deg, 
   .femini__ir { font-size: 0; gap: 0; }
   .femini__ir .icon { width: 18px; height: 18px; }
 }
+
+/* Bíblia e terço nas páginas internas: um pouco maiores e no meio da página */
+.femini { gap: 1.2rem; margin-top: 4.5rem; margin-bottom: 0; }
+.pou-confiar { margin-top: 4.5rem; }
+.femini__card { gap: 1.2rem; min-height: 118px; padding: 1.4rem 1.6rem; border-radius: 22px; }
+.femini__ico { width: 3.3rem; height: 3.3rem; }
+.femini__ico .icon { width: 24px; height: 24px; }
+.femini__txt { gap: .2rem; }
+.femini__txt small { font-size: .8rem; }
+.femini__txt strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 1.15rem; white-space: normal; }
+.femini__txt em { font-size: .86rem; }
+.femini__ir { padding: .6rem 1rem; border: 1px solid rgba(138, 106, 44, .3); border-radius: 999px; font-size: .9rem; }
+.femini__card--terco .femini__ir { border-color: rgba(227, 196, 141, .35); }
+@media (max-width: 760px) {
+  .femini { gap: .8rem; margin-top: 3.2rem; }
+  .femini__card { min-height: 0; padding: 1.1rem 1.1rem; gap: .9rem; }
+  .femini__ico { width: 2.8rem; height: 2.8rem; }
+  .femini__txt strong { font-size: 1.02rem; }
+  .femini__ir { padding: .5rem; font-size: 0; }
+}
