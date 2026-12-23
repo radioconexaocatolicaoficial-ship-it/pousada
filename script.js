@@ -941,19 +941,26 @@
 // Fotos da pousada em tela cheia: setas, teclado e deslizar no celular
 (function () {
   var lb = document.getElementById('lightbox');
-  var itens = Array.prototype.slice.call(document.querySelectorAll('.gallery__abrir'));
-  if (!lb || !itens.length || typeof lb.showModal !== 'function') return;
+  var todos = Array.prototype.slice.call(document.querySelectorAll('.gallery__abrir')), itens = todos;
+  if (!lb || !todos.length || typeof lb.showModal !== 'function') return;
   var img = document.getElementById('lbImg'), cap = document.getElementById('lbCap'), conta = document.getElementById('lbConta');
   var atual = 0, origem = null;
   function mostrar(i) {
     atual = (i + itens.length) % itens.length;
     var f = itens[atual].querySelector('img');
     img.src = f.currentSrc || f.src; img.alt = f.alt;
-    cap.textContent = itens[atual].parentNode.querySelector('figcaption').textContent;
+    var fc = itens[atual].parentNode.querySelector('figcaption');
+    cap.textContent = (fc.querySelector('strong') || fc).textContent;
     conta.textContent = (atual + 1) + ' de ' + itens.length;
     img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
   }
-  itens.forEach(function (b, i) { b.addEventListener('click', function () { origem = b; mostrar(i); lb.showModal(); }); });
+  todos.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var grupo = b.closest('[data-lb-grupo]') || b.closest('.gallery') || document;
+      itens = Array.prototype.slice.call(grupo.querySelectorAll('.gallery__abrir'));
+      origem = b; mostrar(itens.indexOf(b)); lb.showModal();
+    });
+  });
   lb.addEventListener('click', function (e) {
     var acao = e.target.closest('[data-lb]');
     if (acao) { var a = acao.dataset.lb; if (a === 'fechar') lb.close(); else mostrar(atual + (a === 'prox' ? 1 : -1)); return; }
