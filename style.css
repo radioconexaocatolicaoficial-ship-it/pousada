@@ -906,3 +906,8 @@ button.footer__eventos:hover { border-color: var(--gold); }
   .loja__lista { grid-auto-columns: 74%; gap: .9rem; margin-inline: -1rem; padding-inline: 1rem; scroll-padding-inline: 1rem; }
   .loja__info { flex-direction: column; align-items: flex-start; }
 }
+.footer__legal { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.footer__legal a, .footer__legal button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(233, 238, 248, .3); cursor: pointer; }
+.footer__legal a:hover, .footer__legal button:hover { color: #fff; }
+.footer__legal button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.where__mapa .mapa-aviso { position: absolute; inset: 0; }

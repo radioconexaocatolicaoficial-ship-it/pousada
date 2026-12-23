@@ -1,6 +1,6 @@
 // App da Pousada São José de Anchieta: abre rápido e funciona sem internet.
 // Ao mudar arquivos do site, troque a VERSAO para o app buscar a versão nova.
-const VERSAO = 'sja-2026-12-23b';
+const VERSAO = 'sja-2026-12-23c';
 const CACHE_BASE = VERSAO + '-base';
 const CACHE_PAGINAS = 'sja-paginas';
 const CACHE_ARQUIVOS = 'sja-arquivos';
@@ -11,7 +11,7 @@ const LIMITE_FOTOS = 80;
 
 const BASE = [
   './', 'index.html', 'biblia.html', 'terco.html', 'offline.html',
-  'style.css', 'script.js', 'apps.css', 'biblia.js', 'terco.js', 'pwa.js', 'pwa.css',
+  'style.css', 'script.js', 'apps.css', 'biblia.js', 'terco.js', 'pwa.js', 'pwa.css', 'lgpd.js', 'politica-de-privacidade.html',
   'manifest.webmanifest',
   'assets/logo-sja.png', 'assets/favicon-sja.png',
   'assets/app/icon-192.png', 'assets/app/icon-512.png', 'assets/app/apple-touch-icon.png',
