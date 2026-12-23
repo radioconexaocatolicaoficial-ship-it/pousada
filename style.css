@@ -1601,3 +1601,5 @@ body:is([data-pagina="pousada"], [data-pagina="eventos"], [data-pagina="localiza
 }
 body:is([data-pagina="pousada"], [data-pagina="eventos"], [data-pagina="localizacao"], [data-pagina="loja"], [data-pagina="contato"]) .phero { display: flex; align-items: center; min-height: 300px; }
 @media (max-width: 680px) { body:is([data-pagina="pousada"], [data-pagina="eventos"], [data-pagina="localizacao"], [data-pagina="loja"], [data-pagina="contato"]) .phero { min-height: 250px; } }
+body[data-pagina="localizacao"] .where { padding-top: 4rem; }
+@media (max-width: 680px) { body[data-pagina="localizacao"] .where { padding-top: 2.8rem; } }
