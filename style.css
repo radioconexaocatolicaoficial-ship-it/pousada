@@ -1326,3 +1326,102 @@ body[data-pagina="pousada"] .phero::before { background: linear-gradient(90deg, 
   .evt-viagem > * { flex-direction: column; align-items: flex-start; gap: .5rem; padding: 1rem; }
 }
 @media (max-width: 680px) { .evt-prox__info > .icon { display: none; } }
+
+/* Página Localização: atalhos do endereço */
+.latalhos { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: -1.8rem; padding: .9rem 1rem .9rem 1.4rem; position: relative; z-index: 2; border-radius: 20px; background: var(--white); box-shadow: 0 30px 60px -34px rgba(11, 29, 63, .45); }
+.latalhos__end { display: inline-flex; align-items: center; gap: .55rem; flex: 1 1 auto; min-width: 0; margin-right: .6rem; font-weight: 500; color: var(--night); }
+.latalhos__end .icon { flex: none; width: 20px; height: 20px; color: var(--terra); }
+.latalhos > button, .latalhos > a { display: inline-flex; align-items: center; gap: .45rem; padding: .6rem 1rem; border: 1px solid rgba(11, 29, 63, .14); border-radius: 999px; background: none; font: inherit; font-size: .88rem; color: var(--night); cursor: pointer; transition: border-color .2s, background .2s; }
+.latalhos > button:hover, .latalhos > a:hover { border-color: var(--gold); background: rgba(227, 196, 141, .14); }
+.latalhos > button:focus-visible, .latalhos > a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.latalhos .icon { width: 16px; height: 16px; color: var(--terra); }
+
+/* Planejador "Como você vem" */
+.lrota__abas { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.4rem; }
+.lrota__abas button { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1.2rem; border: 1px solid rgba(11, 29, 63, .14); border-radius: 999px; background: var(--white); font: inherit; font-size: .92rem; font-weight: 500; color: var(--night); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.lrota__abas button:hover { border-color: var(--gold); }
+.lrota__abas button[aria-selected="true"] { border-color: var(--night); background: var(--night); color: #fff; }
+.lrota__abas button[aria-selected="true"] .icon { color: var(--gold); }
+.lrota__abas button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.lrota__abas .icon { width: 18px; height: 18px; color: var(--terra); }
+.lrota__painel { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.5rem; padding: 2rem; border: 1px solid rgba(138, 106, 44, .2); border-radius: 26px; background: var(--white); }
+.lrota__painel[hidden] { display: none; }
+.lrota__col h3 { margin: 0 0 1.4rem; font-family: var(--serif); font-size: 1.5rem; color: var(--night); }
+.lrota__passos { position: relative; margin: 0; padding: 0; list-style: none; }
+.lrota__passos li { position: relative; display: flex; gap: 1rem; padding-bottom: 1.3rem; }
+.lrota__passos li:not(:last-child)::before { content: ''; position: absolute; left: 1.2rem; top: 2.6rem; bottom: .2rem; border-left: 2px dashed rgba(138, 106, 44, .35); }
+.lrota__passos .icon { flex: none; width: 2.4rem; height: 2.4rem; padding: .55rem; border-radius: 50%; background: var(--night); color: var(--gold); }
+.lrota__passos li:last-child .icon { background: var(--gold); color: var(--night); }
+.lrota__passos div { display: flex; flex-direction: column; gap: .2rem; padding-top: .3rem; }
+.lrota__passos strong { font-size: 1rem; font-weight: 600; color: var(--night); }
+.lrota__passos span { font-size: .9rem; line-height: 1.55; color: var(--muted); }
+.lrota__acoes { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; }
+.lrota__horarios { display: grid; gap: 1rem; align-content: start; }
+.lrota__quadro { padding: 1.3rem 1.4rem; border-radius: 20px; background: radial-gradient(120% 140% at 0% 0%, #1d3f7a, var(--night) 55%, var(--deep)); color: rgba(233, 238, 248, .8); }
+.lrota__quadro header { display: flex; align-items: center; gap: .7rem; }
+.lrota__quadro header strong { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; color: #fff; }
+.lrota__sentido { padding: .2rem .7rem; border-radius: 999px; background: var(--gold); font-size: .75rem; font-weight: 600; color: var(--night); }
+.lrota__sentido--volta { background: rgba(255, 255, 255, .14); color: #fff; }
+.lrota__meta { margin: .45rem 0 0; font-size: .82rem; }
+.lrota__prox { margin: .9rem 0 .5rem; font-size: .9rem; }
+.lrota__prox strong { color: var(--gold); font-size: 1.05rem; }
+.lrota__prox span { color: rgba(233, 238, 248, .65); }
+.lrota__horas { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.lrota__horas li { padding: .3rem .6rem; border: 1px solid rgba(255, 255, 255, .16); border-radius: 8px; font-size: .84rem; font-variant-numeric: tabular-nums; color: #fff; }
+.lrota__horas li.passou { opacity: .35; text-decoration: line-through; }
+.lrota__horas li.prox { border-color: var(--gold); background: var(--gold); font-weight: 600; color: var(--night); }
+.lrota__preco { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; margin-top: 1rem; padding-top: .9rem; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .82rem; }
+.lrota__preco strong { font-family: var(--serif); font-size: 1.3rem; color: #fff; }
+.lrota__preco small { flex-basis: 100%; color: rgba(233, 238, 248, .6); }
+.lrota__comprar { display: inline-flex; align-items: center; gap: .45rem; margin-top: .9rem; font-size: .88rem; font-weight: 500; color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.lrota__comprar .icon { width: 16px; height: 16px; }
+.lrota__apps { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; align-content: start; }
+.lrota__apps > * { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem; padding: 1.2rem; border: 1px solid rgba(138, 106, 44, .2); border-radius: 18px; background: var(--sand, #f7f2e8); font: inherit; text-align: left; color: var(--night); cursor: pointer; transition: border-color .2s, transform .2s; }
+.lrota__apps > *:hover { border-color: var(--gold); transform: translateY(-2px); }
+.lrota__apps > *:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.lrota__apps .icon { width: 24px; height: 24px; color: var(--terra); }
+.lrota__apps span { display: flex; flex-direction: column; gap: .15rem; font-size: .84rem; line-height: 1.4; color: var(--muted); }
+.lrota__apps strong { font-size: 1rem; font-weight: 600; color: var(--night); }
+.lrota__nota { margin-top: .9rem; font-size: .8rem; color: var(--muted); }
+
+/* Rodoviária em detalhes */
+.lrod { margin-top: 5rem; padding: 4rem 0; background: radial-gradient(120% 140% at 0% 0%, #1d3f7a, var(--night) 55%, var(--deep)); color: rgba(233, 238, 248, .8); }
+.lrod__in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; }
+.lrod .label { color: var(--gold); }
+.lrod h2 { font-size: clamp(1.9rem, 3.2vw, 2.5rem); color: #fff; }
+.lrod__dados { display: grid; gap: 1rem; margin: 1.6rem 0; }
+.lrod__dados div { display: grid; grid-template-columns: auto 1fr; gap: .1rem .8rem; }
+.lrod__dados .icon { grid-row: span 2; width: 22px; height: 22px; margin-top: .15rem; color: var(--gold); }
+.lrod__dados dt { font-size: .78rem; color: var(--gold); }
+.lrod__dados dd { margin: 0; color: #fff; line-height: 1.5; }
+.lrod__dados a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.lrod__acoes { display: flex; flex-wrap: wrap; gap: .7rem; }
+.lrod__lig { display: inline-flex; align-items: center; gap: .55rem; padding: .95rem 1.4rem; border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; color: #fff; font-weight: 500; }
+.lrod__lig:hover { border-color: var(--gold); }
+.lrod__lig .icon { width: 18px; height: 18px; color: var(--gold); }
+.lrod__dicas { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: 0; padding: 0; list-style: none; }
+.lrod__dicas li { display: flex; flex-direction: column; gap: .6rem; padding: 1.2rem; border: 1px solid rgba(255, 255, 255, .1); border-radius: 18px; background: rgba(255, 255, 255, .04); }
+.lrod__dicas .icon { width: 24px; height: 24px; color: var(--gold); }
+.lrod__dicas span { display: flex; flex-direction: column; gap: .2rem; font-size: .85rem; line-height: 1.45; }
+.lrod__dicas strong { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; color: #fff; }
+
+@media (max-width: 1000px) {
+  .lrota__painel, .lrod__in { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .latalhos { margin-top: -1.4rem; padding: 1rem; gap: .5rem; }
+  .latalhos__end { flex-basis: 100%; margin: 0 0 .3rem; font-size: .92rem; }
+  .latalhos > button, .latalhos > a { flex: 1 1 calc(50% - .5rem); justify-content: center; padding: .6rem .6rem; }
+  .lrota__abas { display: grid; grid-template-columns: 1fr 1fr; }
+  .lrota__abas button { justify-content: center; padding: .7rem .6rem; font-size: .84rem; }
+  .lrota__painel { padding: 1.3rem; border-radius: 22px; }
+  .lrota__col h3 { font-size: 1.25rem; }
+  .lrota__acoes a { width: 100%; justify-content: center; }
+  .lrota__apps { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .lrota__apps > * { padding: 1rem; }
+  .lrod { margin-top: 3.5rem; padding: 3rem 0; }
+  .lrod__acoes a { width: 100%; justify-content: center; }
+  .lrod__dicas { grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .lrod__dicas li { padding: 1rem; }
+}
+.latalhos { margin-bottom: 1.2rem; }

@@ -1205,3 +1205,64 @@ document.querySelectorAll('[data-ano]').forEach(function (el) { el.textContent =
   box.querySelector('[data-evt-reservar]').addEventListener('click', function () { btn.click(); });
   box.hidden = false;
 })();
+
+// Localização: abas "Como você vem", próximos horários de hoje, copiar e compartilhar endereço
+(function () {
+  var abas = [].slice.call(document.querySelectorAll('[data-lrota-aba]'));
+  if (abas.length) {
+    var ativar = function (aba, foco) {
+      abas.forEach(function (a) {
+        var on = a === aba;
+        a.setAttribute('aria-selected', on);
+        a.tabIndex = on ? 0 : -1;
+        document.querySelector('[data-lrota-painel="' + a.dataset.lrotaAba + '"]').hidden = !on;
+      });
+      if (foco) aba.focus();
+    };
+    abas.forEach(function (a, i) {
+      a.addEventListener('click', function () { ativar(a); });
+      a.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); ativar(abas[(i + d + abas.length) % abas.length], true); }
+      });
+    });
+  }
+
+  function marcarHorarios() {
+    var agora = new Date(), min = agora.getHours() * 60 + agora.getMinutes();
+    document.querySelectorAll('.lrota__quadro').forEach(function (q) {
+      var prox = null;
+      q.querySelectorAll('[data-h]').forEach(function (li) {
+        var p = li.dataset.h.split(':'), m = +p[0] * 60 + +p[1];
+        li.classList.toggle('passou', m < min);
+        li.classList.remove('prox');
+        if (m >= min && prox === null) { prox = { li: li, m: m }; }
+      });
+      var txt = q.querySelector('[data-prox-txt]');
+      if (prox) {
+        prox.li.classList.add('prox');
+        var f = prox.m - min, h = Math.floor(f / 60), r = f % 60;
+        txt.innerHTML = 'Próxima saída hoje: <strong>' + prox.li.dataset.h + '</strong> <span>(' + (f < 1 ? 'agora' : 'em ' + (h ? h + 'h' : '') + (r ? (h ? String(r).padStart(2, '0') : r + ' min') : '')) + ')</span>';
+      } else {
+        txt.innerHTML = 'Os ônibus de hoje já saíram. <strong>Amanhã: ' + q.querySelector('[data-h]').dataset.h + '</strong>';
+      }
+    });
+  }
+  if (document.querySelector('.lrota__quadro')) { marcarHorarios(); setInterval(marcarHorarios, 60000); }
+
+  document.querySelectorAll('[data-copiar]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = b.dataset.copiar, rot = b.querySelector('[data-copiar-txt]');
+      var ok = function () { if (rot) { rot.textContent = 'Endereço copiado!'; setTimeout(function () { rot.textContent = 'Copiar endereço'; }, 2200); } };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () { window.prompt('Copie o endereço:', t); });
+      else window.prompt('Copie o endereço:', t);
+    });
+  });
+  document.querySelectorAll('[data-compartilhar]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var dados = { title: 'Pousada São José de Anchieta', text: 'Rua Alexandre Thomas da Silva, 155, Cachoeira Paulista, SP', url: location.origin + location.pathname };
+      if (navigator.share) navigator.share(dados).catch(function () {});
+      else window.open('https://wa.me/?text=' + encodeURIComponent(dados.title + ' – ' + dados.text + ' ' + dados.url), '_blank', 'noopener');
+    });
+  });
+})();

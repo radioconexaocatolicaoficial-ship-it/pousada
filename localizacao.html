@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261224b">
+  <link rel="stylesheet" href="style.css?v=20261224d">
   <link rel="icon" href="favicon.ico?v=2" sizes="any">
   <link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/favicon-sja.png?v=2" sizes="192x192" type="image/png">
@@ -65,7 +65,7 @@
                       <symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4.500" y="3.500" width="15" height="14" rx="2.500"/><path d="M4.500 10.500h15M8 17.500v2.500M16 17.500v2.500M8 14h.01M16 14h.01M8.500 6.500h7"/></symbol>
               <symbol id="i-app" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M12 7.500v6M9.500 11l2.500 2.500 2.500-2.500M10.500 18.500h3"/></symbol>
                                             <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.200 12.100a1 1 0 0 1-1 .900H7.200a1 1 0 0 1-1-.900z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
-                                  </svg>
+                                      </svg>
 
   <header class="header">
     <div class="header__inner">
@@ -98,6 +98,14 @@
         <p>Endereço, mapa, rodoviária, horários de ônibus e previsão do tempo.</p>
       </div>
     </section>
+
+    <div class="container latalhos" role="group" aria-label="Atalhos do endereço">
+      <span class="latalhos__end"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Rua Alexandre Thomas da Silva, 155, Cachoeira Paulista, SP</span>
+      <button type="button" data-copiar="Rua Alexandre Thomas da Silva, 155, Cachoeira Paulista, SP"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-copiar-txt>Copiar endereço</span></button>
+      <button type="button" data-compartilhar><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Compartilhar</button>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Rua%20Alexandre%20Thomas%20da%20Silva%2C%20155%2C%20Cachoeira%20Paulista%2C%20SP" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</a>
+      <a href="https://waze.com/ul?q=Rua%20Alexandre%20Thomas%20da%20Silva%2C%20155%2C%20Cachoeira%20Paulista%2C%20SP&navigate=yes" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Waze</a>
+    </div>
 
     <section class="where" id="localizacao">
       <div class="container where__inner">
@@ -147,6 +155,108 @@
       </div>
     </section>
 
+    <section class="pou-sec container lrota" id="como-chegar" aria-labelledby="lrotaT">
+      <div class="ini-head">
+        <div><p class="label label--line">Planeje a sua chegada</p><h2 id="lrotaT">Como você vem para a pousada?</h2></div>
+        <div class="ini-head__dir"><p>Escolha uma opção e veja o caminho passo a passo, com os próximos horários de ônibus de hoje.</p></div>
+      </div>
+      <div class="lrota__abas" role="tablist" aria-label="Como você vem">
+        <button type="button" role="tab" id="lrotaTab-sp" aria-controls="lrota-sp" aria-selected="true" data-lrota-aba="sp"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg>Ônibus de SP</button><button type="button" role="tab" id="lrotaTab-rj" aria-controls="lrota-rj" aria-selected="false" data-lrota-aba="rj"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg>Ônibus do Rio</button><button type="button" role="tab" id="lrotaTab-carro" aria-controls="lrota-carro" aria-selected="false" data-lrota-aba="carro"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>De carro</button><button type="button" role="tab" id="lrotaTab-cidade" aria-controls="lrota-cidade" aria-selected="false" data-lrota-aba="cidade"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Já estou na cidade</button>
+      </div>
+      
+        <div class="lrota__painel" role="tabpanel" id="lrota-sp" aria-labelledby="lrotaTab-sp" data-lrota-painel="sp">
+          <div class="lrota__col">
+            <h3>De São Paulo até a pousada</h3>
+            <ol class="lrota__passos"><li><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg><div><strong>Embarque no Terminal Tietê</strong><span>Ônibus da Pássaro Marron até Cachoeira Paulista, cerca de 3h de viagem. Em datas de evento, compre a passagem com antecedência.</span></div></li><li><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><div><strong>Desça na rodoviária de Cachoeira Paulista</strong><span>Rua José da Silveira Mendes, Parque Primavera. Fica dentro da cidade.</span></div></li><li><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><div><strong>Siga de táxi ou aplicativo até a pousada</strong><span>Informe o endereço: Rua Alexandre Thomas da Silva, 155. Se preferir, chame um carro direto pelo botão abaixo.</span></div></li><li><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><div><strong>Chegou! Bem-vindo à pousada</strong><span>Avise pelo WhatsApp quando embarcar: a equipe acompanha a sua chegada.</span></div></li></ol>
+            <div class="lrota__acoes">
+              <a href="https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bformatted_address%5D=Rua%20Alexandre%20Thomas%20da%20Silva%2C%20155%2C%20Cachoeira%20Paulista%2C%20SP" target="_blank" rel="noopener noreferrer" class="where__rotas"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Chamar carro por aplicativo</a>
+              <a href="https://www.google.com/maps/dir/?api=1&origin=Rodovi%C3%A1ria%20de%20Cachoeira%20Paulista%2C%20SP&destination=Rua%20Alexandre%20Thomas%20da%20Silva%2C%20155%2C%20Cachoeira%20Paulista%2C%20SP&travelmode=driving" target="_blank" rel="noopener noreferrer" class="ini-btn-claro"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Rota da rodoviária à pousada</a>
+            </div>
+          </div>
+          <div class="lrota__horarios">
+            <article class="lrota__quadro">
+              <header>
+                <span class="lrota__sentido">Ida</span>
+                <strong>Tietê <span aria-hidden="true">→</span> Cachoeira Paulista</strong>
+              </header>
+              <p class="lrota__meta">Pássaro Marron · convencional · cerca de 3h</p>
+              <p class="lrota__prox" data-prox-txt>Horários de saída</p>
+              <ul class="lrota__horas" data-horas><li data-h="06:00">06:00</li><li data-h="06:30">06:30</li><li data-h="07:30">07:30</li><li data-h="09:00">09:00</li><li data-h="09:30">09:30</li><li data-h="10:30">10:30</li><li data-h="12:00">12:00</li><li data-h="15:00">15:00</li><li data-h="17:20">17:20</li><li data-h="19:00">19:00</li><li data-h="20:00">20:00</li><li data-h="21:30">21:30</li><li data-h="22:30">22:30</li></ul>
+              <div class="lrota__preco"><span>Passagem</span><strong>R$ 102</strong><small>pode chegar a R$ 122 conforme a data</small></div>
+              <a class="lrota__comprar" href="https://www.clickbus.com.br/onibus/sao-paulo-tiete-sp/cachoeira-paulista-sp" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg>Ver o dia e comprar</a>
+            </article>
+            <article class="lrota__quadro">
+              <header>
+                <span class="lrota__sentido lrota__sentido--volta">Volta</span>
+                <strong>Cachoeira Paulista <span aria-hidden="true">→</span> Tietê</strong>
+              </header>
+              <p class="lrota__meta">Pássaro Marron · convencional · de 3h40 a 4h15</p>
+              <p class="lrota__prox" data-prox-txt>Horários de saída</p>
+              <ul class="lrota__horas" data-horas><li data-h="06:45">06:45</li><li data-h="16:25">16:25</li><li data-h="19:15">19:15</li><li data-h="20:40">20:40</li></ul>
+              <div class="lrota__preco"><span>Passagem</span><strong>R$ 93</strong><small>valor encontrado nas consultas</small></div>
+              <a class="lrota__comprar" href="https://www.clickbus.com.br/onibus/cachoeira-paulista-sp/sao-paulo-tiete-sp" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg>Ver o dia e comprar</a>
+            </article></div>
+        </div>
+        <div class="lrota__painel" role="tabpanel" id="lrota-rj" aria-labelledby="lrotaTab-rj" data-lrota-painel="rj" hidden>
+          <div class="lrota__col">
+            <h3>De Rio de Janeiro até a pousada</h3>
+            <ol class="lrota__passos"><li><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg><div><strong>Embarque no Rodoviária Novo Rio</strong><span>Ônibus da Viação Sampaio até Cachoeira Paulista, cerca de 3h35 de viagem. Em datas de evento, compre a passagem com antecedência.</span></div></li><li><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><div><strong>Desça na rodoviária de Cachoeira Paulista</strong><span>Rua José da Silveira Mendes, Parque Primavera. Fica dentro da cidade.</span></div></li><li><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><div><strong>Siga de táxi ou aplicativo até a pousada</strong><span>Informe o endereço: Rua Alexandre Thomas da Silva, 155. Se preferir, chame um carro direto pelo botão abaixo.</span></div></li><li><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><div><strong>Chegou! Bem-vindo à pousada</strong><span>Avise pelo WhatsApp quando embarcar: a equipe acompanha a sua chegada.</span></div></li></ol>
+            <div class="lrota__acoes">
+              <a href="https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bformatted_address%5D=Rua%20Alexandre%20Thomas%20da%20Silva%2C%20155%2C%20Cachoeira%20Paulista%2C%20SP" target="_blank" rel="noopener noreferrer" class="where__rotas"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Chamar carro por aplicativo</a>
+              <a href="https://www.google.com/maps/dir/?api=1&origin=Rodovi%C3%A1ria%20de%20Cachoeira%20Paulista%2C%20SP&destination=Rua%20Alexandre%20Thomas%20da%20Silva%2C%20155%2C%20Cachoeira%20Paulista%2C%20SP&travelmode=driving" target="_blank" rel="noopener noreferrer" class="ini-btn-claro"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Rota da rodoviária à pousada</a>
+            </div>
+          </div>
+          <div class="lrota__horarios">
+            <article class="lrota__quadro">
+              <header>
+                <span class="lrota__sentido">Ida</span>
+                <strong>Novo Rio <span aria-hidden="true">→</span> Cachoeira Paulista</strong>
+              </header>
+              <p class="lrota__meta">Viação Sampaio · executivo · cerca de 3h35</p>
+              <p class="lrota__prox" data-prox-txt>Horários de saída</p>
+              <ul class="lrota__horas" data-horas><li data-h="06:00">06:00</li><li data-h="06:45">06:45</li><li data-h="08:00">08:00</li><li data-h="14:00">14:00</li><li data-h="17:00">17:00</li></ul>
+              <div class="lrota__preco"><span>Passagem</span><strong>R$ 97 a R$ 211</strong><small>mais caro perto de feriados e datas cheias</small></div>
+              <a class="lrota__comprar" href="https://www.clickbus.com.br/onibus/rio-de-janeiro-rj/cachoeira-paulista-sp" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg>Ver o dia e comprar</a>
+            </article>
+            <article class="lrota__quadro">
+              <header>
+                <span class="lrota__sentido lrota__sentido--volta">Volta</span>
+                <strong>Cachoeira Paulista <span aria-hidden="true">→</span> Novo Rio</strong>
+              </header>
+              <p class="lrota__meta">Viação Sampaio · executivo · de 3h35 a 3h50</p>
+              <p class="lrota__prox" data-prox-txt>Horários de saída</p>
+              <ul class="lrota__horas" data-horas><li data-h="15:45">15:45</li><li data-h="19:50">19:50</li></ul>
+              <div class="lrota__preco"><span>Passagem</span><strong>R$ 106 a R$ 110</strong><small>há também saídas pela manhã em alguns dias</small></div>
+              <a class="lrota__comprar" href="https://www.clickbus.com.br/onibus/cachoeira-paulista-sp/rio-de-janeiro-rj" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg>Ver o dia e comprar</a>
+            </article></div>
+        </div>
+        <div class="lrota__painel" role="tabpanel" id="lrota-carro" aria-labelledby="lrotaTab-carro" data-lrota-painel="carro" hidden>
+          <div class="lrota__col">
+            <h3>De carro até a pousada</h3>
+            <ol class="lrota__passos"><li><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><div><strong>Pegue a Via Dutra (BR-116)</strong><span>Cachoeira Paulista fica às margens da Dutra, entre São Paulo e o Rio de Janeiro. Siga as placas para Cachoeira Paulista.</span></div></li><li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><div><strong>Entre na cidade e siga o GPS</strong><span>Use o endereço Rua Alexandre Thomas da Silva, 155, Cachoeira Paulista, SP. Os botões ao lado abrem a rota já pronta.</span></div></li><li><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><div><strong>Chegou! Bem-vindo à pousada</strong><span>Na dúvida sobre estacionamento ou acesso, fale com a gente pelo WhatsApp antes de sair.</span></div></li></ol>
+          </div>
+          <div class="lrota__apps">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Rua%20Alexandre%20Thomas%20da%20Silva%2C%20155%2C%20Cachoeira%20Paulista%2C%20SP" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span><strong>Google Maps</strong>Rota a partir de onde você está</span></a>
+            <a href="https://waze.com/ul?q=Rua%20Alexandre%20Thomas%20da%20Silva%2C%20155%2C%20Cachoeira%20Paulista%2C%20SP&navigate=yes" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><span><strong>Waze</strong>Navegação com trânsito ao vivo</span></a>
+            <button type="button" data-wm="wmTempo"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span><strong>Previsão do tempo</strong>Veja como estará a estrada e a cidade</span></button>
+            <a href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Estou%20indo%20de%20carro%20para%20a%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta%20e%20gostaria%20de%20uma%20orienta%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span><strong>Pedir orientação</strong>A equipe responde pelo WhatsApp</span></a>
+          </div>
+        </div>
+        <div class="lrota__painel" role="tabpanel" id="lrota-cidade" aria-labelledby="lrotaTab-cidade" data-lrota-painel="cidade" hidden>
+          <div class="lrota__col">
+            <h3>Já está em Cachoeira Paulista?</h3>
+            <ol class="lrota__passos"><li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><div><strong>Abra a rota no celular</strong><span>O Google Maps ou o Waze levam você direto até a porta da pousada.</span></div></li><li><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><div><strong>Ou chame um carro</strong><span>Táxi ou aplicativo: basta informar o endereço da pousada.</span></div></li><li><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><div><strong>Avise que está chegando</strong><span>Mande uma mensagem e a equipe espera você.</span></div></li></ol>
+          </div>
+          <div class="lrota__apps">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Rua%20Alexandre%20Thomas%20da%20Silva%2C%20155%2C%20Cachoeira%20Paulista%2C%20SP" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span><strong>Google Maps</strong>Rota até a pousada</span></a>
+            <a href="https://waze.com/ul?q=Rua%20Alexandre%20Thomas%20da%20Silva%2C%20155%2C%20Cachoeira%20Paulista%2C%20SP&navigate=yes" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg><span><strong>Waze</strong>Navegar até a pousada</span></a>
+            <a href="https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff%5Bformatted_address%5D=Rua%20Alexandre%20Thomas%20da%20Silva%2C%20155%2C%20Cachoeira%20Paulista%2C%20SP" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg><span><strong>Carro por aplicativo</strong>Destino já preenchido</span></a>
+            <a href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Estou%20em%20Cachoeira%20Paulista%20e%20estou%20a%20caminho%20da%20pousada." target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span><strong>Avisar que estou chegando</strong>Pelo WhatsApp</span></a>
+          </div>
+        </div>
+      <p class="lrota__nota">Horários e valores de referência, pesquisados em dezembro de 2026 em sites de venda de passagens. Mudam conforme o dia e a época: confirme antes de comprar.</p>
+    </section>
+
     <section class="femini container" aria-label="Fé no dia a dia">
       <a class="femini__card femini__card--biblia" href="biblia.html" data-fe-verso-link>
         <span class="femini__ico"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></span>
@@ -159,6 +269,30 @@
         <span class="femini__ir">Rezar<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
       </a>
       <script type="application/json" id="versosDia">[{"t":"Com efeito, de tal modo Deus amou o mundo, que lhe deu seu Filho único, para que todo o que nele crer não pereça, mas tenha a vida eterna.","r":"São João 3,16","h":"sao-joao-3-16"},{"t":"Vinde a mim, vós todos que estais aflitos sob o fardo, e eu vos aliviarei.","r":"São Mateus 11,28","h":"sao-mateus-11-28"},{"t":"Tudo posso naquele que me conforta.","r":"Filipenses 4,13","h":"filipenses-4-13"},{"t":"Aliás, sabemos que todas as coisas concorrem para o bem daqueles que amam a Deus, daqueles que são os eleitos, segundo os seus desígnios.","r":"Romanos 8,28","h":"romanos-8-28"},{"t":"Deixo-vos a paz, dou-vos a minha paz. Não vo-la dou como o mundo a dá. Não se perturbe o vosso coração, nem se atemorize!","r":"São João 14,27","h":"sao-joao-14-27"},{"t":"Buscai em primeiro lugar o Reino de Deus e a sua justiça e todas estas coisas vos serão dadas em acréscimo.","r":"São Mateus 6,33","h":"sao-mateus-6-33"},{"t":"A caridade é paciente, a caridade é bondosa. Não tem inveja. A caridade não é orgulhosa. Não é arrogante.","r":"I Coríntios 13,4","h":"i-corintios-13-4"},{"t":"Bem conheço os desígnios que mantenho para convosco – oráculo do Senhor –, desígnios de prosperidade e não de calamidade, de vos garantir um futuro e uma esperança.","r":"Jeremias 29,11","h":"jeremias-29-11"},{"t":"Falou-lhes outra vez Jesus: “Eu sou a luz do mundo; aquele que me segue não andará em trevas, mas terá a luz da vida”.","r":"São João 8,12","h":"sao-joao-8-12"},{"t":"Que teu coração deposite toda a sua confiança no Senhor! Não te firmes em tua própria sabedoria!","r":"Provérbios 3,5","h":"proverbios-3-5"},{"t":"Bem-aventurados os puros de coração, porque verão Deus!","r":"São Mateus 5,8","h":"sao-mateus-5-8"},{"t":"Então disse Maria: “Eis aqui a serva do Senhor. Faça-se em mim segundo a tua palavra”. E o anjo afastou-se dela.","r":"São Lucas 1,38","h":"sao-lucas-1-38"},{"t":"Este é o meu mandamento: amai-vos uns aos outros, como eu vos amo.","r":"São João 15,12","h":"sao-joao-15-12"},{"t":"Sede alegres na esperança, pacientes na tribulação e perseverantes na oração.","r":"Romanos 12,12","h":"romanos-12-12"},{"t":"Ensinai-as a observar tudo o que vos prescrevi. Eis que estou convosco todos os dias, até o fim do mundo.","r":"São Mateus 28,20","h":"sao-mateus-28-20"},{"t":"Confiai-lhe todas as vossas preocupações, porque ele tem cuidado de vós.","r":"I São Pedro 5,7","h":"i-sao-pedro-5-7"},{"t":"Isto é uma ordem: sê firme e corajoso. Não te atemorizes, não tenhas medo, porque o Senhor está contigo em qualquer parte para onde fores.","r":"Josué 1,9","h":"josue-1-9"},{"t":"Porque é gratuitamente que fostes salvos mediante a fé. Isto não provém de vossos méritos, mas é puro dom de Deus.","r":"Efésios 2,8","h":"efesios-2-8"},{"t":"Pedi e se vos dará. Buscai e achareis. Batei e vos será aberto.","r":"São Mateus 7,7","h":"sao-mateus-7-7"},{"t":"Todo aquele que está em Cristo é uma nova criatura. Passou o que era velho; eis que tudo se fez novo!","r":"II Coríntios 5,17","h":"ii-corintios-5-17"},{"t":"A fé é o fundamento da esperança, é uma certeza a respeito do que não se vê.","r":"Hebreus 11,1","h":"hebreus-11-1"},{"t":"Jesus replicou: Eu sou o pão da vida: aquele que vem a mim não terá fome, e aquele que crê em mim jamais terá sede.","r":"São João 6,35","h":"sao-joao-6-35"},{"t":"Aquele que não ama não conhece a Deus, porque Deus é amor.","r":"I São João 4,8","h":"i-sao-joao-4-8"},{"t":"O que quereis que os homens vos façam, fazei-o também a eles.","r":"São Lucas 6,31","h":"sao-lucas-6-31"},{"t":"Mas, acima de tudo, revesti-vos da caridade, que é o vínculo da perfeição.","r":"Colossenses 3,14","h":"colossenses-3-14"},{"t":"Bem-aventurados os pacíficos, porque serão chamados filhos de Deus!","r":"São Mateus 5,9","h":"sao-mateus-5-9"},{"t":"Eu sou o bom-pastor. O bom-pastor expõe a sua vida pelas ovelhas.","r":"São João 10,11","h":"sao-joao-10-11"}]</script>
+    </section>
+
+    <section class="lrod" aria-labelledby="lrodT">
+      <div class="container lrod__in">
+        <div class="lrod__txt">
+          <p class="label label--line">Rodoviária</p>
+          <h2 id="lrodT">Rodoviária de Cachoeira Paulista</h2>
+          <dl class="lrod__dados">
+            <div><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><dt>Endereço</dt><dd>Rua José da Silveira Mendes, Parque Primavera, Cachoeira Paulista, SP</dd></div>
+            <div><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><dt>Telefone</dt><dd><a href="tel:+551231011801">(12) 3101-1801</a></dd></div>
+            <div><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg><dt>Empresas</dt><dd>Viação Pássaro Marron e Viação Sampaio, com linhas para São Paulo, Rio de Janeiro e outras cidades</dd></div>
+          </dl>
+          <div class="lrod__acoes">
+            <a href="https://www.google.com/maps/dir/?api=1&origin=Rodovi%C3%A1ria%20de%20Cachoeira%20Paulista%2C%20SP&destination=Rua%20Alexandre%20Thomas%20da%20Silva%2C%20155%2C%20Cachoeira%20Paulista%2C%20SP&travelmode=driving" target="_blank" rel="noopener noreferrer" class="where__rotas"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Rota da rodoviária à pousada</a>
+            <a href="tel:+551231011801" class="lrod__lig"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Ligar para a rodoviária</a>
+          </div>
+        </div>
+        <ul class="lrod__dicas" aria-label="Dicas para a viagem de ônibus">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span><strong>Compre com antecedência</strong>Em acampamentos e festas da Canção Nova, as passagens esgotam rápido.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span><strong>Chegue cedo ao terminal</strong>Reserve um tempo para achar a plataforma e despachar a bagagem.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span><strong>Avise a pousada</strong>Mande o horário do seu ônibus pelo WhatsApp e acompanhamos a sua chegada.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><strong>Guarde o endereço</strong>Use o botão "Copiar endereço" no topo da página para mostrar ao motorista.</span></li>
+        </ul>
+      </div>
     </section>
 
     <section class="parceiros" aria-label="Parceiros">
@@ -435,7 +569,7 @@
     <a href="contato.html" class="bottom-nav__item" data-section="contato"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>Contato</span></a>
   </nav>
 
-  <script src="script.js?v=20261224b"></script>
+  <script src="script.js?v=20261224d"></script>
   <script src="pwa.js?v=20261223c" defer></script>
   <script src="lgpd.js?v=20261223a" defer></script>
 </body>
