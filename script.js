@@ -1278,3 +1278,70 @@ document.querySelectorAll('[data-ano]').forEach(function (el) { el.textContent =
     });
   });
 })();
+
+// Página Contato: montar a mensagem do WhatsApp com prévia ao vivo
+(function () {
+  var form = document.querySelector('[data-ctmsg]');
+  if (!form) return;
+  var previa = document.querySelector('[data-ctmsg-previa]'), erro = document.querySelector('[data-ctmsg-erro]');
+  var hoje = new Date(); hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
+  form.chegada.min = form.saida.min = hoje.toISOString().slice(0, 10);
+  function br(v) { if (!v) return ''; var p = v.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+  function noites() {
+    if (!form.chegada.value || !form.saida.value) return 0;
+    return Math.round((new Date(form.saida.value) - new Date(form.chegada.value)) / 864e5);
+  }
+  function texto() {
+    var f = form, n = noites(), tipo = (f.querySelector('[name="tipo"]:checked') || {}).value || '';
+    var l = ['Olá! Gostaria de fazer uma reserva na Pousada São José de Anchieta.'];
+    if (f.nome.value.trim()) l.push('Nome: ' + f.nome.value.trim());
+    if (f.chegada.value) l.push('Chegada: ' + br(f.chegada.value));
+    if (f.saida.value) l.push('Saída: ' + br(f.saida.value) + (n > 0 ? ' (' + n + (n === 1 ? ' diária' : ' diárias') + ')' : ''));
+    l.push('Pessoas: ' + (f.pessoas.value || 1) + (tipo ? ' (' + tipo.toLowerCase() + ')' : ''));
+    if (f.quarto.value && f.quarto.value !== 'Sem preferência') l.push('Quarto: ' + f.quarto.value);
+    if (f.obs.value.trim()) l.push('Observação: ' + f.obs.value.trim());
+    l.push('Poderia me informar valores e disponibilidade?');
+    return l.join('\n');
+  }
+  function atualizar() {
+    previa.textContent = texto();
+    var n = noites(), msg = '';
+    if (form.chegada.value && form.saida.value && n <= 0) msg = 'A data de saída precisa ser depois da chegada.';
+    erro.textContent = msg; erro.hidden = !msg;
+    if (form.chegada.value && (!form.saida.value || form.saida.value <= form.chegada.value)) {
+      var d = new Date(form.chegada.value); d.setDate(d.getDate() + 1);
+      form.saida.min = d.toISOString().slice(0, 10);
+    }
+  }
+  form.addEventListener('input', atualizar);
+  form.addEventListener('change', atualizar);
+  form.addEventListener('submit', function (e) { e.preventDefault(); });
+  var num = form.pessoas;
+  document.querySelector('[data-ctmsg-menos]').addEventListener('click', function () { num.value = Math.max(1, (+num.value || 1) - 1); atualizar(); });
+  document.querySelector('[data-ctmsg-mais]').addEventListener('click', function () { num.value = Math.min(200, (+num.value || 0) + 1); atualizar(); });
+  document.querySelector('[data-ctmsg-enviar]').addEventListener('click', function () {
+    if (!erro.hidden) { form.saida.focus(); return; }
+    window.open('https://wa.me/5511970972608?text=' + encodeURIComponent(texto()), '_blank', 'noopener');
+  });
+  atualizar();
+})();
+
+// Página Contato: linha do horário de atendimento com a hora de agora
+(function () {
+  var marca = document.querySelector('[data-cthor-marca]');
+  if (!marca) return;
+  function mover() {
+    var d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+    var p = Math.min(100, Math.max(0, (h - 6) / 16 * 100));
+    marca.style.left = p + '%';
+    marca.hidden = h < 6 || h > 22;
+    document.querySelector('[data-cthor-hora]').textContent = 'Agora ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    var aberto = h >= 7 && h < 21, txt = document.querySelector('[data-cthor-agora]');
+    var falta = aberto ? 21 - h : (h < 7 ? 7 - h : 31 - h);
+    var hh = Math.floor(falta), mm = Math.round((falta - hh) * 60);
+    if (mm === 60) { hh++; mm = 0; }
+    var dur = (hh ? hh + 'h' : '') + (mm ? (hh ? String(mm).padStart(2, '0') : mm + ' min') : '');
+    txt.textContent = aberto ? 'O atendimento fecha em ' + dur + '.' : 'O atendimento abre em ' + dur + '.';
+  }
+  mover(); setInterval(mover, 60000);
+})();
