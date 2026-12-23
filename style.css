@@ -840,3 +840,5 @@ main > section[id] { scroll-margin-top: 72px; }
 .footer__credito a { color: var(--gold); font-weight: 500; }
 .footer__credito a:hover { color: #fff; }
 @media (max-width: 680px) { .footer__direita { flex-direction: column-reverse; align-items: flex-start; gap: 1rem; } }
+button.footer__eventos { background: none; font: inherit; font-weight: 500; cursor: pointer; }
+button.footer__eventos:hover { border-color: var(--gold); }

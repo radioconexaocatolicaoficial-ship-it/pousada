@@ -4,7 +4,7 @@ const path = require('path');
 
 const root = __dirname;
 const out = path.join(root, 'dist');
-const itens = ['index.html', 'style.css', 'script.js', 'apps.css', 'biblia.html', 'biblia.js', 'terco.html', 'terco.js', 'assets'];
+const itens = ['index.html', 'style.css', 'script.js', 'apps.css', 'biblia.html', 'biblia.js', 'terco.html', 'terco.js', 'pwa.js', 'pwa.css', 'sw.js', 'manifest.webmanifest', 'offline.html', 'assets'];
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });

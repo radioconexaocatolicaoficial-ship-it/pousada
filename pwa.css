@@ -1,0 +1,45 @@
+/* App da pousada: cartão de instalação, passo a passo e avisos */
+.pwa-banner, .pwa-janela, .pwa-aviso { --pwa-noite: #0b1d3f; --pwa-ouro: #e3c48d; font-family: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.pwa-banner img, .pwa-janela img { flex: none; width: 48px; height: 48px; border-radius: 12px; box-shadow: 0 6px 14px -6px rgba(0, 0, 0, .5); }
+
+.pwa-banner { position: fixed; z-index: 80; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: .85rem; width: min(440px, calc(100% - 1.5rem)); padding: .8rem .8rem .8rem .9rem; border: 1px solid rgba(227, 196, 141, .3); border-radius: 20px; background: rgba(11, 29, 63, .96); backdrop-filter: blur(10px); box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .6); color: rgba(233, 238, 248, .78); transform: translate(-50%, 140%); opacity: 0; transition: transform .45s cubic-bezier(.2, .9, .3, 1.15), opacity .3s; }
+.pwa-banner.visivel { transform: translate(-50%, 0); opacity: 1; }
+.pwa-banner__txt { display: flex; flex-direction: column; min-width: 0; font-size: .82rem; line-height: 1.35; }
+.pwa-banner__txt strong { font-size: .98rem; font-weight: 600; color: #fff; }
+.pwa-banner__instalar { flex: none; padding: .65rem 1.1rem; border: 0; border-radius: 999px; background: linear-gradient(180deg, #f2dcb0, var(--pwa-ouro)); color: #071430; font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; }
+.pwa-fechar { flex: none; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .75); font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.pwa-fechar:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+.pwa-banner button:focus-visible, .pwa-janela button:focus-visible, .pwa-aviso button:focus-visible { outline: 3px solid var(--pwa-ouro); outline-offset: 2px; }
+@media (max-width: 1100px) { body:has(.bottom-nav) .pwa-banner { bottom: calc(96px + env(safe-area-inset-bottom)); } }
+
+.pwa-janela { width: min(460px, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: 1.6rem; border: 1px solid rgba(227, 196, 141, .3); border-radius: 24px; background: radial-gradient(120% 80% at 0% 0%, #1d3f7a, var(--pwa-noite) 60%, #071430); color: rgba(233, 238, 248, .8); }
+.pwa-janela::backdrop { background: rgba(4, 10, 24, .6); backdrop-filter: blur(4px); }
+.pwa-janela[open] { animation: pwa-sobe .35s cubic-bezier(.2, .9, .3, 1.1); }
+.pwa-janela__topo { display: flex; align-items: center; gap: .9rem; }
+.pwa-janela__topo div { flex: 1; }
+.pwa-janela h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.4rem; font-weight: 600; color: #fff; }
+.pwa-janela__topo p { margin: .1rem 0 0; font-size: .85rem; }
+.pwa-passos { display: grid; gap: .9rem; margin: 1.5rem 0 0; padding: 0; list-style: none; counter-reset: passo; }
+.pwa-passos li { position: relative; padding: .2rem 0 0 2.6rem; line-height: 1.55; counter-increment: passo; }
+.pwa-passos li::before { content: counter(passo); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: rgba(227, 196, 141, .18); color: var(--pwa-ouro); font-weight: 600; font-size: .9rem; }
+.pwa-passos b { color: #fff; font-weight: 600; }
+.pwa-ico { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; vertical-align: middle; border-radius: 6px; background: rgba(255, 255, 255, .1); }
+.pwa-ico svg { width: 1rem; height: 1rem; fill: none; stroke: var(--pwa-ouro); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pwa-janela__nota { margin: 1.4rem 0 0; padding: .9rem 1rem; border-radius: 14px; background: rgba(255, 255, 255, .06); font-size: .85rem; line-height: 1.5; }
+.pwa-ok { width: 100%; margin-top: 1.2rem; padding: .9rem; border: 0; border-radius: 999px; background: linear-gradient(180deg, #f2dcb0, var(--pwa-ouro)); color: #071430; font: inherit; font-weight: 600; cursor: pointer; }
+@media (max-width: 680px) {
+  .pwa-janela { width: 100%; max-width: none; margin: auto 0 0; padding-bottom: calc(1.6rem + env(safe-area-inset-bottom)); border-radius: 24px 24px 0 0; }
+}
+@keyframes pwa-sobe { from { transform: translateY(24px); opacity: 0; } }
+
+.pwa-aviso { position: fixed; z-index: 90; left: 50%; top: calc(1rem + env(safe-area-inset-top)); display: flex; align-items: center; gap: .9rem; max-width: calc(100% - 2rem); padding: .75rem .8rem .75rem 1.1rem; border-radius: 999px; background: #0b1d3f; box-shadow: 0 16px 36px -14px rgba(0, 0, 0, .55); color: #fff; font-size: .9rem; transform: translate(-50%, -160%); transition: transform .35s ease; }
+.pwa-aviso.visivel { transform: translate(-50%, 0); }
+.pwa-aviso__botao { flex: none; padding: .45rem .95rem; border: 0; border-radius: 999px; background: var(--pwa-ouro); color: #071430; font: inherit; font-weight: 600; font-size: .85rem; cursor: pointer; }
+
+/* Dentro do app instalado: respeita a barra de status do iPhone */
+.modo-app .header, .modo-app .app-barra { padding-top: env(safe-area-inset-top); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pwa-banner, .pwa-aviso { transition: opacity .2s; }
+  .pwa-janela[open] { animation: none; }
+}

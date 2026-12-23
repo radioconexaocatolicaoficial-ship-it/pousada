@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "Pousada São José de Anchieta",
+  "short_name": "Pousada SJA",
+  "description": "Hospedagem em Cachoeira Paulista: quartos, eventos da Canção Nova, Bíblia, terço digital e rádio ao vivo.",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "./index.html?origem=app",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b1d3f",
+  "theme_color": "#0b1d3f",
+  "categories": ["travel", "lifestyle", "books"],
+  "icons": [
+    { "src": "assets/app/icon-96.png", "sizes": "96x96", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/app/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "assets/app/tela-larga.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Página inicial da Pousada São José de Anchieta" },
+    { "src": "assets/app/tela-celular.png", "sizes": "412x915", "type": "image/png", "form_factor": "narrow", "label": "A pousada no celular" }
+  ],
+  "shortcuts": [
+    { "name": "Reservar pelo WhatsApp", "short_name": "Reservar", "url": "./index.html#contato", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Eventos da Canção Nova", "short_name": "Eventos", "url": "./index.html#eventos", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Bíblia Sagrada", "short_name": "Bíblia", "url": "./biblia.html", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Terço digital", "short_name": "Terço", "url": "./terco.html", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] }
+  ]
+}
