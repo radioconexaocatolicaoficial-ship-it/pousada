@@ -1096,3 +1096,49 @@
 
 // Rodapé: ano atual
 document.querySelectorAll('[data-ano]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+// Loja: filtro por categoria e setas
+(function () {
+  var lista = document.querySelector('[data-loja-lista]');
+  if (!lista) return;
+  var filtros = document.querySelectorAll('[data-loja-cat]');
+  var setas = document.querySelectorAll('[data-loja-seta]');
+  var anim = 0;
+  function deslizar(alvo) {
+    cancelAnimationFrame(anim);
+    var ini = lista.scrollLeft, dist = alvo - ini, t0 = null, dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 420;
+    lista.style.scrollSnapType = 'none'; lista.style.scrollBehavior = 'auto';
+    function quadro(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      lista.scrollLeft = ini + dist * e;
+      if (p < 1) anim = requestAnimationFrame(quadro); else { lista.style.scrollSnapType = ''; lista.style.scrollBehavior = ''; atualizarSetas(); }
+    }
+    anim = requestAnimationFrame(quadro);
+  }
+  function atualizarSetas() {
+    var max = lista.scrollWidth - lista.clientWidth - 2;
+    setas.forEach(function (s) { s.disabled = s.dataset.lojaSeta === '-1' ? lista.scrollLeft <= 2 : lista.scrollLeft >= max; });
+  }
+  filtros.forEach(function (f) {
+    f.addEventListener('click', function () {
+      filtros.forEach(function (x) { x.setAttribute('aria-pressed', x === f ? 'true' : 'false'); });
+      var cat = f.dataset.lojaCat;
+      lista.querySelectorAll('.lcard').forEach(function (c) { c.hidden = cat !== 'Todos' && c.dataset.cat !== cat; });
+      lista.scrollLeft = 0; atualizarSetas();
+    });
+  });
+  setas.forEach(function (s) {
+    s.addEventListener('click', function () {
+      var dir = Number(s.dataset.lojaSeta), base = lista.getBoundingClientRect().left - lista.scrollLeft;
+      var pos = [].filter.call(lista.querySelectorAll('.lcard'), function (c) { return !c.hidden; }).map(function (c) { return Math.round(c.getBoundingClientRect().left - base); });
+      var alvo = dir > 0 ? pos.filter(function (p) { return p > lista.scrollLeft + 8; })[0] : pos.filter(function (p) { return p < lista.scrollLeft - 8; }).pop();
+      if (alvo == null) alvo = dir > 0 ? lista.scrollWidth : 0;
+      deslizar(Math.max(0, Math.min(alvo, lista.scrollWidth - lista.clientWidth)));
+    });
+  });
+  lista.addEventListener('scroll', function () { window.requestAnimationFrame(atualizarSetas); }, { passive: true });
+  window.addEventListener('resize', atualizarSetas);
+  atualizarSetas();
+})();
+
