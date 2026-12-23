@@ -1002,8 +1002,8 @@
   }
   function status() {
     var aberto = (function (h) { return h >= 7 && h < 21; })(horaSP());
-    var chip = document.querySelector('[data-aberto]'), ponto = document.querySelector('[data-aberto-ponto]'), texto = document.querySelector('[data-aberto-texto]');
-    if (chip) { chip.textContent = aberto ? 'Aberto agora' : 'Fechado agora'; chip.classList.toggle('aberto', aberto); chip.classList.toggle('fechado', !aberto); }
+    var chips = document.querySelectorAll('[data-aberto]'), ponto = document.querySelector('[data-aberto-ponto]'), texto = document.querySelector('[data-aberto-texto]');
+    chips.forEach(function (chip) { chip.textContent = aberto ? 'Aberto agora' : 'Fechado agora'; chip.classList.toggle('aberto', aberto); chip.classList.toggle('fechado', !aberto); });
     if (ponto) { ponto.classList.toggle('aberto', aberto); ponto.classList.toggle('fechado', !aberto); }
     if (texto) texto.textContent = aberto ? 'Aberto agora, atendemos até as 21h' : 'Fechado agora, voltamos às 7h';
   }
@@ -1072,3 +1072,25 @@
     });
   });
 })();
+
+// Fale conosco: assunto escolhido vai na mensagem do WhatsApp
+(function () {
+  var chips = document.querySelectorAll('[data-fale]');
+  if (!chips.length) return;
+  var links = document.querySelectorAll('[data-fale-link]');
+  function escolher(c) {
+    chips.forEach(function (x) { x.setAttribute('aria-checked', x === c ? 'true' : 'false'); x.tabIndex = x === c ? 0 : -1; });
+    var url = 'https://wa.me/5511970972608?text=' + encodeURIComponent(c.dataset.fale);
+    links.forEach(function (a) { a.href = url; });
+  }
+  chips.forEach(function (c, i) {
+    c.addEventListener('click', function () { escolher(c); });
+    c.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return; e.preventDefault();
+      var n = chips[(i + d + chips.length) % chips.length]; escolher(n); n.focus();
+    });
+  });
+  escolher(chips[0]);
+})();
+
