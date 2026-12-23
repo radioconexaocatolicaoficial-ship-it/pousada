@@ -239,3 +239,6 @@ body.foco .tg-texto { font-size: 1.35rem; }
 /* Reserva espaço para o conteúdo montado pelo script (evita o "pulo" ao carregar) */
 html { scrollbar-gutter: stable; }
 .app-main { min-height: 100vh; }
+
+/* As imagens seguem a largura do layout; a altura vem da proporção (aspect-ratio), não do tamanho do arquivo */
+img { max-width: 100%; height: auto; }

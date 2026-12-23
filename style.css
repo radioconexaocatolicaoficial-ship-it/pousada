@@ -1619,3 +1619,29 @@ main > .loja + .lcomo { margin-top: 3.5rem; }
 }
 main > .femini + .parceiros { padding-top: 4.5rem; }
 @media (max-width: 680px) { main > .femini + .parceiros { padding-top: 3rem; } }
+
+/* As imagens seguem a largura do layout; a altura vem da proporção (aspect-ratio), não do tamanho do arquivo */
+img { max-width: 100%; height: auto; }
+
+/* Ritmo vertical único entre seções: 80px no computador, 56px no celular */
+:root { --ritmo: 5rem; }
+@media (max-width: 680px) { :root { --ritmo: 3.5rem; } }
+main > .atalhos { margin-top: var(--ritmo); margin-bottom: 0; }
+main > .atalhos + .ini-sec { padding-top: var(--ritmo); }
+main > .ini-local { margin-top: var(--ritmo); }
+main > .ini-local + .oracao { padding-top: var(--ritmo); }
+main > .oracao { padding-bottom: var(--ritmo); }
+main > .oracao + .ini-sec { padding-top: 0; }
+main > .pou-confiar + .gallery-sec { padding-top: var(--ritmo); }
+main > .gallery-sec:has(+ .pou-cta) { padding-bottom: 0; }
+main > .gallery-sec + .pou-cta { margin-top: var(--ritmo); margin-bottom: 0; }
+main > .pou-cta + .parceiros,
+main > .lcomo + .parceiros,
+main > .femini + .parceiros,
+main > .ini-local + .parceiros,
+main > .lrod + .parceiros,
+main > .cthor + .parceiros,
+main > .evt-car + .parceiros { padding-top: var(--ritmo); }
+main > .listings:has(+ .femini) { padding-bottom: 0; }
+main > .listings + .femini { margin-top: calc(var(--ritmo) - 1rem); }
+main > .parceiros { padding-bottom: var(--ritmo); }
