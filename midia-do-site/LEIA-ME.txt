@@ -1,0 +1,39 @@
+MÍDIA DO SITE - Pousada São José de Anchieta
+Cópia de todas as fotos, logos, favicons e ícones usados no site (atualizado em 23/12/2026).
+
+Esta pasta é só para consulta e uso em outros materiais (redes sociais, impressos, etc.).
+O site NÃO usa esta pasta: ele usa os arquivos da pasta "assets". Para trocar uma imagem
+no site, é preciso trocar o arquivo dentro de "assets" (com o mesmo nome).
+
+1-logos
+   logo-sja.png ............ logo SJA dourada (topo e rodapé do site)
+   logo.png ................ logo da pousada
+   logo-horizontal.png ..... logo em formato horizontal
+
+2-favicon-e-icones-do-app
+   favicon-sja.png ......... ícone que aparece na aba do navegador
+   Favicon.png ............. favicon original
+   icon-96 / 192 / 512 ..... ícones do app instalado no celular e no computador
+   icon-maskable-192 / 512 . ícones do app com margem (Android)
+   apple-touch-icon.png .... ícone do app no iPhone e iPad
+   tela-larga / tela-celular  imagens de prévia que aparecem ao instalar o app
+
+3-fotos-da-pousada
+   Fotos dos quartos, café da manhã, fachada, varandas, corredores, recepção e escadas.
+   Obs.: alguns arquivos terminam em .png mas são fotos JPEG; abrem normalmente.
+
+4-banners-e-topos
+   Fotos em tamanho de banner usadas no topo das páginas.
+   Cada foto existe em .jpg e .webp (mais leve); as com "@2x" são para telas de alta resolução.
+
+5-eventos
+   Imagens de eventos da Canção Nova.
+
+6-loja-conexao-catolica
+   Fotos dos produtos da Loja Conexão Católica (vindas de loja.conexaocatolica.com).
+
+7-parceiros
+   roberto-pires.png ....... foto do Roberto Pires (vinda de robertopires.com.br)
+   radio-logo.webp ......... logo da Rádio Conexão Católica (vinda de conexaocatolica.com)
+
+As imagens da loja e dos parceiros pertencem aos respectivos donos.
