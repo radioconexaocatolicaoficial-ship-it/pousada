@@ -190,7 +190,7 @@ main > section[id] { scroll-margin-top: 72px; }
   #painel-estadia .sfield:nth-child(3), #painel-caravana .sfield:nth-child(3) { grid-column: 1 / -1; }
   .listings__inner, .events__inner { grid-template-columns: 1fr; }
   .cards, .ecards { grid-auto-columns: calc((100% - 1.5rem) / 2); }
-  .bottom-nav { position: fixed; inset: auto max(.9rem, 50% - 260px) calc(.6rem + env(safe-area-inset-bottom)); z-index: 60; display: grid; grid-template-columns: repeat(5, 1fr); padding: .2rem .3rem; border: 1px solid rgba(11, 29, 63, .08); border-radius: 20px; background: rgba(255, 253, 249, .88); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 10px 30px -12px rgba(7, 20, 44, .35); }
+  .bottom-nav { position: fixed; inset: auto max(.9rem, 50% - 260px) calc(.6rem + env(safe-area-inset-bottom)); z-index: 60; display: grid; grid-template-columns: repeat(6, 1fr); padding: .2rem .3rem; border: 1px solid rgba(11, 29, 63, .08); border-radius: 20px; background: rgba(255, 253, 249, .88); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); box-shadow: 0 10px 30px -12px rgba(7, 20, 44, .35); }
   .bottom-nav__item { position: relative; display: flex; flex-direction: column; align-items: center; gap: .15rem; padding: .5rem 0 .55rem; border-radius: 14px; font-size: .66rem; color: #8b8781; transition: color .25s; }
   .bottom-nav__item .icon { width: 1.2rem; height: 1.2rem; stroke-width: 1.6; }
   .bottom-nav__item--active { color: var(--night); font-weight: 500; }
@@ -981,3 +981,10 @@ button.footer__eventos:hover { border-color: var(--gold); }
   .atalho__seta { display: none; }
   .atalho:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; }
 }
+.atalhos { grid-template-columns: repeat(6, 1fr); }
+.atalho { flex-direction: column; align-items: flex-start; gap: .6rem; }
+.atalho__seta { position: absolute; right: 1rem; top: 1.2rem; }
+.atalho { position: relative; }
+@media (max-width: 1100px) { .atalhos { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 680px) { .atalhos { grid-template-columns: 1fr 1fr; } .atalho:last-child { grid-column: auto; flex-direction: column; align-items: flex-start; } }
+@media (max-width: 400px) { .bottom-nav__item span { font-size: .66rem; } }
