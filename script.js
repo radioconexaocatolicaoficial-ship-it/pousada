@@ -1143,3 +1143,16 @@ document.querySelectorAll('[data-ano]').forEach(function (el) { el.textContent =
   atualizarSetas();
 })();
 
+// Início: mostra só os 4 próximos eventos (esconde os que já passaram)
+(function () {
+  var lista = document.querySelector('[data-ini-eventos]');
+  if (!lista) return;
+  var hoje = new Date().toISOString().slice(0, 10), n = 0;
+  [].slice.call(lista.children).forEach(function (li) {
+    var mostrar = li.dataset.fim >= hoje && n < 4;
+    if (mostrar) n++;
+    if (!mostrar) li.remove();
+  });
+  if (!n) lista.closest('section').hidden = true;
+})();
+
