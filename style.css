@@ -1571,3 +1571,23 @@ body[data-pagina="contato"] .phero__foto img { object-position: 50% 15%; }
   body[data-pagina="loja"] .phero__foto img { object-position: 50% 45%; }
   body[data-pagina="contato"] .phero__foto img { object-position: 50% 60%; }
 }
+
+/* Loja: como comprar em uma linha leve */
+.lcomo { display: grid; grid-template-columns: auto 1fr; gap: 1rem 3rem; align-items: center; margin-top: 3.5rem; padding: 1.6rem 2rem; border: 1px solid rgba(138, 106, 44, .2); border-radius: 22px; background: var(--white); }
+.lcomo h2 { margin: 0; font-size: 1.4rem; color: var(--night); }
+.lcomo ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
+.lcomo li { display: flex; align-items: flex-start; gap: .7rem; font-size: .9rem; line-height: 1.5; color: var(--muted); }
+.lcomo li span { flex: none; display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: rgba(227, 196, 141, .35); font-size: .8rem; font-weight: 600; color: var(--night); }
+.lcomo strong { font-weight: 600; color: var(--night); }
+.lcomo a { color: var(--terra); text-decoration: underline; text-underline-offset: 3px; }
+body[data-pagina="loja"] .loja { padding-top: 4rem; }
+body[data-pagina="loja"] .ini-faq { padding-top: 3.5rem; }
+@media (max-width: 900px) {
+  .lcomo { grid-template-columns: 1fr; padding: 1.4rem; }
+  .lcomo ol { grid-template-columns: 1fr; gap: .9rem; }
+}
+@media (max-width: 680px) { body[data-pagina="loja"] .loja { padding-top: 2.8rem; } }
+.lcomo li { position: relative; display: block; min-height: 1.7rem; padding: .15rem 0 0 2.5rem; }
+.lcomo li span { position: absolute; left: 0; top: 0; }
+body[data-pagina="loja"] .loja { padding-bottom: 0; }
+body[data-pagina="loja"] .lcomo { margin-top: 2.2rem; }
