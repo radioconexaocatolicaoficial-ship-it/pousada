@@ -127,7 +127,8 @@
     });
   }
 
-  if (bottomNavItems.length) {
+  var paginaAtual = document.body.dataset.pagina;
+  if (bottomNavItems.length && (!paginaAtual || paginaAtual === 'inicio')) {
     window.addEventListener('scroll', updateBottomNav, { passive: true });
     updateBottomNav();
   }
@@ -1051,7 +1052,7 @@
   if (alvo && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { carregarTempo(); io.disconnect(); } }, { rootMargin: '300px' });
     io.observe(alvo);
-  } else { carregarTempo(); }
+  } else if (alvo) { carregarTempo(); }
 })();
 
 // Abas São Paulo / Rio de Janeiro nos horários de ônibus

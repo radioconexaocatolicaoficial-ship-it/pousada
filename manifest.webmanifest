@@ -25,8 +25,9 @@
     { "src": "assets/app/tela-celular.png", "sizes": "412x915", "type": "image/png", "form_factor": "narrow", "label": "A pousada no celular" }
   ],
   "shortcuts": [
-    { "name": "Reservar pelo WhatsApp", "short_name": "Reservar", "url": "./index.html#contato", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
-    { "name": "Eventos da Canção Nova", "short_name": "Eventos", "url": "./index.html#eventos", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Quartos", "short_name": "Quartos", "url": "./quartos.html", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Reservar pelo WhatsApp", "short_name": "Reservar", "url": "./contato.html", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
+    { "name": "Eventos da Canção Nova", "short_name": "Eventos", "url": "./eventos.html", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
     { "name": "Bíblia Sagrada", "short_name": "Bíblia", "url": "./biblia.html", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] },
     { "name": "Terço digital", "short_name": "Terço", "url": "./terco.html", "icons": [{ "src": "assets/app/icon-96.png", "sizes": "96x96" }] }
   ]

@@ -9,12 +9,13 @@
   <meta property="og:description" content="Hospedagem com conforto, charme e hospitalidade em um ambiente acolhedor.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pousadasaojosedeanchieta.com.br/">
+  <link rel="canonical" href="https://pousadasaojosedeanchieta.com.br/">
   <meta property="og:image" content="https://pousadasaojosedeanchieta.com.br/assets/photos/banner/fachada-panorama.jpg">
   <title>Pousada São José de Anchieta | Cachoeira Paulista</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261223m">
+  <link rel="stylesheet" href="style.css?v=20261223o">
   <link rel="icon" href="assets/favicon-sja.png" type="image/png">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/app/apple-touch-icon.png">
@@ -27,7 +28,7 @@
   <meta name="msapplication-TileImage" content="assets/app/icon-192.png">
   <link rel="stylesheet" href="pwa.css?v=20261223d">
 </head>
-<body>
+<body data-pagina="inicio">
   <svg width="0" height="0" class="sprite" aria-hidden="true">
     <symbol id="i-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 16h18M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M7.5 11V9h3.500v2M13 11V9h3.500v2"/></symbol>
     <symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.300 7l17.400 10M20.700 7 3.300 17M9.500 3.500 12 6l2.500-2.500M9.500 20.500 12 18l2.500 2.500M3 11l3.500-2L6 5M21 13l-3.500 2 .5 4M3 13l3.500 2-.5 4M21 11l-3.500-2 .5-4"/></symbol>
@@ -61,20 +62,21 @@
       <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/></symbol>
                       <symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4.500" y="3.500" width="15" height="14" rx="2.500"/><path d="M4.500 10.500h15M8 17.500v2.500M16 17.500v2.500M8 14h.01M16 14h.01M8.500 6.500h7"/></symbol>
               <symbol id="i-app" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M12 7.500v6M9.500 11l2.500 2.500 2.500-2.500M10.500 18.500h3"/></symbol>
-                                  </svg>
+                                          </svg>
 
   <header class="header">
     <div class="header__inner">
-      <a href="#inicio" class="brand" aria-label="Pousada São José de Anchieta, início">
+      <a href="index.html" class="brand" aria-label="Pousada São José de Anchieta, início">
         <img src="assets/logo-sja.png" alt="" width="436" height="336">
         <span class="brand__text">São José de Anchieta<small>Pousada acolhedora</small></span>
       </a>
       <nav class="header__nav" aria-label="Navegação principal">
-        <a href="#quartos">Quartos</a>
-        <a href="#pousada">A pousada</a>
-        <a href="#localizacao">Localização</a>
-        <a href="#eventos">Eventos</a>
-        <a href="#contato">Contato</a>
+        <a href="index.html" aria-current="page">Início</a>
+        <a href="quartos.html">Quartos</a>
+        <a href="a-pousada.html">A pousada</a>
+        <a href="localizacao.html">Localização</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="contato.html">Contato</a>
       </nav>
       <button class="radio-pill" type="button" data-radio-toggle aria-label="Ouvir a Rádio Conexão Católica">
         <span class="play-icon" aria-hidden="true"></span>
@@ -96,7 +98,7 @@
         <p class="label label--light">Hospedagem em Cachoeira Paulista</p>
         <h1 class="hero__title">Encontre o Seu<br>Lugar de Fé<br>e Descanso</h1>
         <p class="hero__sub">Quartos confortáveis, café da manhã caseiro e acolhimento para peregrinos, famílias e caravanas.</p>
-        <a href="#quartos" class="btn btn--terra">Conhecer os quartos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="quartos.html" class="btn btn--terra">Conhecer os quartos <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
       <ul class="perks perks--cards" aria-label="Comodidades">
         <li style="--i:0"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg><span>Acomodações confortáveis</span></li>
@@ -145,1021 +147,13 @@
         </ul>
     </div>
 
-    <section class="agenda" id="eventos">
-      <div class="container">
-        <div class="agenda__head">
-          <div>
-            <p class="label label--line">Agenda Canção Nova 2027</p>
-            <h2>Eventos da Canção Nova</h2>
-          </div>
-          <p>Escolha o mês, encontre o seu evento e reserve os quartos para você, sua família ou sua caravana.</p>
-        </div>
-        <div class="agenda__months" role="group" aria-label="Ir para o mês">
-          <button type="button" class="agenda__month" data-mes="2027-01" aria-pressed="true">jan</button>
-          <button type="button" class="agenda__month" data-mes="2027-02" aria-pressed="false">fev</button>
-          <button type="button" class="agenda__month" data-mes="2027-03" aria-pressed="false">mar</button>
-          <button type="button" class="agenda__month" data-mes="2027-04" aria-pressed="false">abr</button>
-          <button type="button" class="agenda__month" data-mes="2027-05" aria-pressed="false">mai</button>
-          <button type="button" class="agenda__month" data-mes="2027-06" aria-pressed="false">jun</button>
-          <button type="button" class="agenda__month" data-mes="2027-07" aria-pressed="false">jul</button>
-          <button type="button" class="agenda__month" data-mes="2027-08" aria-pressed="false">ago</button>
-          <button type="button" class="agenda__month" data-mes="2027-09" aria-pressed="false">set</button>
-          <button type="button" class="agenda__month" data-mes="2027-10" aria-pressed="false">out</button>
-          <button type="button" class="agenda__month" data-mes="2027-11" aria-pressed="false">nov</button>
-          <button type="button" class="agenda__month" data-mes="2027-12" aria-pressed="false">dez</button>
-        </div>
-        <div class="agenda__carousel">
-          <button type="button" class="agenda__nav agenda__nav--prev" aria-label="Eventos anteriores"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
-          <button type="button" class="agenda__nav agenda__nav--next" aria-label="Próximos eventos"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-        <ul class="agenda__list" tabindex="0" aria-label="Eventos">
-          <li data-mes="2027-01" data-fim="2027-01-03">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento de Ano Novo</h3>
-                <span class="evcard__badge"><strong>31</strong>dez</span>
-                <span class="evcard__len">4 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>31 de dez de 2026 a 3 de jan</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento de Ano Novo" data-inicio="2026-12-31" data-fim="2027-01-03" data-datas="31 de dez de 2026 a 3 de jan"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-01" data-fim="2027-01-10">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Fortes na Tribulação</h3>
-                <span class="evcard__badge"><strong>08</strong>jan</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>8 a 10 de jan</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Fortes na Tribulação" data-inicio="2027-01-08" data-fim="2027-01-10" data-datas="8 a 10 de jan"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-01" data-fim="2027-01-15">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Aprofundamento Radical</h3>
-                <span class="evcard__badge"><strong>14</strong>jan</span>
-                <span class="evcard__len">2 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>14 a 15 de jan</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Aprofundamento Radical" data-inicio="2027-01-14" data-fim="2027-01-15" data-datas="14 a 15 de jan"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-01" data-fim="2027-01-17">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Revolução Jesus</h3>
-                <span class="evcard__badge"><strong>14</strong>jan</span>
-                <span class="evcard__len">4 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>14 a 17 de jan</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Revolução Jesus" data-inicio="2027-01-14" data-fim="2027-01-17" data-datas="14 a 17 de jan"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-01" data-fim="2027-01-24">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento para Famílias</h3>
-                <span class="evcard__badge"><strong>21</strong>jan</span>
-                <span class="evcard__len">4 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>21 a 24 de jan</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento para Famílias" data-inicio="2027-01-21" data-fim="2027-01-24" data-datas="21 a 24 de jan"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-01" data-fim="2027-01-31">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">V Encontro Nacional Exército de São Miguel</h3>
-                <span class="evcard__badge"><strong>28</strong>jan</span>
-                <span class="evcard__len">4 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>28 a 31 de jan</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="V Encontro Nacional Exército de São Miguel" data-inicio="2027-01-28" data-fim="2027-01-31" data-datas="28 a 31 de jan"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-02" data-fim="2027-02-10">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Rebanhão Canção Nova</h3>
-                <span class="evcard__badge"><strong>05</strong>fev</span>
-                <span class="evcard__len">6 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>5 a 10 de fev</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Rebanhão Canção Nova" data-inicio="2027-02-05" data-fim="2027-02-10" data-datas="5 a 10 de fev"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-02" data-fim="2027-02-14">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento para Músicos</h3>
-                <span class="evcard__badge"><strong>12</strong>fev</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>12 a 14 de fev</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento para Músicos" data-inicio="2027-02-12" data-fim="2027-02-14" data-datas="12 a 14 de fev"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-02" data-fim="2027-02-21">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">A Profecia do Avivamento</h3>
-                <span class="evcard__badge"><strong>19</strong>fev</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>19 a 21 de fev</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="A Profecia do Avivamento" data-inicio="2027-02-19" data-fim="2027-02-21" data-datas="19 a 21 de fev"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-02" data-fim="2027-02-20">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Jornada Diocesana da Juventude</h3>
-                <span class="evcard__badge"><strong>20</strong>fev</span>
-                <span class="evcard__len">1 dia</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>20 de fev</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Jornada Diocesana da Juventude" data-inicio="2027-02-20" data-fim="2027-02-20" data-datas="20 de fev"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-02" data-fim="2027-02-21">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Kairós Cura-me, Senhor!</h3>
-                <span class="evcard__badge"><strong>21</strong>fev</span>
-                <span class="evcard__len">1 dia</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>21 de fev</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Kairós “Cura-me, Senhor!”" data-inicio="2027-02-21" data-fim="2027-02-21" data-datas="21 de fev"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-02" data-fim="2027-02-28">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento de Cura e Libertação</h3>
-                <span class="evcard__badge"><strong>26</strong>fev</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>26 a 28 de fev</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento de Cura e Libertação" data-inicio="2027-02-26" data-fim="2027-02-28" data-datas="26 a 28 de fev"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-03" data-fim="2027-03-07">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Jovens Sarados</h3>
-                <span class="evcard__badge"><strong>05</strong>mar</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>5 a 7 de mar</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Jovens Sarados" data-inicio="2027-03-05" data-fim="2027-03-07" data-datas="5 a 7 de mar"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-03" data-fim="2027-03-14">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento de São José com Pe. Donald Calloway</h3>
-                <span class="evcard__badge"><strong>12</strong>mar</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>12 a 14 de mar</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento de São José com Pe. Donald Calloway" data-inicio="2027-03-12" data-fim="2027-03-14" data-datas="12 a 14 de mar"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-03" data-fim="2027-03-21">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Kairós Domingo de Ramos</h3>
-                <span class="evcard__badge"><strong>21</strong>mar</span>
-                <span class="evcard__len">1 dia</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>21 de mar</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Kairós Domingo de Ramos" data-inicio="2027-03-21" data-fim="2027-03-21" data-datas="21 de mar"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-03" data-fim="2027-03-28">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Semana Santa</h3>
-                <span class="evcard__badge"><strong>25</strong>mar</span>
-                <span class="evcard__len">4 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>25 a 28 de mar</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Semana Santa" data-inicio="2027-03-25" data-fim="2027-03-28" data-datas="25 a 28 de mar"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-04" data-fim="2027-04-04">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Festa da Misericórdia</h3>
-                <span class="evcard__badge"><strong>01</strong>abr</span>
-                <span class="evcard__len">4 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>1 a 4 de abr</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Festa da Misericórdia" data-inicio="2027-04-01" data-fim="2027-04-04" data-datas="1 a 4 de abr"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-04" data-fim="2027-04-11">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Encontro Cidade das Mães</h3>
-                <span class="evcard__badge"><strong>08</strong>abr</span>
-                <span class="evcard__len">4 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>8 a 11 de abr</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Encontro Cidade das Mães" data-inicio="2027-04-08" data-fim="2027-04-11" data-datas="8 a 11 de abr"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-04" data-fim="2027-04-18">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Festa das Tendas</h3>
-                <span class="evcard__badge"><strong>16</strong>abr</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>16 a 18 de abr</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Festa das Tendas" data-inicio="2027-04-16" data-fim="2027-04-18" data-datas="16 a 18 de abr"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-04" data-fim="2027-04-18">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Aprofundamento Sexualidade e Educação</h3>
-                <span class="evcard__badge"><strong>16</strong>abr</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>16 a 18 de abr</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Aprofundamento Sexualidade e Educação" data-inicio="2027-04-16" data-fim="2027-04-18" data-datas="16 a 18 de abr"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-04" data-fim="2027-04-25">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento de Oração</h3>
-                <span class="evcard__badge"><strong>23</strong>abr</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>23 a 25 de abr</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento de Oração" data-inicio="2027-04-23" data-fim="2027-04-25" data-datas="23 a 25 de abr"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-04" data-fim="2027-05-02">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Mariano</h3>
-                <span class="evcard__badge"><strong>30</strong>abr</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>30 de abr a 2 de mai</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Mariano" data-inicio="2027-04-30" data-fim="2027-05-02" data-datas="30 de abr a 2 de mai"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-05" data-fim="2027-05-16">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento de Pentecostes</h3>
-                <span class="evcard__badge"><strong>13</strong>mai</span>
-                <span class="evcard__len">4 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>13 a 16 de mai</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento de Pentecostes" data-inicio="2027-05-13" data-fim="2027-05-16" data-datas="13 a 16 de mai"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-05" data-fim="2027-05-23">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Festa do Pai das Misericórdias</h3>
-                <span class="evcard__badge"><strong>21</strong>mai</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>21 a 23 de mai</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Festa do Pai das Misericórdias" data-inicio="2027-05-21" data-fim="2027-05-23" data-datas="21 a 23 de mai"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-05" data-fim="2027-05-23">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">II Encontro Nacional para Diáconos</h3>
-                <span class="evcard__badge"><strong>21</strong>mai</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>21 a 23 de mai</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="II Encontro Nacional para Diáconos" data-inicio="2027-05-21" data-fim="2027-05-23" data-datas="21 a 23 de mai"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-05" data-fim="2027-05-30">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Corpus Christi</h3>
-                <span class="evcard__badge"><strong>27</strong>mai</span>
-                <span class="evcard__len">4 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>27 a 30 de mai</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Corpus Christi" data-inicio="2027-05-27" data-fim="2027-05-30" data-datas="27 a 30 de mai"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-06" data-fim="2027-06-06">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento na Trilha da Cura</h3>
-                <span class="evcard__badge"><strong>04</strong>jun</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>4 a 6 de jun</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento na Trilha da Cura" data-inicio="2027-06-04" data-fim="2027-06-06" data-datas="4 a 6 de jun"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-06" data-fim="2027-06-06">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Aprofundamento de Cura e Libertação</h3>
-                <span class="evcard__badge"><strong>04</strong>jun</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>4 a 6 de jun</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Aprofundamento de Cura e Libertação" data-inicio="2027-06-04" data-fim="2027-06-06" data-datas="4 a 6 de jun"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-06" data-fim="2027-06-13">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Fé e Milagres</h3>
-                <span class="evcard__badge"><strong>11</strong>jun</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>11 a 13 de jun</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Fé e Milagres" data-inicio="2027-06-11" data-fim="2027-06-13" data-datas="11 a 13 de jun"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-06" data-fim="2027-06-20">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Festa da Unidade (CHARIS)</h3>
-                <span class="evcard__badge"><strong>18</strong>jun</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>18 a 20 de jun</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Festa da Unidade (CHARIS)" data-inicio="2027-06-18" data-fim="2027-06-20" data-datas="18 a 20 de jun"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-06" data-fim="2027-06-27">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Sara e Tobias</h3>
-                <span class="evcard__badge"><strong>25</strong>jun</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>25 a 27 de jun</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Sara e Tobias" data-inicio="2027-06-25" data-fim="2027-06-27" data-datas="25 a 27 de jun"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-07" data-fim="2027-07-04">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">VII Simpósio Internacional de Mariologia</h3>
-                <span class="evcard__badge"><strong>02</strong>jul</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>2 a 4 de jul</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="VII Simpósio Internacional de Mariologia" data-inicio="2027-07-02" data-fim="2027-07-04" data-datas="2 a 4 de jul"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-07" data-fim="2027-07-03">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Kairós Mais Saúde</h3>
-                <span class="evcard__badge"><strong>03</strong>jul</span>
-                <span class="evcard__len">1 dia</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>3 de jul</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Kairós Mais Saúde" data-inicio="2027-07-03" data-fim="2027-07-03" data-datas="3 de jul"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-07" data-fim="2027-07-04">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Kairós AVIV</h3>
-                <span class="evcard__badge"><strong>04</strong>jul</span>
-                <span class="evcard__len">1 dia</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>4 de jul</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Kairós AVIV" data-inicio="2027-07-04" data-fim="2027-07-04" data-datas="4 de jul"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-07" data-fim="2027-07-11">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Fé Católica</h3>
-                <span class="evcard__badge"><strong>09</strong>jul</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>9 a 11 de jul</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento “Fé Católica”" data-inicio="2027-07-09" data-fim="2027-07-11" data-datas="9 a 11 de jul"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-07" data-fim="2027-07-18">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento PHN</h3>
-                <span class="evcard__badge"><strong>12</strong>jul</span>
-                <span class="evcard__len">7 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>12 a 18 de jul</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento PHN" data-inicio="2027-07-12" data-fim="2027-07-18" data-datas="12 a 18 de jul"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-07" data-fim="2027-07-25">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento para Casais</h3>
-                <span class="evcard__badge"><strong>22</strong>jul</span>
-                <span class="evcard__len">4 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>22 a 25 de jul</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento para Casais" data-inicio="2027-07-22" data-fim="2027-07-25" data-datas="22 a 25 de jul"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-07" data-fim="2027-07-25">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Encontro Sentinelas para Adolescentes</h3>
-                <span class="evcard__badge"><strong>23</strong>jul</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>23 a 25 de jul</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Encontro Sentinelas para Adolescentes" data-inicio="2027-07-23" data-fim="2027-07-25" data-datas="23 a 25 de jul"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-07" data-fim="2027-08-01">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Livrai-nos do Mal</h3>
-                <span class="evcard__badge"><strong>30</strong>jul</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>30 de jul a 1 de ago</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Livrai-nos do Mal" data-inicio="2027-07-30" data-fim="2027-08-01" data-datas="30 de jul a 1 de ago"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-08" data-fim="2027-08-15">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Congresso À Virgem Maria, consagra-te!</h3>
-                <span class="evcard__badge"><strong>13</strong>ago</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>13 a 15 de ago</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Congresso “À Virgem Maria, consagra-te!”" data-inicio="2027-08-13" data-fim="2027-08-15" data-datas="13 a 15 de ago"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-08" data-fim="2027-08-22">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Cura Interior com Pe. Fábio de Melo</h3>
-                <span class="evcard__badge"><strong>20</strong>ago</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>20 a 22 de ago</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Cura Interior com Pe. Fábio de Melo" data-inicio="2027-08-20" data-fim="2027-08-22" data-datas="20 a 22 de ago"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-08" data-fim="2027-08-29">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Com. Filhos de João Batista</h3>
-                <span class="evcard__badge"><strong>27</strong>ago</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>27 a 29 de ago</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Com. Filhos de João Batista" data-inicio="2027-08-27" data-fim="2027-08-29" data-datas="27 a 29 de ago"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-08" data-fim="2027-08-29">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Encontro com os Motociclistas</h3>
-                <span class="evcard__badge"><strong>29</strong>ago</span>
-                <span class="evcard__len">1 dia</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>29 de ago</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Encontro com os Motociclistas" data-inicio="2027-08-29" data-fim="2027-08-29" data-datas="29 de ago"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-09" data-fim="2027-09-05">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Encontro Grupo de Amigos</h3>
-                <span class="evcard__badge"><strong>03</strong>set</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>3 a 5 de set</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Encontro Grupo de Amigos" data-inicio="2027-09-03" data-fim="2027-09-05" data-datas="3 a 5 de set"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-09" data-fim="2027-09-12">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Fraternidade SJPII</h3>
-                <span class="evcard__badge"><strong>10</strong>set</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>10 a 12 de set</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Fraternidade SJPII" data-inicio="2027-09-10" data-fim="2027-09-12" data-datas="10 a 12 de set"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-09" data-fim="2027-09-19">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Com. Shalom</h3>
-                <span class="evcard__badge"><strong>17</strong>set</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>17 a 19 de set</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Com. Shalom" data-inicio="2027-09-17" data-fim="2027-09-19" data-datas="17 a 19 de set"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-09" data-fim="2027-09-26">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento de São Miguel Arcanjo</h3>
-                <span class="evcard__badge"><strong>24</strong>set</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>24 a 26 de set</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento de São Miguel Arcanjo" data-inicio="2027-09-24" data-fim="2027-09-26" data-datas="24 a 26 de set"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-09" data-fim="2027-10-03">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento de Cura e Libertação</h3>
-                <span class="evcard__badge"><strong>29</strong>set</span>
-                <span class="evcard__len">5 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>29 de set a 3 de out</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento de Cura e Libertação" data-inicio="2027-09-29" data-fim="2027-10-03" data-datas="29 de set a 3 de out"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-10" data-fim="2027-10-10">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Canção Nova Kids</h3>
-                <span class="evcard__badge"><strong>09</strong>out</span>
-                <span class="evcard__len">2 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>9 a 10 de out</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Canção Nova Kids" data-inicio="2027-10-09" data-fim="2027-10-10" data-datas="9 a 10 de out"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-10" data-fim="2027-10-10">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Aprofundamento A Redescoberta</h3>
-                <span class="evcard__badge"><strong>09</strong>out</span>
-                <span class="evcard__len">2 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>9 a 10 de out</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Aprofundamento A Redescoberta" data-inicio="2027-10-09" data-fim="2027-10-10" data-datas="9 a 10 de out"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-10" data-fim="2027-10-17">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Famílias em Pé</h3>
-                <span class="evcard__badge"><strong>15</strong>out</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>15 a 17 de out</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Famílias em Pé" data-inicio="2027-10-15" data-fim="2027-10-17" data-datas="15 a 17 de out"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-10" data-fim="2027-10-24">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Congresso Jovem</h3>
-                <span class="evcard__badge"><strong>22</strong>out</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>22 a 24 de out</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Congresso Jovem" data-inicio="2027-10-22" data-fim="2027-10-24" data-datas="22 a 24 de out"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-10" data-fim="2027-10-24">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Encontro Com Deus tem Jeito</h3>
-                <span class="evcard__badge"><strong>22</strong>out</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>22 a 24 de out</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Encontro “Com Deus tem Jeito”" data-inicio="2027-10-22" data-fim="2027-10-24" data-datas="22 a 24 de out"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-10" data-fim="2027-10-24">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Encontro do Movimento Sacerdotal Mariano</h3>
-                <span class="evcard__badge"><strong>22</strong>out</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>22 a 24 de out</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Encontro do Movimento Sacerdotal Mariano" data-inicio="2027-10-22" data-fim="2027-10-24" data-datas="22 a 24 de out"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-10" data-fim="2027-10-31">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Aprofundamento dos Jovens Sarados</h3>
-                <span class="evcard__badge"><strong>29</strong>out</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>29 a 31 de out</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Aprofundamento dos Jovens Sarados" data-inicio="2027-10-29" data-fim="2027-10-31" data-datas="29 a 31 de out"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-10" data-fim="2027-11-02">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento A Cura dos Traumas da Morte</h3>
-                <span class="evcard__badge"><strong>29</strong>out</span>
-                <span class="evcard__len">5 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>29 de out a 2 de nov</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento “A Cura dos Traumas da Morte”" data-inicio="2027-10-29" data-fim="2027-11-02" data-datas="29 de out a 2 de nov"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-11" data-fim="2027-11-07">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Secreto – Acampamento de Adoração e Cura</h3>
-                <span class="evcard__badge"><strong>05</strong>nov</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>5 a 7 de nov</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Secreto – Acampamento de Adoração e Cura" data-inicio="2027-11-05" data-fim="2027-11-07" data-datas="5 a 7 de nov"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-11" data-fim="2027-11-14">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Canção Nova Sertaneja</h3>
-                <span class="evcard__badge"><strong>12</strong>nov</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>12 a 14 de nov</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Canção Nova Sertaneja" data-inicio="2027-11-12" data-fim="2027-11-14" data-datas="12 a 14 de nov"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-11" data-fim="2027-11-15">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Kairós O Espírito Sopra Onde Quer</h3>
-                <span class="evcard__badge"><strong>15</strong>nov</span>
-                <span class="evcard__len">1 dia</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>15 de nov</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Kairós “O Espírito Sopra Onde Quer”" data-inicio="2027-11-15" data-fim="2027-11-15" data-datas="15 de nov"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-11" data-fim="2027-11-21">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento Reinflama o Carisma</h3>
-                <span class="evcard__badge"><strong>19</strong>nov</span>
-                <span class="evcard__len">3 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>19 a 21 de nov</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento Reinflama o Carisma" data-inicio="2027-11-19" data-fim="2027-11-21" data-datas="19 a 21 de nov"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-11" data-fim="2027-11-28">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Summer Beats</h3>
-                <span class="evcard__badge"><strong>27</strong>nov</span>
-                <span class="evcard__len">2 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>27 a 28 de nov</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Summer Beats" data-inicio="2027-11-27" data-fim="2027-11-28" data-datas="27 a 28 de nov"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-12" data-fim="2027-12-05">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Kairós Maranathá</h3>
-                <span class="evcard__badge"><strong>05</strong>dez</span>
-                <span class="evcard__len">1 dia</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>5 de dez</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Kairós Maranathá" data-inicio="2027-12-05" data-fim="2027-12-05" data-datas="5 de dez"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-12" data-fim="2027-12-12">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Hosana Brasil</h3>
-                <span class="evcard__badge"><strong>09</strong>dez</span>
-                <span class="evcard__len">4 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>9 a 12 de dez</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Hosana Brasil" data-inicio="2027-12-09" data-fim="2027-12-12" data-datas="9 a 12 de dez"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-12" data-fim="2027-12-19">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Kairós Santos ou Nada</h3>
-                <span class="evcard__badge"><strong>19</strong>dez</span>
-                <span class="evcard__len">1 dia</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>19 de dez</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Kairós “Santos ou Nada”" data-inicio="2027-12-19" data-fim="2027-12-19" data-datas="19 de dez"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-          <li data-mes="2027-12" data-fim="2028-01-02">
-            <article class="evcard">
-              <div class="evcard__media evcard__media--capa">
-                <h3 class="evcard__titulo">Acampamento de Ano Novo</h3>
-                <span class="evcard__badge"><strong>29</strong>dez</span>
-                <span class="evcard__len">5 dias</span>
-              </div>
-              <div class="evcard__body">
-                <p><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>29 de dez de 2027 a 2 de jan</p>
-                <p><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Cachoeira Paulista, SP</p>
-              </div>
-              <button type="button" class="agenda__item evcard__btn" data-evento="Acampamento de Ano Novo" data-inicio="2027-12-29" data-fim="2028-01-02" data-datas="29 de dez de 2027 a 2 de jan"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg> Reservar quartos</button>
-            </article>
-          </li>
-        </ul>
-        </div>
-        <p class="agenda__note">Datas da agenda oficial da Canção Nova, sujeitas a alteração pela organização. Acompanhe em <a href="https://eventos.cancaonova.com/agenda" target="_blank" rel="noopener noreferrer">eventos.cancaonova.com</a>.</p>
-      </div>
-    </section>
-
-    <section class="listings" id="quartos">
-      <div class="container listings__inner">
-        <div class="listings__intro">
-          <p class="label label--line">Nossos quartos</p>
-          <h2>Quartos Pensados Para Você</h2>
-          <p>Ambientes limpos e bem cuidados, do quarto para a família ao espaço para grupos inteiros.</p>
-          <a href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20para%20meu%20grupo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." class="link-arrow" target="_blank" rel="noopener noreferrer">Consultar disponibilidade <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="cards" tabindex="0" role="region" aria-label="Quartos">
-          <article class="card">
-            <div class="card__media">
-              <img src="assets/photos/02-quarto-quadruplo.png" alt="Quarto quádruplo com quatro camas e decoração religiosa" loading="lazy">
-              <span class="card__tag">Mais procurado</span>
-            </div>
-            <div class="card__body">
-              <h3>Quarto Quádruplo</h3>
-              <p class="card__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Cachoeira Paulista, SP</p>
-              <ul class="card__specs"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>4 camas</li><li><svg class="icon" aria-hidden="true"><use href="#i-fridge"/></svg>Frigobar</li><li><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-Fi</li></ul>
-              <a class="card__price" href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20saber%20valores%20e%20disponibilidade%20do%20Quarto%20Qu%C3%A1druplo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." target="_blank" rel="noopener noreferrer">Consultar valores <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__media">
-              <img src="assets/photos/09-quarto-triplo-varanda.png" alt="Quarto triplo com acesso à varanda ensolarada" loading="lazy">
-              
-            </div>
-            <div class="card__body">
-              <h3>Quarto com Varanda</h3>
-              <p class="card__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Cachoeira Paulista, SP</p>
-              <ul class="card__specs"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>3 camas</li><li><svg class="icon" aria-hidden="true"><use href="#i-fridge"/></svg>Frigobar</li><li><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg>Varanda</li></ul>
-              <a class="card__price" href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20saber%20valores%20e%20disponibilidade%20do%20Quarto%20com%20Varanda%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." target="_blank" rel="noopener noreferrer">Consultar valores <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__media">
-              <img src="assets/photos/10-quarto-triplo.png" alt="Quarto triplo com camas arrumadas e toalhas decoradas" loading="lazy">
-              
-            </div>
-            <div class="card__body">
-              <h3>Quarto Triplo</h3>
-              <p class="card__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Cachoeira Paulista, SP</p>
-              <ul class="card__specs"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>3 camas</li><li><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-Fi</li><li><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg>Ar</li></ul>
-              <a class="card__price" href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20saber%20valores%20e%20disponibilidade%20do%20Quarto%20Triplo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." target="_blank" rel="noopener noreferrer">Consultar valores <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__media">
-              <img src="assets/photos/11-quarto-mezanino.png" alt="Quarto mezanino com beliches e escada" loading="lazy">
-              
-            </div>
-            <div class="card__body">
-              <h3>Quarto Mezanino</h3>
-              <p class="card__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Cachoeira Paulista, SP</p>
-              <ul class="card__specs"><li><svg class="icon" aria-hidden="true"><use href="#i-stairs"/></svg>2 níveis</li><li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Grupos</li><li><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-Fi</li></ul>
-              <a class="card__price" href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20saber%20valores%20e%20disponibilidade%20do%20Quarto%20Mezanino%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." target="_blank" rel="noopener noreferrer">Consultar valores <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card__media">
-              <img src="assets/photos/12-quarto-grupos.png" alt="Quarto para grupos com quatro camas" loading="lazy">
-              
-            </div>
-            <div class="card__body">
-              <h3>Quarto para Grupos</h3>
-              <p class="card__place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Cachoeira Paulista, SP</p>
-              <ul class="card__specs"><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>4 camas</li><li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Amplo</li><li><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg>Wi-Fi</li></ul>
-              <a class="card__price" href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20saber%20valores%20e%20disponibilidade%20do%20Quarto%20para%20Grupos%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." target="_blank" rel="noopener noreferrer">Consultar valores <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+    <nav class="atalhos container" aria-label="Páginas do site">
+      <a class="atalho" href="quartos.html"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg><span><strong>Quartos</strong><small>Para famílias, grupos e caravanas</small></span><svg class="icon atalho__seta" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="atalho" href="eventos.html"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span><strong>Eventos</strong><small>Agenda da Canção Nova e reservas</small></span><svg class="icon atalho__seta" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="atalho" href="a-pousada.html"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span><strong>A pousada</strong><small>Estrutura, café e fotos</small></span><svg class="icon atalho__seta" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="atalho" href="localizacao.html"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span><strong>Localização</strong><small>Mapa, ônibus e previsão do tempo</small></span><svg class="icon atalho__seta" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="atalho" href="contato.html"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span><strong>Contato</strong><small>WhatsApp todos os dias, 7h às 21h</small></span><svg class="icon atalho__seta" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </nav>
 
     <section class="oracao" id="oracao">
       <div class="container">
@@ -1365,83 +359,26 @@
         </div>
       </div>
     </section>
-    <section class="invest" id="pousada">
-      <div class="container invest__wrap">
-        <div class="invest__fotos">
-          <figure class="invest__foto invest__foto--grande">
-            <img src="assets/photos/06-fachada-patio.png" alt="Fachada da Pousada São José de Anchieta com a varanda de entrada" loading="lazy">
-          </figure>
-          <figure class="invest__foto invest__foto--pequena">
-            <img src="assets/photos/16-cafe-completo.png" alt="Mesa do café da manhã da pousada com pães, frutas e frios" loading="lazy">
-          </figure>
-          <p class="invest__selo"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span><strong>Caravanas e famílias</strong>Hospedagem para grupos</span></p>
-        </div>
-        <div class="invest__text">
-          <p class="label label--line">Acolhimento com fé</p>
-          <h2>Mais que uma hospedagem, um lugar de fé</h2>
-          <p class="invest__intro">Um porto seguro para caravanas, paróquias e famílias, para que você se dedique ao essencial: o encontro com Deus.</p>
-          <ul class="invest__grid">
-            <li class="invest__item"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><strong>Cachoeira Paulista</strong><span>No coração da cidade da fé</span></li>
-            <li class="invest__item"><svg class="icon" aria-hidden="true"><use href="#i-church"/></svg><strong>Espaços de oração</strong><span>Lugares para partilha, terço e silêncio</span></li>
-            <li class="invest__item"><svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg><strong>Café da manhã</strong><span>Mesa farta servida todas as manhãs</span></li>
-            <li class="invest__item invest__item--radio">
-              <span class="invest__vivo"><i aria-hidden="true"></i>Ao vivo</span>
-              <strong>Rádio 24 horas</strong>
-              <span class="invest__now" data-radio-song>Conexão Católica ao vivo</span>
-              <button class="mini-play" type="button" data-radio-toggle><span class="play-icon" aria-hidden="true"></span><span data-radio-status>Ouvir ao vivo</span></button>
-            </li>
-          </ul>
-          <a href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20para%20meu%20grupo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." class="invest__cta" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Reservar pelo WhatsApp</a>
+    <section class="parceiros" aria-label="Parceiros">
+      <div class="container">
+        <p class="label label--line">Parceiros</p>
+        <div class="parceiros__grid">
+          <a class="pban pban--roberto" href="https://robertopires.com.br/" target="_blank" rel="noopener">
+            <span class="pban__foto"><img src="assets/parceiros/roberto-pires.png" alt="" width="480" height="600" loading="lazy"></span>
+            <span class="pban__txt"><strong>Roberto Pires</strong><span>Empreendedorismo e Cidades Inteligentes</span></span>
+            <span class="pban__ir" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="pban pban--radio" href="https://conexaocatolica.com/" target="_blank" rel="noopener">
+            <img class="pban__logo" src="assets/parceiros/radio-logo.webp" alt="" width="488" height="201" loading="lazy">
+            <span class="pban__txt"><strong>Rádio Conexão Católica</strong><span class="pban__vivo">Portal e rádio 24h</span></span>
+            <span class="pban__ir" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+          </a>
         </div>
       </div>
     </section>
 
-    <section class="where" id="localizacao">
-      <div class="container where__inner">
-        <div class="where__intro">
-          <p class="label label--line">Localização</p>
-          <h2>Cachoeira Paulista, terra de fé</h2>
-          <p class="where__texto">Pronta para receber você e o seu grupo nos eventos da Canção Nova.</p>
-          <div class="where__endereco">
-            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-            <div>
-              <span>Endereço</span>
-              <strong>Rua Alexandre Thomas da Silva, 155</strong>
-              <span>Cachoeira Paulista, SP</span>
-            </div>
-          </div>
-          <ul class="where__cards">
-            <li><button type="button" class="wcard" data-wm="wmAtendimento">
-              <span class="wcard__topo"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="wcard__status" data-aberto>Todos os dias</span></span>
-              <strong>Atendimento</strong><span class="wcard__info">Das 7h às 21h</span>
-              <span class="wcard__mais">Ver detalhes</span>
-            </button></li>
-            <li><button type="button" class="wcard" data-wm="wmTempo">
-              <span class="wcard__topo"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span class="wcard__temp" data-tempo-agora>--°</span></span>
-              <strong>Previsão do tempo</strong><span class="wcard__info" data-tempo-desc>Cachoeira Paulista</span>
-              <span class="wcard__mais">Ver previsão</span>
-            </button></li>
-            <li><button type="button" class="wcard" data-wm="wmRodoviaria">
-              <span class="wcard__topo"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg></span>
-              <strong>Rodoviária</strong><span class="wcard__info">Horários, valores e caminho</span>
-              <span class="wcard__mais">Ver horários</span>
-            </button></li>
-            <li><button type="button" class="wcard" data-wm="wmConforto">
-              <span class="wcard__topo"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg></span>
-              <strong>Conforto</strong><span class="wcard__info">Wi-Fi e ar-condicionado</span>
-              <span class="wcard__mais">Ver tudo</span>
-            </button></li>
-          </ul>
-          <div class="where__acoes">
-            <a href="https://maps.app.goo.gl/5Lfs9JUTYGSDY1UXA" class="where__rotas" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Como chegar</a>
-            <a href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20para%20meu%20grupo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." class="invest__cta where__wa" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Reservar pelo WhatsApp</a>
-          </div>
-        </div>
-        <figure class="where__mapa">
-          <div class="mapa-aviso" data-mapa-aviso><strong>Mapa da pousada</strong><p>Para ver o mapa do Google aqui, é preciso permitir. O Google pode usar cookies próprios.</p><button type="button" class="lgpd-btn lgpd-btn--ouro" data-mapa-liberar>Mostrar o mapa</button><a href="https://maps.app.goo.gl/5Lfs9JUTYGSDY1UXA" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a></div><iframe class="where__map" hidden data-consent-src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14697.133900794842!2d-45.0089449!3d-22.6589376!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ccc6bfd3f3f3f3%3A0x5e5e5e5e5e5e5e5e!2sRua%20Alexandre%20Thomas%20da%20Silva%2C%20155%20-%20Alto%20da%20Bela%20Vista%2C%20Cachoeira%20Paulista%20-%20SP%2C%2012630-000!5e0!3m2!1spt-BR!2sbr!4v1703181234567!5m2!1spt-BR!2sbr&q=Rua+Alexandre+Thomas+da+Silva,+155+-+Alto+da+Bela+Vista,+Cachoeira+Paulista+-+SP,+12630-000" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa: Pousada São José de Anchieta"></iframe>
-          <figcaption class="invest__selo"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span><strong>Pousada São José de Anchieta</strong>Cachoeira Paulista, SP</span></figcaption>
-        </figure>
-      </div>
+  
+
       <dialog class="wm" id="wmAtendimento" aria-labelledby="wmAtendimentoT">
         <div class="wm__caixa">
           <header class="wm__topo"><span class="wm__icone"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span><div><p>Recepção</p><h3 id="wmAtendimentoT">Atendimento</h3></div><button type="button" class="wm__fechar" data-wm-fechar aria-label="Fechar">&times;</button></header>
@@ -1543,93 +480,9 @@
               <li><svg class="icon" aria-hidden="true"><use href="#i-church"/></svg><span><strong>Espaços de oração</strong>Para partilha, terço e silêncio</span></li>
             </ul>
           </div>
-          <footer class="wm__acoes"><a class="wm__btn" href="#quartos" data-wm-fechar><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>Ver os quartos</a></footer>
+          <footer class="wm__acoes"><a class="wm__btn" href="quartos.html" data-wm-fechar><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>Ver os quartos</a></footer>
         </div>
       </dialog>
-    </section>
-
-    <section class="gallery-sec" id="galeria">
-      <div class="container">
-        <div class="gallery__head">
-          <div>
-            <p class="label label--line">Por dentro da pousada</p>
-            <h2>Nossa estrutura</h2>
-          </div>
-          <p>Ambientes simples, limpos e cuidados com carinho para você descansar entre uma celebração e outra. Toque em uma foto para ver em tela cheia.</p>
-        </div>
-        <div class="gallery">
-          <figure class="gallery__item"><button type="button" class="gallery__abrir" data-foto="0" aria-label="Ver foto em tela cheia: Fachada"><img src="assets/photos/08-fachada-frente.png" alt="Frente da pousada com dois andares e varanda" loading="lazy"></button><figcaption>Fachada</figcaption></figure>
-          <figure class="gallery__item"><button type="button" class="gallery__abrir" data-foto="1" aria-label="Ver foto em tela cheia: Café da manhã"><img src="assets/photos/01-cafe-buffet.png" alt="Café da manhã servido no refeitório com vitral" loading="lazy"></button><figcaption>Café da manhã</figcaption></figure>
-          <figure class="gallery__item"><button type="button" class="gallery__abrir" data-foto="2" aria-label="Ver foto em tela cheia: Varanda com vista"><img src="assets/photos/19-corredor-varanda.png" alt="Varanda com vista para as montanhas" loading="lazy"></button><figcaption>Varanda com vista</figcaption></figure>
-          <figure class="gallery__item"><button type="button" class="gallery__abrir" data-foto="3" aria-label="Ver foto em tela cheia: Refeitório"><img src="assets/photos/04-refeitorio.png" alt="Refeitório com mesas e decoração de fé" loading="lazy"></button><figcaption>Refeitório</figcaption></figure>
-          <figure class="gallery__item"><button type="button" class="gallery__abrir" data-foto="4" aria-label="Ver foto em tela cheia: Corredor dos quartos"><img src="assets/photos/22-corredor-quartos.png" alt="Corredor externo dos quartos no andar superior" loading="lazy"></button><figcaption>Corredor dos quartos</figcaption></figure>
-          <figure class="gallery__item"><button type="button" class="gallery__abrir" data-foto="5" aria-label="Ver foto em tela cheia: Hall de entrada"><img src="assets/photos/25-hall-escada.png" alt="Hall com escada e plantas decorativas" loading="lazy"></button><figcaption>Hall de entrada</figcaption></figure>
-        </div>
-      </div>
-      <dialog class="lb" id="lightbox" aria-label="Fotos da pousada">
-        <figure class="lb__fig"><img id="lbImg" alt=""><figcaption><strong id="lbCap"></strong><span id="lbConta"></span></figcaption></figure>
-        <button type="button" class="lb__btn lb__fechar" data-lb="fechar" aria-label="Fechar">&times;</button>
-        <button type="button" class="lb__btn lb__ant" data-lb="ant" aria-label="Foto anterior"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
-        <button type="button" class="lb__btn lb__prox" data-lb="prox" aria-label="Próxima foto"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      </dialog>
-    </section>
-
-
-    <section class="fale" id="contato">
-      <div class="container fale__inner">
-        <figure class="fale__foto">
-          <img src="assets/photos/20-varanda-madeira.png" alt="Varanda da pousada com mesas de madeira" loading="lazy">
-          <figcaption class="fale__aviso">
-            <span class="wcard__status" data-aberto>Todos os dias</span>
-            <strong>Atendimento pelo WhatsApp</strong>
-            <span>Todos os dias, das 7h às 21h. Quem responde é a nossa equipe.</span>
-          </figcaption>
-        </figure>
-        <div class="fale__conteudo">
-          <p class="label label--line">Fale conosco</p>
-          <h2>Vamos planejar a sua estadia</h2>
-          <p class="fale__texto">Seja para a família, um grupo de oração ou uma caravana inteira, nossa equipe ajuda você a organizar tudo.</p>
-          <div class="fale__assuntos">
-            <p class="fale__pergunta" id="faleAssunto">Sobre o que você quer conversar?</p>
-            <div class="fale__chips" role="radiogroup" aria-labelledby="faleAssunto">
-              <button type="button" class="fale__chip" role="radio" aria-checked="true" data-fale="Olá! Gostaria de reservar hospedagem para minha família na Pousada São José de Anchieta."><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Família</button>
-              <button type="button" class="fale__chip" role="radio" aria-checked="false" data-fale="Olá! Gostaria de reservar hospedagem para o meu grupo de oração na Pousada São José de Anchieta."><svg class="icon" aria-hidden="true"><use href="#i-pray"/></svg>Grupo de oração</button>
-              <button type="button" class="fale__chip" role="radio" aria-checked="false" data-fale="Olá! Gostaria de reservar hospedagem para uma caravana na Pousada São José de Anchieta."><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Caravana</button>
-              <button type="button" class="fale__chip" role="radio" aria-checked="false" data-fale="Olá! Gostaria de reservar hospedagem para um evento da Canção Nova na Pousada São José de Anchieta."><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Evento da Canção Nova</button>
-              <button type="button" class="fale__chip" role="radio" aria-checked="false" data-fale="Olá! Tenho uma dúvida sobre a Pousada São José de Anchieta."><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg>Outra dúvida</button>
-            </div>
-          </div>
-          <ul class="fale__lista">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><div><span>WhatsApp</span><a href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20para%20meu%20grupo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." target="_blank" rel="noopener noreferrer" data-fale-link>(11) 97097-2608</a></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><div><span>Horário</span><strong>Todos os dias, das 7h às 21h</strong></div></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><div><span>Endereço</span><strong>Rua Alexandre Thomas da Silva, 155, Cachoeira Paulista, SP</strong></div></li>
-          </ul>
-          <div class="where__acoes">
-            <a href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20para%20meu%20grupo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." class="invest__cta" target="_blank" rel="noopener noreferrer" data-fale-link><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Conversar pelo WhatsApp</a>
-            <a href="https://maps.app.goo.gl/5Lfs9JUTYGSDY1UXA" class="where__rotas" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Como chegar</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="parceiros" aria-label="Parceiros">
-      <div class="container">
-        <p class="label label--line">Parceiros</p>
-        <div class="parceiros__grid">
-          <a class="pban pban--roberto" href="https://robertopires.com.br/" target="_blank" rel="noopener">
-            <span class="pban__foto"><img src="assets/parceiros/roberto-pires.png" alt="" width="480" height="600" loading="lazy"></span>
-            <span class="pban__txt"><strong>Roberto Pires</strong><span>Empreendedorismo e Cidades Inteligentes</span></span>
-            <span class="pban__ir" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="pban pban--radio" href="https://conexaocatolica.com/" target="_blank" rel="noopener">
-            <img class="pban__logo" src="assets/parceiros/radio-logo.webp" alt="" width="488" height="201" loading="lazy">
-            <span class="pban__txt"><strong>Rádio Conexão Católica</strong><span class="pban__vivo">Portal e rádio 24h</span></span>
-            <span class="pban__ir" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
-          </a>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <div class="rmodal" id="reservaModal" role="dialog" aria-modal="true" aria-labelledby="rmodalTitulo" hidden>
@@ -1702,14 +555,14 @@
         </div>
         <div class="footer__chamada-acoes">
           <a href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20para%20meu%20grupo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." class="footer__wa" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Reservar pelo WhatsApp</a>
-          <a href="#eventos" class="footer__eventos"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Ver eventos</a>
+          <a href="eventos.html" class="footer__eventos"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Ver eventos</a>
           <button type="button" class="footer__eventos" data-instalar><svg class="icon" aria-hidden="true"><use href="#i-app"/></svg>Baixar o app</button>
         </div>
       </div>
 
       <div class="footer__grid">
         <div class="footer__marca">
-          <a href="#inicio" class="brand"><img src="assets/logo-sja.png" alt="" width="436" height="336" loading="lazy"><span class="brand__text">São José de Anchieta<small>Pousada acolhedora</small></span></a>
+          <a href="index.html" class="brand"><img src="assets/logo-sja.png" alt="" width="436" height="336" loading="lazy"><span class="brand__text">São José de Anchieta<small>Pousada acolhedora</small></span></a>
           <p>Uma casa simples e acolhedora para quem vem a Cachoeira Paulista viver a fé.</p>
           <span class="footer__status"><span class="wcard__status" data-aberto>Todos os dias</span>Atendimento das 7h às 21h</span>
         </div>
@@ -1717,12 +570,12 @@
         <nav class="footer__col" aria-label="Páginas do site">
           <h3>Navegue</h3>
           <ul>
-            <li><a href="#quartos">Quartos</a></li>
-            <li><a href="#eventos">Eventos da Canção Nova</a></li>
-            <li><a href="#pousada">A pousada</a></li>
-            <li><a href="#galeria">Fotos</a></li>
-            <li><a href="#localizacao">Localização</a></li>
-            <li><a href="#contato">Fale conosco</a></li>
+            <li><a href="quartos.html">Quartos</a></li>
+            <li><a href="eventos.html">Eventos da Canção Nova</a></li>
+            <li><a href="a-pousada.html">A pousada</a></li>
+            <li><a href="a-pousada.html#galeria">Fotos</a></li>
+            <li><a href="localizacao.html">Localização</a></li>
+            <li><a href="contato.html">Fale conosco</a></li>
           </ul>
         </nav>
 
@@ -1741,7 +594,7 @@
           <ul>
             <li><a href="biblia.html"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Bíblia Sagrada</a></li>
             <li><a href="terco.html"><svg class="icon" aria-hidden="true"><use href="#i-pray"/></svg>Terço digital</a></li>
-            <li><a href="#loja"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Loja Conexão Católica</a></li>
+            <li><a href="index.html#loja"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Loja Conexão Católica</a></li>
             <li><button type="button" data-radio-toggle><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg>Rádio <span class="footer__radio" data-radio-status>Ouvir ao vivo</span></button></li>
           </ul>
         </div>
@@ -1758,7 +611,7 @@
         <nav class="footer__legal" aria-label="Privacidade"><a href="politica-de-privacidade.html">Política de privacidade</a><button type="button" data-cookies-abrir>Preferências de cookies</button></nav>
         <div class="footer__direita">
           <p class="footer__credito">Desenvolvido por <a href="https://mktcenter.com.br" target="_blank" rel="noopener">Mktcenter Marketing Digital</a></p>
-          <a href="#inicio" class="footer__topo">Voltar ao topo<span aria-hidden="true">↑</span></a>
+          <a href="#top" class="footer__topo">Voltar ao topo<span aria-hidden="true">↑</span></a>
         </div>
       </div>
     </div>
@@ -1771,14 +624,14 @@
   </aside>
 
   <nav class="bottom-nav" aria-label="Navegação rápida">
-    <a href="#inicio" class="bottom-nav__item bottom-nav__item--active" data-section="inicio"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Início</span></a>
-    <a href="#quartos" class="bottom-nav__item" data-section="quartos"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg><span>Quartos</span></a>
-    <a href="#eventos" class="bottom-nav__item" data-section="eventos"><svg class="icon" aria-hidden="true"><use href="#i-church"/></svg><span>Eventos</span></a>
-    <a href="#localizacao" class="bottom-nav__item" data-section="localizacao"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Local</span></a>
-    <a href="#contato" class="bottom-nav__item" data-section="contato"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>Contato</span></a>
+    <a href="index.html" class="bottom-nav__item bottom-nav__item--active" aria-current="page" data-section="inicio"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span>Início</span></a>
+    <a href="quartos.html" class="bottom-nav__item" data-section="quartos"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg><span>Quartos</span></a>
+    <a href="eventos.html" class="bottom-nav__item" data-section="eventos"><svg class="icon" aria-hidden="true"><use href="#i-church"/></svg><span>Eventos</span></a>
+    <a href="localizacao.html" class="bottom-nav__item" data-section="localizacao"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Local</span></a>
+    <a href="contato.html" class="bottom-nav__item" data-section="contato"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>Contato</span></a>
   </nav>
 
-  <script src="script.js?v=20261223m"></script>
+  <script src="script.js?v=20261223o"></script>
   <script src="pwa.js?v=20261223c" defer></script>
   <script src="lgpd.js?v=20261223a" defer></script>
 </body>
