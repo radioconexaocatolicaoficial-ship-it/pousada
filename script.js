@@ -1094,3 +1094,5 @@
   escolher(chips[0]);
 })();
 
+// Rodapé: ano atual
+document.querySelectorAll('[data-ano]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
