@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261223s">
+  <link rel="stylesheet" href="style.css?v=20261223u">
   <link rel="icon" href="favicon.ico?v=2" sizes="any">
   <link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32" type="image/png">
   <link rel="icon" href="assets/favicon-sja.png?v=2" sizes="192x192" type="image/png">
@@ -65,7 +65,7 @@
                       <symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="4.500" y="3.500" width="15" height="14" rx="2.500"/><path d="M4.500 10.500h15M8 17.500v2.500M16 17.500v2.500M8 14h.01M16 14h.01M8.500 6.500h7"/></symbol>
               <symbol id="i-app" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="6.500" y="2.500" width="11" height="19" rx="2.500"/><path d="M12 7.500v6M9.500 11l2.500 2.500 2.500-2.500M10.500 18.500h3"/></symbol>
                                             <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.200 12.100a1 1 0 0 1-1 .900H7.200a1 1 0 0 1-1-.900z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
-          </svg>
+              </svg>
 
   <header class="header">
     <div class="header__inner">
@@ -91,42 +91,63 @@
 
   <main>
     <section class="phero">
-      <picture class="phero__foto"><source srcset="assets/photos/banner/06-fachada-patio.webp" type="image/webp"><img src="assets/photos/banner/06-fachada-patio.jpg" alt="" width="1600" height="900" fetchpriority="high"></picture>
+      <picture class="phero__foto"><source media="(max-width: 680px)" type="image/webp" srcset="assets/photos/banner/fachada-vertical.webp"><source media="(max-width: 680px)" srcset="assets/photos/banner/fachada-vertical.jpg"><source srcset="assets/photos/banner/fachada-panorama.webp" type="image/webp"><img src="assets/photos/banner/fachada-panorama.jpg" alt="" width="1600" height="900" fetchpriority="high"></picture>
       <div class="container phero__txt">
         <nav class="phero__trilha" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">›</span><span aria-current="page">A pousada</span></nav>
         <h1>A pousada</h1>
-        <p>Acolhimento com fé, café da manhã caseiro e espaço para grupos.</p>
+        <p>Quem somos, o que oferecemos e por que tantos peregrinos escolhem ficar com a gente.</p>
       </div>
     </section>
 
-    <section class="invest" id="pousada">
-      <div class="container invest__wrap">
-        <div class="invest__fotos">
-          <figure class="invest__foto invest__foto--grande">
-            <img src="assets/photos/06-fachada-patio.png" alt="Fachada da Pousada São José de Anchieta com a varanda de entrada" loading="lazy">
-          </figure>
-          <figure class="invest__foto invest__foto--pequena">
-            <img src="assets/photos/16-cafe-completo.png" alt="Mesa do café da manhã da pousada com pães, frutas e frios" loading="lazy">
-          </figure>
-          <p class="invest__selo"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span><strong>Caravanas e famílias</strong>Hospedagem para grupos</span></p>
+    <section class="pou-quem container" id="quem-somos">
+      <div class="pou-quem__txt">
+        <p class="label label--line">Quem somos</p>
+        <h2>Uma pousada feita para quem vem a Cachoeira Paulista pela fé</h2>
+        <p>A Pousada São José de Anchieta é uma casa de acolhimento na cidade da fé. Recebemos peregrinos, famílias, paróquias, grupos de oração e caravanas que chegam para rezar, participar dos eventos da Canção Nova e descansar.</p>
+        <p>Aqui você encontra quartos confortáveis, café da manhã todas as manhãs e espaços de oração, com um atendimento feito por pessoas que conhecem a cidade e o motivo da sua viagem.</p>
+        <blockquote class="pou-quem__missao"><svg class="icon" aria-hidden="true"><use href="#i-quote"/></svg><p>Acolher cada hóspede como em casa, para que ele possa se dedicar ao essencial: o encontro com Deus.</p></blockquote>
+      </div>
+      <div class="pou-quem__fotos">
+        <img src="assets/photos/banner/06-fachada-patio.jpg" alt="Fachada e pátio da pousada" loading="lazy" width="900" height="1100">
+        <img src="assets/photos/23-recepcao.png" alt="Recepção da pousada" loading="lazy" width="700" height="700">
+      </div>
+    </section>
+
+    <section class="pou-sec container" aria-labelledby="pouPubT">
+      <div class="ini-head">
+        <div><p class="label label--line">Para quem é</p><h2 id="pouPubT">Quem se hospeda com a gente</h2></div>
+        <div class="ini-head__dir"><p>Seja sozinho, em família ou com um ônibus inteiro, a pousada se organiza para receber você.</p></div>
+      </div>
+      <ul class="pou-publico">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-pray"/></svg><strong>Peregrinos</strong><span>Quem vem rezar e visitar a cidade da fé.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><strong>Famílias</strong><span>Quartos triplos e quádruplos para ficar todo mundo junto.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-church"/></svg><strong>Paróquias e grupos de oração</strong><span>Espaço para partilha, terço e silêncio.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg><strong>Caravanas</strong><span>Quartos para grupos e atendimento para organizadores.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><strong>Eventos da Canção Nova</strong><span>Hospedagem para acampamentos, retiros e festas.</span></li>
+      </ul>
+    </section>
+
+    <section class="pou-sec container" aria-labelledby="pouOfT">
+      <div class="ini-head">
+        <div><p class="label label--line">Estrutura</p><h2 id="pouOfT">O que a pousada oferece</h2></div>
+        <div class="ini-head__dir"><p>Tudo o que você precisa para uma estadia tranquila, do café da manhã ao momento de oração.</p></div>
+      </div>
+      <ul class="pou-oferta">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg><span><strong>Café da manhã</strong>Mesa farta servida todas as manhãs.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg><span><strong>Wi-Fi gratuito</strong>Internet para todos os hóspedes.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg><span><strong>Ar-condicionado</strong>Nos quartos, para descansar bem.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-fridge"/></svg><span><strong>Frigobar</strong>Em quartos selecionados.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg><span><strong>Quartos para grupos</strong>Triplos, quádruplos, mezanino e quartos para grupos.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-pray"/></svg><span><strong>Espaços de oração</strong>Lugares para partilha, terço e silêncio.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span><strong>Atendimento diário</strong>Todos os dias, das 7h às 21h, pelo WhatsApp.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-radio"/></svg><span><strong>Rádio 24 horas</strong>Rádio Conexão Católica ao vivo, no site e no app.</span></li>
+      </ul>
+      <div class="pou-quartos">
+        <p><strong>Tipos de quarto</strong></p>
+        <ul><li><a href="quartos.html"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>Quarto Quádruplo</a></li><li><a href="quartos.html"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>Quarto com Varanda</a></li><li><a href="quartos.html"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>Quarto Triplo</a></li><li><a href="quartos.html"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>Quarto Mezanino</a></li><li><a href="quartos.html"><svg class="icon" aria-hidden="true"><use href="#i-bed"/></svg>Quarto para Grupos</a></li></ul>
+        <a href="quartos.html" class="loja__ver">Ver fotos e detalhes dos quartos<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+
+    <section class="pou-confiar" aria-labelledby="pouConT">
+      <div class="container">
+        <div class="pou-confiar__head">
+          <p class="label label--line">Por que confiar</p>
+          <h2 id="pouConT">Hospedagem com transparência e cuidado</h2>
         </div>
-        <div class="invest__text">
-          <p class="label label--line">Acolhimento com fé</p>
-          <h2>Mais que uma hospedagem, um lugar de fé</h2>
-          <p class="invest__intro">Um porto seguro para caravanas, paróquias e famílias, para que você se dedique ao essencial: o encontro com Deus.</p>
-          <ul class="invest__grid">
-            <li class="invest__item"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><strong>Cachoeira Paulista</strong><span>No coração da cidade da fé</span></li>
-            <li class="invest__item"><svg class="icon" aria-hidden="true"><use href="#i-church"/></svg><strong>Espaços de oração</strong><span>Lugares para partilha, terço e silêncio</span></li>
-            <li class="invest__item"><svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg><strong>Café da manhã</strong><span>Mesa farta servida todas as manhãs</span></li>
-            <li class="invest__item invest__item--radio">
-              <span class="invest__vivo"><i aria-hidden="true"></i>Ao vivo</span>
-              <strong>Rádio 24 horas</strong>
-              <span class="invest__now" data-radio-song>Conexão Católica ao vivo</span>
-              <button class="mini-play" type="button" data-radio-toggle><span class="play-icon" aria-hidden="true"></span><span data-radio-status>Ouvir ao vivo</span></button>
-            </li>
-          </ul>
-          <a href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20hospedagem%20para%20meu%20grupo%20na%20Pousada%20S%C3%A3o%20Jos%C3%A9%20de%20Anchieta." class="invest__cta" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Reservar pelo WhatsApp</a>
-        </div>
+        <ul class="pou-confiar__lista">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><strong>Você fala direto com a pousada</strong><span>O atendimento é feito pela nossa equipe, pelo WhatsApp (11) 97097-2608, sem intermediários.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><strong>Tudo combinado antes</strong><span>Valores, datas e disponibilidade são confirmados com você antes de fechar a reserva.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><strong>Endereço fácil de encontrar</strong><span>Rua Alexandre Thomas da Silva, 155, em Cachoeira Paulista, com rota pelo Google Maps.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg><strong>Fotos reais</strong><span>Todas as fotos do site são da própria pousada: quartos, café, varandas e áreas comuns.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-cross"/></svg><strong>Ambiente de fé</strong><span>Uma casa católica, com espaços de oração e parceria com a Rádio Conexão Católica.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg><strong>Seus dados protegidos</strong><span>O site segue a LGPD e só usa os seus dados para responder ao seu contato.</span></li>
+        </ul>
+        <p class="pou-confiar__pol">Leia a nossa <a href="politica-de-privacidade.html">política de privacidade</a>.</p>
       </div>
     </section>
 
@@ -156,6 +177,17 @@
       </dialog>
     </section>
 
+
+    <section class="pou-cta container" aria-labelledby="pouCtaT">
+      <div>
+        <h2 id="pouCtaT">Venha se hospedar com a gente</h2>
+        <p>Conte para nós as datas e quantas pessoas vêm. A nossa equipe responde com valores e disponibilidade.</p>
+      </div>
+      <div class="pou-cta__botoes">
+        <a href="https://wa.me/5511970972608?text=Ol%C3%A1!%20Conheci%20a%20pousada%20pelo%20site%20e%20gostaria%20de%20fazer%20uma%20reserva." class="invest__cta" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg>Reservar pelo WhatsApp</a>
+        <a href="https://maps.app.goo.gl/5Lfs9JUTYGSDY1UXA" class="ini-btn-claro" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Como chegar</a>
+      </div>
+    </section>
 
     <section class="parceiros" aria-label="Parceiros">
       <div class="container">
@@ -431,7 +463,7 @@
     <a href="contato.html" class="bottom-nav__item" data-section="contato"><svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg><span>Contato</span></a>
   </nav>
 
-  <script src="script.js?v=20261223s"></script>
+  <script src="script.js?v=20261223u"></script>
   <script src="pwa.js?v=20261223c" defer></script>
   <script src="lgpd.js?v=20261223a" defer></script>
 </body>

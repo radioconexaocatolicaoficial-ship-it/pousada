@@ -1096,3 +1096,85 @@ a.evcard__btn { display: flex; align-items: center; justify-content: center; gap
   .ini-passos__cta a { width: 100%; justify-content: center; }
   .ini-sobre .where__acoes a { width: 100%; justify-content: center; }
 }
+
+/* Página A pousada */
+body[data-pagina="pousada"] .phero__foto img { object-position: 50% 80%; }
+body[data-pagina="pousada"] .phero::before { background: linear-gradient(90deg, rgba(7, 20, 44, .9) 0%, rgba(7, 20, 44, .62) 40%, rgba(7, 20, 44, .15) 75%); }
+.pou-sec { padding-top: 5rem; }
+.pou-quem { display: grid; grid-template-columns: 1.05fr 1fr; gap: 4rem; align-items: center; padding-top: 5rem; }
+.pou-quem h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); }
+.pou-quem__txt > p:not(.label) { margin-top: 1rem; color: var(--muted); line-height: 1.7; }
+.pou-quem__missao { position: relative; margin: 1.8rem 0 0; padding: 1.4rem 1.5rem 1.4rem 4rem; border-left: 3px solid var(--gold); border-radius: 0 18px 18px 0; background: var(--white); }
+.pou-quem__missao .icon { position: absolute; left: 1.2rem; top: 1.3rem; width: 28px; height: 28px; color: var(--gold); }
+.pou-quem__missao p { margin: 0; font-family: var(--serif); font-size: 1.2rem; line-height: 1.5; color: var(--night); }
+.pou-quem__fotos { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1rem; align-items: end; }
+.pou-quem__fotos img { width: 100%; object-fit: cover; border-radius: 24px; box-shadow: 0 30px 60px -36px rgba(11, 29, 63, .55); }
+.pou-quem__fotos img:first-child { aspect-ratio: 3 / 4; }
+.pou-quem__fotos img:last-child { aspect-ratio: 4 / 5; margin-bottom: 3rem; }
+
+.pou-publico { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.pou-publico li { display: flex; flex-direction: column; gap: .45rem; padding: 1.4rem 1.2rem; border: 1px solid rgba(138, 106, 44, .2); border-radius: 20px; background: var(--white); }
+.pou-publico .icon { width: 2.6rem; height: 2.6rem; padding: .6rem; border-radius: 50%; background: rgba(227, 196, 141, .25); color: var(--terra); }
+.pou-publico strong { margin-top: .4rem; font-family: var(--serif); font-size: 1.12rem; font-weight: 600; color: var(--night); line-height: 1.25; }
+.pou-publico span { font-size: .88rem; color: var(--muted); line-height: 1.5; }
+
+.pou-oferta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(138, 106, 44, .2); }
+.pou-oferta li { display: flex; gap: .9rem; padding: 1.5rem 1.2rem 1.5rem 0; border-bottom: 1px solid rgba(138, 106, 44, .2); }
+.pou-oferta .icon { flex: none; width: 26px; height: 26px; color: var(--gold); }
+.pou-oferta span { display: flex; flex-direction: column; gap: .2rem; font-size: .9rem; color: var(--muted); line-height: 1.45; }
+.pou-oferta strong { font-family: var(--serif); font-size: 1.08rem; font-weight: 600; color: var(--night); }
+.pou-quartos { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin-top: 1.8rem; }
+.pou-quartos p { margin: 0; color: var(--night); }
+.pou-quartos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.pou-quartos ul a { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .95rem; border: 1px solid rgba(11, 29, 63, .15); border-radius: 999px; background: var(--white); font-size: .88rem; color: var(--night); }
+.pou-quartos ul a:hover { border-color: var(--gold); }
+.pou-quartos ul .icon { width: 16px; height: 16px; color: var(--terra); }
+.pou-quartos .loja__ver { margin-left: auto; }
+
+.pou-confiar { margin-top: 5rem; padding: 4.5rem 0; background: radial-gradient(120% 140% at 0% 0%, #1d3f7a, var(--night) 55%, var(--deep)); color: rgba(233, 238, 248, .78); }
+.pou-confiar__head { max-width: 40rem; margin-bottom: 2.2rem; }
+.pou-confiar .label { color: var(--gold); }
+.pou-confiar h2 { font-size: clamp(2rem, 3.4vw, 2.8rem); color: #fff; }
+.pou-confiar__lista { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.pou-confiar__lista li { display: flex; flex-direction: column; gap: .5rem; padding: 1.5rem; border: 1px solid rgba(255, 255, 255, .1); border-radius: 20px; background: rgba(255, 255, 255, .04); }
+.pou-confiar__lista .icon { width: 26px; height: 26px; color: var(--gold); }
+.pou-confiar__lista strong { margin-top: .3rem; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: #fff; }
+.pou-confiar__lista span { font-size: .92rem; line-height: 1.55; }
+.pou-confiar__pol { margin-top: 1.6rem; font-size: .9rem; }
+.pou-confiar__pol a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+
+.pou-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; margin-top: 4rem; margin-bottom: 5rem; padding: 2.4rem 2.6rem; border: 1px solid rgba(138, 106, 44, .25); border-radius: 26px; background: var(--white); }
+.pou-cta h2 { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
+.pou-cta p { max-width: 46ch; margin-top: .5rem; color: var(--muted); }
+.pou-cta__botoes { display: flex; flex-wrap: wrap; gap: .8rem; }
+.pou-cta__botoes .invest__cta { margin: 0; }
+
+@media (max-width: 1100px) {
+  .pou-publico { grid-template-columns: repeat(3, 1fr); }
+  .pou-oferta { grid-template-columns: repeat(2, 1fr); }
+  .pou-confiar__lista { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .pou-quem { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+@media (max-width: 680px) {
+  .pou-sec, .pou-quem { padding-top: 3.5rem; }
+  .pou-quem h2, .pou-confiar h2 { font-size: 1.8rem; }
+  .pou-quem__missao p { font-size: 1.08rem; }
+  .pou-quem__fotos img:last-child { margin-bottom: 2rem; }
+  .pou-publico { grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .pou-publico li:last-child { grid-column: 1 / -1; }
+  .pou-publico li { padding: 1.1rem 1rem; }
+  .pou-oferta { grid-template-columns: 1fr; }
+  .pou-oferta li { padding: 1.1rem 0; }
+  .pou-quartos .loja__ver { margin-left: 0; }
+  .pou-confiar { margin-top: 3.5rem; padding: 3rem 0; }
+  .pou-confiar__lista { grid-template-columns: 1fr; }
+  .pou-cta { margin-top: 3rem; margin-bottom: 3.5rem; padding: 1.8rem 1.4rem; }
+  .pou-cta__botoes, .pou-cta__botoes a { width: 100%; justify-content: center; }
+}
+.pou-quem__fotos img { height: auto; }
+@media (max-width: 680px) {
+  body[data-pagina="pousada"] .phero__foto img { object-position: 50% 45%; }
+  body[data-pagina="pousada"] .phero::before { background: linear-gradient(180deg, rgba(7, 20, 44, .88) 0%, rgba(7, 20, 44, .78) 100%); }
+}
