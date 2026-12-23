@@ -911,3 +911,50 @@ button.footer__eventos:hover { border-color: var(--gold); }
 .footer__legal a:hover, .footer__legal button:hover { color: #fff; }
 .footer__legal button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .where__mapa .mapa-aviso { position: absolute; inset: 0; }
+
+/* Parceiros: banners antes do rodapé */
+.parceiros { padding: 1rem 0 6rem; }
+.parceiros__head h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.parceiros__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+.pban { position: relative; display: flex; align-items: stretch; min-height: 320px; overflow: hidden; border-radius: 28px; isolation: isolate; transition: transform .3s, box-shadow .3s; }
+.pban:hover { transform: translateY(-4px); }
+.pban__txt { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .7rem; padding: 2.4rem; max-width: 60%; }
+.pban h3 { margin: 0; font-family: var(--serif); font-size: clamp(1.9rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.05; }
+.pban p { margin: 0; font-size: .95rem; line-height: 1.6; }
+.pban__cta { display: inline-flex; align-items: center; gap: .55rem; margin-top: .6rem; padding: .85rem 1.4rem; border-radius: 999px; font-weight: 600; font-size: .92rem; }
+.pban__cta .icon { width: 18px; height: 18px; transition: transform .2s; }
+.pban__cta:hover .icon { transform: translateX(3px); }
+.pban__cta::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+.pban__cta:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.pban--roberto { border: 1px solid rgba(138, 106, 44, .2); background: radial-gradient(90% 120% at 85% 100%, #f3e6c8 0%, rgba(243, 230, 200, 0) 60%), linear-gradient(135deg, #fffdf8, #f7f0e2); color: var(--muted); }
+.pban--roberto:hover { box-shadow: 0 30px 60px -36px rgba(11, 29, 63, .45); }
+.pban__tag { padding: .3rem .75rem; border-radius: 999px; background: rgba(11, 29, 63, .06); font-size: .76rem; font-weight: 500; color: var(--terra); }
+.pban--roberto h3 { color: var(--night); }
+.pban--roberto .pban__cta { background: var(--night); color: #fff; }
+.pban--roberto .pban__cta .icon { color: var(--gold); }
+.pban__foto { position: absolute; right: -4%; bottom: 0; z-index: 0; width: auto; height: calc(100% - 1.2rem); max-width: 50%; object-fit: contain; object-position: bottom right; filter: drop-shadow(0 20px 30px rgba(11, 29, 63, .18)); transition: transform .4s; }
+.pban--roberto:hover .pban__foto { transform: scale(1.03); transform-origin: bottom right; }
+
+.pban--radio { background: radial-gradient(80% 120% at 100% 0%, rgba(56, 132, 255, .35), rgba(56, 132, 255, 0) 60%), radial-gradient(120% 140% at 0% 100%, #1d3f7a, var(--night) 55%, var(--deep)); color: rgba(233, 238, 248, .8); }
+.pban--radio:hover { box-shadow: 0 30px 60px -30px rgba(11, 29, 63, .8); }
+.pban--radio::before { content: ''; position: absolute; right: -90px; top: 50%; width: 360px; height: 360px; border: 1px solid rgba(227, 196, 141, .18); border-radius: 50%; transform: translateY(-50%); box-shadow: 0 0 0 40px rgba(227, 196, 141, .04), 0 0 0 80px rgba(227, 196, 141, .03); z-index: 0; }
+.pban--radio .pban__txt { max-width: 78%; }
+.pban__logo { width: min(240px, 100%); height: auto; filter: drop-shadow(0 10px 20px rgba(0, 0, 0, .35)); }
+.pban__vivo { display: inline-flex; align-items: center; gap: .5rem; font-size: .82rem; font-weight: 500; color: #fff; }
+.pban__vivo::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #ff4d4d; box-shadow: 0 0 0 0 rgba(255, 77, 77, .6); animation: pban-pulso 1.8s infinite; }
+@keyframes pban-pulso { 70% { box-shadow: 0 0 0 9px rgba(255, 77, 77, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); } }
+.pban__cta--ouro { background: linear-gradient(180deg, #f2dcb0, var(--gold)); color: var(--deep); }
+
+@media (max-width: 980px) {
+  .parceiros__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .parceiros { padding: 0 0 3.5rem; }
+  .pban { min-height: 0; flex-direction: column; border-radius: 24px; }
+  .pban__txt, .pban--radio .pban__txt { max-width: none; padding: 1.8rem 1.5rem; }
+  .pban--roberto .pban__txt { padding-bottom: 0; }
+  .pban__foto { position: relative; right: auto; align-self: flex-end; height: 260px; max-width: none; margin: -1rem -.5rem 0 0; }
+  .pban__cta { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .pban__vivo::before { animation: none; } }
