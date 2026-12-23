@@ -1184,3 +1184,24 @@ document.querySelectorAll('[data-ano]').forEach(function (el) { el.textContent =
   faixa.querySelector('[data-fe-misterio]').textContent = nomes[id];
   faixa.querySelector('[data-fe-terco]').href = 'terco.html?misterios=' + id;
 })();
+
+// Página Eventos: destaque do próximo evento, com contagem de dias
+(function () {
+  var box = document.querySelector('[data-evt-prox]');
+  if (!box) return;
+  var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  var iso = hoje.getFullYear() + '-' + String(hoje.getMonth() + 1).padStart(2, '0') + '-' + String(hoje.getDate()).padStart(2, '0');
+  var btn = [].slice.call(document.querySelectorAll('.agenda__list .evcard__btn')).filter(function (b) { return b.dataset.fim >= iso; })[0];
+  if (!btn) return;
+  var d = btn.dataset, p = d.inicio.split('-');
+  var inicio = new Date(+p[0], +p[1] - 1, +p[2]);
+  var meses = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  box.querySelector('[data-evt-dia]').textContent = p[2];
+  box.querySelector('[data-evt-mes]').textContent = meses[inicio.getMonth()];
+  box.querySelector('[data-evt-nome]').textContent = d.evento;
+  box.querySelector('[data-evt-datas]').textContent = d.datas;
+  var falta = Math.round((inicio - hoje) / 864e5);
+  box.querySelector('[data-evt-falta]').textContent = falta > 1 ? 'Faltam ' + falta + ' dias' : falta === 1 ? 'Começa amanhã' : 'Acontecendo agora';
+  box.querySelector('[data-evt-reservar]').addEventListener('click', function () { btn.click(); });
+  box.hidden = false;
+})();
