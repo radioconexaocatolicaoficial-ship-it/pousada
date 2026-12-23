@@ -842,3 +842,4 @@ main > section[id] { scroll-margin-top: 72px; }
 @media (max-width: 680px) { .footer__direita { flex-direction: column-reverse; align-items: flex-start; gap: 1rem; } }
 button.footer__eventos { background: none; font: inherit; font-weight: 500; cursor: pointer; }
 button.footer__eventos:hover { border-color: var(--gold); }
+@media (max-width: 680px) { .footer__copy { width: 100%; white-space: nowrap; font-size: clamp(.6rem, 2.95vw, .85rem); letter-spacing: -.005em; } }

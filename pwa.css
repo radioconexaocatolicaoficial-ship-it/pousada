@@ -43,3 +43,13 @@
   .pwa-banner, .pwa-aviso { transition: opacity .2s; }
   .pwa-janela[open] { animation: none; }
 }
+
+/* Faixa "Baixar o app" no topo (celular) */
+.pwa-faixa { display: flex; align-items: center; gap: .7rem; padding: calc(.55rem + env(safe-area-inset-top)) .9rem .55rem .5rem; background: #f7f2e8; border-bottom: 1px solid rgba(138, 106, 44, .2); font-family: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif; color: #0b1d3f; }
+.pwa-faixa img { flex: none; width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 4px 10px -4px rgba(11, 29, 63, .5); }
+.pwa-faixa__txt { flex: 1; display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.pwa-faixa__txt strong { font-size: .92rem; font-weight: 600; }
+.pwa-faixa__txt span { font-size: .78rem; color: #6b6458; }
+.pwa-faixa__baixar { flex: none; padding: .5rem 1.15rem; border: 0; border-radius: 999px; background: #0b1d3f; color: #fff; font: inherit; font-weight: 600; font-size: .88rem; cursor: pointer; }
+.pwa-faixa__fechar { flex: none; width: 28px; height: 28px; padding: 0; border: 0; background: none; color: #8a8174; font-size: 1.35rem; line-height: 1; cursor: pointer; }
+.pwa-faixa button:focus-visible { outline: 3px solid #e3c48d; outline-offset: 2px; }

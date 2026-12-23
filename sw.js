@@ -1,6 +1,6 @@
 // App da Pousada São José de Anchieta: abre rápido e funciona sem internet.
 // Ao mudar arquivos do site, troque a VERSAO para o app buscar a versão nova.
-const VERSAO = 'sja-2026-12-23a';
+const VERSAO = 'sja-2026-12-23b';
 const CACHE_BASE = VERSAO + '-base';
 const CACHE_PAGINAS = 'sja-paginas';
 const CACHE_ARQUIVOS = 'sja-arquivos';

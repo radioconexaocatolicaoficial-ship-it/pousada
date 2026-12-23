@@ -194,3 +194,30 @@
 
   window.sjaInstalar = instalar;
 })();
+
+// Faixa "Baixar o app" no topo, só para quem acessa pelo celular (iPhone ou Android)
+(function () {
+  var ua = navigator.userAgent;
+  var ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  var noApp = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  var CHAVE = 'sja-faixa-app';
+  if (!(ios || android) || noApp) return;
+  try { var t = +localStorage.getItem(CHAVE); if (t && Date.now() - t < 7 * 864e5) return; } catch (e) {}
+  function montar() {
+    var f = document.createElement('div');
+    f.className = 'pwa-faixa';
+    f.innerHTML = '<button type="button" class="pwa-faixa__fechar" aria-label="Fechar">&times;</button>' +
+      '<img src="assets/app/icon-192.png" alt="" width="40" height="40">' +
+      '<span class="pwa-faixa__txt"><strong>App Pousada SJA</strong><span>Grátis para ' + (ios ? 'iPhone e iPad' : 'Android') + '</span></span>' +
+      '<button type="button" class="pwa-faixa__baixar">Baixar</button>';
+    f.querySelector('.pwa-faixa__baixar').addEventListener('click', function () { if (window.sjaInstalar) window.sjaInstalar(); });
+    f.querySelector('.pwa-faixa__fechar').addEventListener('click', function () {
+      f.remove();
+      try { localStorage.setItem(CHAVE, String(Date.now())); } catch (e) {}
+    });
+    document.body.insertBefore(f, document.body.firstChild);
+    window.addEventListener('appinstalled', function () { f.remove(); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar); else montar();
+})();
