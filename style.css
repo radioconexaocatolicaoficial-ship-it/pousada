@@ -1215,3 +1215,30 @@ body[data-pagina="pousada"] .phero::before { background: linear-gradient(90deg, 
   .gallery__item figcaption { left: .9rem; bottom: .75rem; font-size: .98rem; }
   .gallery__item:nth-child(1) figcaption { font-size: 1.2rem; }
 }
+
+/* Bíblia e terço, versão pequena nas páginas internas */
+.femini { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 4rem; margin-bottom: 1rem; }
+.femini__card { display: flex; align-items: center; gap: 1rem; min-width: 0; padding: 1rem 1.2rem; border-radius: 18px; transition: transform .2s, border-color .2s; }
+.femini__card:hover { transform: translateY(-2px); }
+.femini__card:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.femini__card--biblia { border: 1px solid rgba(138, 106, 44, .22); background: var(--white); color: var(--night); }
+.femini__card--biblia:hover { border-color: var(--gold); }
+.femini__card--terco { border: 1px solid rgba(255, 255, 255, .08); background: radial-gradient(120% 160% at 0% 0%, #1d3f7a, var(--night) 60%, var(--deep)); color: #fff; }
+.femini__ico { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: rgba(227, 196, 141, .25); color: var(--terra); }
+.femini__card--terco .femini__ico { background: rgba(227, 196, 141, .16); color: var(--gold); }
+.femini__ico .icon { width: 20px; height: 20px; }
+.femini__txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.femini__txt small { font-size: .74rem; letter-spacing: .04em; color: var(--terra); }
+.femini__card--terco .femini__txt small { color: var(--gold); }
+.femini__txt strong { overflow: hidden; font-family: var(--serif); font-size: 1rem; font-weight: 600; line-height: 1.35; white-space: nowrap; text-overflow: ellipsis; }
+.femini__txt em { font-size: .8rem; font-style: normal; color: var(--muted); }
+.femini__card--terco .femini__txt em { color: rgba(233, 238, 248, .7); }
+.femini__ir { flex: none; display: inline-flex; align-items: center; gap: .35rem; font-size: .86rem; font-weight: 500; color: var(--terra); }
+.femini__card--terco .femini__ir { color: var(--gold); }
+.femini__ir .icon { width: 15px; height: 15px; }
+@media (max-width: 760px) {
+  .femini { grid-template-columns: 1fr; gap: .7rem; margin-top: 3rem; }
+  .femini__card { padding: .85rem 1rem; gap: .8rem; }
+  .femini__ir { font-size: 0; gap: 0; }
+  .femini__ir .icon { width: 18px; height: 18px; }
+}

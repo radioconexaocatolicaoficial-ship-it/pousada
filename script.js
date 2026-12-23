@@ -1163,3 +1163,24 @@ document.querySelectorAll('[data-ano]').forEach(function (el) { el.textContent =
   if (!n) lista.closest('section').hidden = true;
 })();
 
+
+// Bíblia e terço em versão pequena (páginas internas)
+(function () {
+  var faixa = document.querySelector('.femini');
+  if (!faixa) return;
+  var agora = new Date();
+  try {
+    var lista = JSON.parse(document.getElementById('versosDia').textContent);
+    var v = lista[Math.floor((agora - new Date(agora.getFullYear(), 0, 0)) / 864e5) % lista.length];
+    if (v) {
+      faixa.querySelector('[data-fe-verso]').textContent = v.t;
+      faixa.querySelector('[data-fe-ref]').textContent = v.r;
+      faixa.querySelector('[data-fe-verso-link]').href = 'biblia.html#' + v.h;
+    }
+  } catch (e) { /* mantém o texto padrão */ }
+  var ids = ['gloriosos', 'gozosos', 'dolorosos', 'gloriosos', 'luminosos', 'dolorosos', 'gozosos'];
+  var nomes = { gozosos: 'Mistérios Gozosos', dolorosos: 'Mistérios Dolorosos', gloriosos: 'Mistérios Gloriosos', luminosos: 'Mistérios Luminosos' };
+  var id = ids[agora.getDay()];
+  faixa.querySelector('[data-fe-misterio]').textContent = nomes[id];
+  faixa.querySelector('[data-fe-terco]').href = 'terco.html?misterios=' + id;
+})();
