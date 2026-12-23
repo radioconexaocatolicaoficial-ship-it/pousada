@@ -1266,3 +1266,15 @@ document.querySelectorAll('[data-ano]').forEach(function (el) { el.textContent =
     });
   });
 })();
+
+// Página Loja: categorias e ideias de presente filtram os produtos
+(function () {
+  document.querySelectorAll('[data-loja-ir]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.querySelector('[data-loja-cat="' + b.dataset.lojaIr + '"]');
+      var sec = document.getElementById('loja');
+      if (f) f.click();
+      if (sec) sec.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+})();
